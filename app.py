@@ -533,7 +533,7 @@ def create_app(project_root=ROOT):
     def limit_expensive_request(path):
         costly = (
             path in {"/api/comparison/conclusion", "/api/lectures/rank", "/api/topics/suggest-question",
-                     "/api/papers/lookup", "/api/discovery/search"}
+                     "/api/topics/overview", "/api/papers/lookup", "/api/discovery/search"}
             or path.startswith("/api/prepare/")
             or path.endswith(("/generate", "/study-order", "/poster-info", "/lecture-info", "/push-text"))
         )
@@ -886,6 +886,30 @@ def create_app(project_root=ROOT):
                            {"title": name.strip()}, 160)
         question = result.get("question")
         return jsonify(question=question[:160] if isinstance(question, str) else "")
+
+    @app.post("/api/topics/overview")
+    def topic_overview():
+        topics = read_json(topics_path, [])[:32]
+        if len(topics) < 2:
+            raise ServiceError("至少需要两个课题。", 400)
+        names = {f"T{i}": item["id"] for i, item in enumerate(topics, 1)}
+        context = [{"id": ident, "title": item["name"], "question": item["description"][:260],
+                    "keywords": list(dict.fromkeys(word for row in item["lectures"] for word in row["keywords"]))[:12]}
+                   for ident, item in zip(names, topics)]
+        result = ask_model(model_config(),
+            "归纳这些已存在的课题反映的研究兴趣。返回 summary 和 themes，每个方向含 title 和 ids，"
+            "只能引用原课题 id，分开明显不同的方向，不推断用户背景或未阅读资料。", context, 650)
+        themes = []
+        for entry in result.get("themes", []) if isinstance(result.get("themes"), list) else []:
+            if not isinstance(entry, dict) or not isinstance(entry.get("ids"), list) or not isinstance(entry.get("title"), str):
+                continue
+            ids = list(dict.fromkeys(names[ident] for ident in entry["ids"] if isinstance(ident, str) and ident in names))
+            if ids and entry["title"].strip():
+                themes.append({"title": entry["title"].strip()[:55], "ids": ids})
+        summary = result.get("summary")
+        if not themes:
+            raise ServiceError("暂未得到可回指课题的研究方向。", 502)
+        return jsonify(themes=themes[:8], summary=summary[:280] if isinstance(summary, str) else "")
 
     @app.post("/api/prepare/<event_id>")
     def prepare(event_id):

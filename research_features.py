@@ -3,7 +3,7 @@
 import io
 import json
 import re
-from urllib.parse import quote
+from urllib.parse import quote, unquote, urlsplit
 
 import requests
 from bs4 import BeautifulSoup
@@ -12,6 +12,12 @@ from pypdf import PdfReader
 from lecture_services import ServiceError, request_model_json
 
 DOI = re.compile(r"10\.\d{4,9}/[^\s\"<>]+", re.I)
+PUBLISHERS = {
+    "www.aeaweb.org", "pubsonline.informs.org", "www.nature.com", "link.springer.com",
+    "www.sciencedirect.com", "onlinelibrary.wiley.com", "academic.oup.com",
+    "pubmed.ncbi.nlm.nih.gov", "papers.ssrn.com", "dl.acm.org", "ieeexplore.ieee.org",
+    "www.science.org", "openreview.net", "www.tandfonline.com",
+}
 
 
 def ask_model(config, prompt, fields, limit=600):
@@ -64,6 +70,29 @@ def rank_lectures(events, interests, config):
     return list(dict.fromkeys(ident for ident in ids if isinstance(ident, str) and ident in valid))
 
 
+def publication_page(url):
+    try:
+        parsed = urlsplit(url)
+        if (parsed.scheme != "https" or parsed.hostname not in PUBLISHERS or parsed.username
+                or parsed.port not in (None, 443)):
+            return "", ""
+        with requests.get(url, stream=True, allow_redirects=False, timeout=(4, 7)) as response:
+            if response.status_code != 200 or "html" not in response.headers.get("Content-Type", ""):
+                return "", ""
+            data = bytearray()
+            for chunk in response.iter_content(chunk_size=32_768):
+                data.extend(chunk)
+                if len(data) >= 400_000 or b"</head>" in data.lower():
+                    break
+            document = BeautifulSoup(data[:400_000].decode(response.encoding or "utf-8", errors="replace"), "html.parser")
+        title = document.find("meta", attrs={"name": "citation_title"})
+        doi = document.find("meta", attrs={"name": "citation_doi"})
+        return (title.get("content", "")[:400] if title else "",
+                doi.get("content", "")[:200] if doi else "")
+    except (requests.RequestException, OSError, ValueError):
+        return "", ""
+
+
 def lookup_papers(query, upload, config):
     initial = query.strip()[:500]
     excerpt = ""
@@ -80,8 +109,8 @@ def lookup_papers(query, upload, config):
             raise ServiceError("PDF 无法读取，请填写题目或 DOI。", 400) from error
         if not excerpt.strip():
             raise ServiceError("没有读到文本。扫描版请填写题目或 DOI。", 400)
-    match = DOI.search(initial) or (DOI.search(excerpt) if excerpt else None)
-    doi = match.group(0).rstrip(".,;)］]") if match else ""
+    match = DOI.search(unquote(initial)) or (DOI.search(excerpt) if excerpt else None)
+    doi = re.split(r"[?#&]", match.group(0), maxsplit=1)[0].rstrip(".,;)］]") if match else ""
     if excerpt and not doi:
         if config[1]:
             guess = ask_model(config, "从首页识别论文题名，输出 title。无法确认则留空。", {"text": excerpt}, 150)
@@ -95,7 +124,11 @@ def lookup_papers(query, upload, config):
         if arxiv:
             doi = "10.48550/arXiv." + arxiv[1]
         else:
-            raise ServiceError("可直接解析 DOI 链接及新版 arXiv 链接。其他网页请同时使用论文题目或 PDF 查询。", 400)
+            title, citation = publication_page(initial)
+            doi = citation if DOI.fullmatch(citation) else ""
+            if not doi and not title:
+                raise ServiceError("该网页没有取得可核对的文献元数据。可以填写论文题目、DOI 或上传 PDF。", 400)
+            initial = title
     try:
         root = "https://api.crossref.org/works"
         if doi and not doi.lower().startswith("10.48550/arxiv."):

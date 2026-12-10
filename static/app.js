@@ -1022,6 +1022,7 @@ $("discovery-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const button = event.submitter || $("discover-filter");
   const useModel = button.id === "discover-ai";
+  if (useModel) $("discovery-sort").value = "relevance";
   const other = $(useModel ? "discover-filter" : "discover-ai");
   const otherWasDisabled = other.disabled;
   const sources = new FormData(event.currentTarget).getAll("sources");

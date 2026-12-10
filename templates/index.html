@@ -143,7 +143,7 @@
         </form>
         <div class="list-heading"><h2 id="discovery-heading">讲座列表</h2><div class="topic-actions">
           <label class="sr-only" for="discovery-sort">搜索结果排序</label>
-          <select id="discovery-sort"><option value="relevance">按相关度 · AI</option><option value="time">按时间</option></select>
+          <select id="discovery-sort"><option value="time">按时间</option><option value="relevance">按相关度 · AI</option></select>
           <button id="open-library" type="button" class="text-button">浏览讲座库 →</button>
         </div></div>
         <p id="discovery-status" class="result-count" role="status"></p>
@@ -403,8 +403,11 @@
     </div>
   </dialog>
   <dialog id="topic-overview" aria-labelledby="topic-overview-heading">
-    <div class="dialog-top"><h2 id="topic-overview-heading">研究方向总览</h2><form method="dialog"><button class="button secondary">关闭</button></form></div>
-    <div class="dialog-body" id="topic-overview-body"></div>
+    <div class="dialog-top"><h2 id="topic-overview-heading">研究方向总览</h2><div class="topic-actions">
+      <button type="button" id="topic-overview-ai" class="button primary">AI 归纳方向</button>
+      <form method="dialog"><button class="button secondary">关闭</button></form>
+    </div></div>
+    <div class="dialog-body"><p id="topic-overview-status" role="status" hidden></p><div id="topic-overview-body"></div></div>
   </dialog>
   <button type="button" id="guide-reopen" class="text-button guide-reopen">使用引导</button>
   <div id="guide" hidden><div id="guide-ring"></div><div id="guide-card" role="dialog" aria-label="网站使用引导">

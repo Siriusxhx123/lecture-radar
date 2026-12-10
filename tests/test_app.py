@@ -159,7 +159,14 @@ def test_release_workspace_comparison_and_personal_account(client, monkeypatch):
     assert len(client.post("/api/lectures/rank", json={"ids": ids}).json["ids"]) == 2
 
     created = client.post("/api/topics", json={"name": "会删除的课题"}).json["topic"]
+    second = client.post("/api/topics", json={"name": "第二个课题"}).json["topic"]
+    monkeypatch.setattr(site, "ask_model", Mock(return_value={
+        "summary": "共同方向", "themes": [{"title": "信息设计", "ids": ["T1", "T2", "invented"]}]
+    }))
+    overview = client.post("/api/topics/overview").json
+    assert overview["themes"][0]["ids"] == [created["id"], second["id"]]
     assert client.post(f"/api/topics/{created['id']}", json={"operation": "delete"}).json["deleted"] == created["id"]
+    assert client.post(f"/api/topics/{second['id']}", json={"operation": "delete"}).json["deleted"] == second["id"]
     assert not client.get("/api/topics").json["topics"]
     qq = Mock(return_value=[])
     monkeypatch.setattr(site, "sync_qq", qq)

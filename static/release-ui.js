@@ -50,12 +50,13 @@ async function orderLibraryResults() {
 async function orderDiscoveryResults({ recommend = false, result = state.discoveryResult } = {}) {
   const list = $("discovery-results");
   const cards = [...list.querySelectorAll("[data-event-id]")];
-  if (!cards.length || !result) return;
+  if (!cards.length) return;
   const sort = $("discovery-sort").value;
-  const events = new Map((result.matches.length ? result.matches : result.alternatives || []).map(row => [row.event.id, row.event]));
+  const current = result ? (result.matches.length ? result.matches : result.alternatives || []).map(row => row.event) : state.events;
+  const events = new Map(current.map(event => [event.id, event]));
   if (sort === "time") {
     cards.sort((a, b) => (events.get(b.dataset.eventId)?.starts_at || "").localeCompare(events.get(a.dataset.eventId)?.starts_at || ""));
-  } else if (recommend || result.mode === "model") {
+  } else if (recommend || result?.mode === "model") {
     const order = [...events.keys()];
     cards.sort((a, b) => order.indexOf(a.dataset.eventId) - order.indexOf(b.dataset.eventId));
   } else {
@@ -185,7 +186,7 @@ function enablePaperLookup(fields, topic) {
   fields.append(heading, zone, actions, status, list);
 }
 
-function openResearchOverview() {
+function renderResearchOverview(model) {
   const topics = topicWorkspace.topics;
   const index = new Map();
   for (const topic of topics) {
@@ -195,7 +196,9 @@ function openResearchOverview() {
       index.get(keyword).push(topic);
     }
   }
-  const common = [...index].filter(([, groups]) => groups.length >= 2).sort((a, b) => b[1].length - a[1].length).slice(0, 5);
+  const common = model
+    ? model.themes.map(theme => [theme.title, topics.filter(topic => theme.ids.includes(topic.id))]).filter(([, group]) => group.length)
+    : [...index].filter(([, groups]) => groups.length >= 2).sort((a, b) => b[1].length - a[1].length).slice(0, 5);
   const diagram = element("div", null, "topic-map");
   const tree = element("div", null, "topic-map-tree");
   const trunk = element("ul", null, "topic-map-branches");
@@ -229,9 +232,20 @@ function openResearchOverview() {
     trunk.append(row);
   }
   diagram.append(tree);
-  $("topic-overview-body").replaceChildren(element("p", common.length
+  $("topic-overview-body").replaceChildren(element("p", model?.summary || (common.length
     ? "总览按跨课题出现的讲座关键词串联，点课题可返回工作台。"
-    : "各课题已列在根节点下。共同讲座关键词出现后会自动汇总。", "muted"), diagram);
+    : "各课题已列在根节点下。可用 AI 按课题问题和资料归纳共同方向。"), "muted"), diagram);
+}
+
+let overviewMemo;
+function overviewKey() {
+  return JSON.stringify(topicWorkspace.topics.map(topic => [topic.id, topic.name, topic.description, topic.lectures.map(lecture => lecture.id)]));
+}
+
+function openResearchOverview() {
+  topicMessage("topic-overview-status", "");
+  renderResearchOverview(overviewMemo?.key === overviewKey() ? overviewMemo.result : undefined);
+  $("topic-overview-ai").disabled = !state.services?.model_configured;
   $("topic-overview").showModal();
 }
 
@@ -295,6 +309,12 @@ function bindReleaseUI() {
   });
   for (const id of ["topic-editor", "topic-picker", "topic-overview"]) closeOnBackdrop($(id));
   $("topic-overview-open").addEventListener("click", openResearchOverview);
+  $("topic-overview-ai").addEventListener("click", event => topicAction(event.currentTarget, "topic-overview-status", async () => {
+    const key = overviewKey();
+    const result = overviewMemo?.key === key ? overviewMemo.result : await topicPost("/api/topics/overview", {});
+    overviewMemo = { key, result };
+    if ($("topic-overview").open && key === overviewKey()) renderResearchOverview(result);
+  }));
   $("personal-mail").addEventListener("submit", event => {
     event.preventDefault();
     const form = event.currentTarget;
