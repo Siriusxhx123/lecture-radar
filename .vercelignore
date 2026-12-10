@@ -1,0 +1,11 @@
+.env*
+runtime/
+.git/
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+tests/
+*.pptx
+*.zip
+*.pdf
+交付/

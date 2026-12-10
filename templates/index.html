@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按研究方向发现学术讲座，查找相关论文并生成会前准备卡。">
+  <title>Lecture Radar · 讲座雷达</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='lecture-radar.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='topic-workspace.css') }}">
+  <script src="{{ url_for('static', filename='lecture-compare.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='topic-workspace.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='release-ui.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand"><img class="brand-mark" src="{{ url_for('static', filename='lecture-radar.png') }}" alt="" width="40" height="40"><span>Lecture Radar <small>/ 讲座雷达</small></span></div>
+      <nav aria-label="主导航">
+        <button type="button" data-view="discovery" class="nav-item" aria-pressed="true">找讲座</button>
+        <button type="button" data-view="topics" class="nav-item" aria-pressed="false">课题工作台</button>
+        <button type="button" data-view="lectures" class="nav-item" aria-pressed="false">讲座库</button>
+        <button type="button" data-view="mail" class="nav-item" aria-pressed="false">邮件通知</button>
+        <button type="button" data-view="trash" class="nav-item" aria-pressed="false">回收站</button>
+        <button type="button" data-view="connections" class="nav-item" aria-pressed="false">连接设置</button>
+        <button type="button" id="open-profile" class="nav-item mobile-profile">研究方向</button>
+      </nav>
+      <span class="campus-mark"><img src="{{ url_for('static', filename='sustech-logo.png') }}" alt="南方科技大学 SUSTech"></span>
+    </div>
+  </header>
+
+  <main class="workspace discovery-workspace">
+    <aside class="sidebar" aria-label="研究方向与数据来源">
+      <details id="research-profile">
+        <summary class="profile-summary">
+          <strong id="profile-heading">我的研究方向</strong>
+          <span class="profile-edit"><span>编辑</span><span>收起</span></span>
+          <span id="profile-description">正在读取</span>
+          <span id="profile-keywords"></span>
+        </summary>
+        <form id="profile-form">
+          <label for="direction">关注的问题</label>
+          <textarea id="direction" rows="3" maxlength="300" required></textarea>
+          <label for="terms">匹配关键词</label>
+          <input id="terms" type="text" maxlength="300" placeholder="例如 机制设计, 博弈论, optimization">
+          <button type="submit" class="button primary full">保存研究方向</button>
+        </form>
+        <div id="research-preferences" class="research-preferences" hidden></div>
+      </details>
+      <details class="source-panel">
+        <summary>数据来源</summary>
+        <p id="source-status" class="muted">正在读取本地快照</p>
+        <ul id="source-list" class="public-sources"></ul>
+        <button type="button" id="refresh" class="button secondary full">刷新官网数据</button>
+      </details>
+    </aside>
+
+    <div class="content">
+      <p id="notification" class="status-message" role="status" hidden></p>
+      <section id="lectures" class="view" hidden>
+        <div class="view-heading library-heading">
+          <div>
+            <h1>讲座库</h1>
+            <p class="muted">在同一个档案里查看官网和邮件收录的讲座。</p>
+          </div>
+          <button id="library-refresh" type="button" class="button secondary">刷新官网数据</button>
+        </div>
+        <div class="library-scopes" role="group" aria-label="按时间或来源浏览">
+          <button type="button" data-library-scope="all" aria-pressed="true"><span>全部收录</span><strong>0</strong></button>
+          <button type="button" data-library-scope="upcoming" aria-pressed="false"><span>即将举办</span><strong>0</strong></button>
+          <button type="button" data-library-scope="past" aria-pressed="false"><span>往期讲座</span><strong>0</strong></button>
+          <button type="button" data-library-scope="wechat" aria-pressed="false"><span>公众号来源</span><strong>0</strong></button>
+        </div>
+        <div class="library-toolbar">
+          <label class="sr-only" for="filter">搜索讲座</label>
+          <input id="filter" type="search" placeholder="搜索讲题、关键词、讲者或地点">
+          <label class="sr-only" for="lecture-source">收录来源</label>
+          <select id="lecture-source"><option value="">全部收录来源</option></select>
+          <label class="sr-only" for="sort">讲座库排序</label>
+          <select id="sort"><option value="recent">按时间 · 最新在前</option><option value="older">按时间 · 最早在前</option><option value="relevance">按相关度 · AI</option></select>
+        </div>
+        <div class="library-table">
+          <div class="library-table-bar">
+            <label><input id="select-lectures" type="checkbox"> 全选当前结果</label>
+            <p id="lecture-count" aria-live="polite">正在载入讲座</p>
+          </div>
+          <div class="library-columns" aria-hidden="true">
+            <span></span><span></span><span>讲座</span><span id="library-date-column">日期</span><span>收录来源</span><span></span>
+          </div>
+          <div id="lecture-list" class="library-list" role="list" aria-label="讲座档案"></div>
+        </div>
+        <div class="library-trash-dock">
+          <div class="library-trash-message" hidden id="library-trash-message">
+            <span id="library-trash-status" role="status" aria-live="polite"></span>
+            <button type="button" id="library-undo" class="button secondary" hidden>撤销</button>
+          </div>
+          <button id="trash-selected" type="button" class="library-trash-button" title="拖入讲座，或勾选讲座后点击">
+            <span class="library-trash-icon" aria-hidden="true"></span><span id="library-trash-label">回收站</span>
+          </button>
+        </div>
+      </section>
+      <section id="discovery" class="view">
+        <div class="view-heading">
+          <h1>找讲座</h1>
+        </div>
+        <form id="discovery-form" class="discovery-panel">
+          <div class="query-row">
+            <label class="sr-only" for="discovery-question">想听什么</label>
+            <textarea id="discovery-question" rows="1" maxlength="500" placeholder="今天想听什么？"></textarea>
+            <button id="discover-ai" type="submit" class="button primary" disabled>AI 推荐</button>
+          </div>
+          <div class="filter-row">
+          <details class="filter-picker">
+            <summary id="sources-caption">高校来源</summary>
+            <div class="filter-options">
+          <fieldset class="source-choices">
+            <legend class="sr-only">高校来源</legend>
+            <div id="discovery-sources" class="discovery-grid"></div>
+          </fieldset>
+            </div>
+          </details>
+          <label for="discovery-period" class="sr-only">时间范围</label>
+          <select id="discovery-period">
+            <option value="7">未来 7 天</option>
+            <option value="14">未来 14 天</option>
+            <option value="30" selected>未来 30 天</option>
+            <option value="all">全部日期（含往期）</option>
+          </select>
+          <div class="discipline-pair">
+            <div>
+              <label for="discovery-discipline">一级学科</label>
+              <select id="discovery-discipline"><option value="">不限学科</option></select>
+            </div>
+            <div>
+              <label for="discovery-topic">二级研究方向</label>
+              <select id="discovery-topic" disabled><option value="">不限方向</option></select>
+            </div>
+          </div>
+            <button id="discover-filter" type="submit" class="button secondary">筛选讲座</button>
+            <span id="discover-model" class="muted"></span>
+          </div>
+        </form>
+        <div class="list-heading"><h2 id="discovery-heading">讲座列表</h2><div class="topic-actions">
+          <label class="sr-only" for="discovery-sort">搜索结果排序</label>
+          <select id="discovery-sort"><option value="relevance">按相关度 · AI</option><option value="time">按时间</option></select>
+          <button id="open-library" type="button" class="text-button">浏览讲座库 →</button>
+        </div></div>
+        <p id="discovery-status" class="result-count" role="status"></p>
+        <div id="discovery-results" class="lecture-list"></div>
+      </section>
+      <section id="comparison" class="view" aria-labelledby="compare-heading" hidden>
+        <div class="view-heading compare-heading">
+          <div>
+            <h1 id="compare-heading" tabindex="-1">讲座对比</h1>
+            <p class="muted">并排比较 2–3 场讲座</p>
+          </div>
+          <div class="compare-tools">
+            <button id="compare-back" type="button" class="button secondary">继续选讲座</button>
+            <button id="compare-clear" type="button" class="text-button" hidden>清空已选</button>
+          </div>
+        </div>
+        <p id="compare-schedule" class="compare-schedule" hidden></p>
+        <div id="compare-empty" class="panel compare-empty"></div>
+        <p class="compare-scroll-tip muted">左右滑动查看其余讲座</p>
+        <div id="compare-scroll" class="compare-scroll" role="region" aria-label="讲座对比表，可横向滚动" tabindex="0" hidden>
+          <table id="compare-table" aria-label="讲座信息对比"></table>
+        </div>
+        <section id="compare-analysis" class="panel compare-analysis" hidden>
+          <div class="topic-section-heading"><h2>怎么选</h2><button id="compare-ai" class="button primary" type="button">AI 总结</button></div>
+          <div id="compare-conclusion" role="status"></div>
+          <div id="compare-preferences" class="compare-preferences"></div>
+        </section>
+      </section>
+      <section id="topics" class="view" aria-labelledby="topics-heading" hidden>
+        <div class="view-heading topic-page-heading">
+          <h1 id="topics-heading" tabindex="-1">课题工作台</h1>
+          <button type="button" id="topic-create" class="button primary">新建课题</button>
+        </div>
+        <div class="topic-workspace">
+          <aside class="topic-sidebar" aria-label="我的课题">
+            <h2>我的课题</h2>
+            <button id="topic-overview-open" type="button" class="button secondary full" hidden>研究方向总览</button>
+            <ul id="topic-list"></ul>
+          </aside>
+          <div class="topic-main">
+            <p id="topic-page-status" class="status-message" role="status" hidden></p>
+            <div class="panel topic-placeholder" id="topic-empty">
+              <h2>把感兴趣的讲座放进课题</h2>
+              <p class="muted">新建课题后，可在讲座详情、讲座对比或相关论文中选择「加入课题」。</p>
+            </div>
+            <div id="topic-board" hidden>
+              <div class="topic-board-heading">
+                <div><h2 id="topic-name"></h2><p class="muted" id="topic-description"></p></div>
+                <div class="topic-actions"><button type="button" class="text-button" id="topic-rename">编辑课题</button><button type="button" class="text-button danger-text" id="topic-delete">删除课题</button></div>
+              </div>
+              <div class="topic-progress">
+                <label id="topic-progress-label" for="topic-progress">学习进度</label>
+                <progress id="topic-progress" value="0" max="1"></progress>
+              </div>
+              <div class="topic-toolbar">
+                <div class="topic-tabs" role="group" aria-label="课题内容">
+                  <button type="button" data-topic-tab="materials" aria-pressed="true">资料</button>
+                  <button type="button" data-topic-tab="map" aria-pressed="false">思维导图</button>
+                  <button type="button" data-topic-tab="tasks" aria-pressed="false">学习待办</button>
+                </div>
+                <div class="topic-actions">
+                  <button type="button" class="button secondary" id="topic-generate">生成初稿</button>
+                  <button type="button" class="button primary" id="topic-ai">AI 整理</button>
+                </div>
+              </div>
+              <details class="topic-generation-help">
+                <summary>生成方式</summary>
+                <p>生成初稿使用本机资料。AI 整理围绕研究问题、研究方法和知识缺口串联讲座与论文，打开节点可查看证据并加入待办。</p>
+                <p>AI 每次读取课题中前 12 场讲座和前 16 篇论文。邮件讲座使用题目、已有摘要和关键词。</p>
+              </details>
+              <section data-topic-panel="materials" class="topic-materials">
+                <div class="panel">
+                  <div class="topic-section-heading"><h3>讲座</h3><button type="button" id="topic-find" class="text-button">去选讲座</button></div>
+                  <ul id="topic-lectures" class="topic-records"></ul>
+                </div>
+                <div class="panel">
+                  <div class="topic-section-heading"><h3>论文</h3><button type="button" id="topic-paper" class="text-button">添加论文</button></div>
+                  <ul id="topic-papers" class="topic-records"></ul>
+                </div>
+              </section>
+              <section data-topic-panel="map" hidden>
+                <div class="topic-section-heading"><h3>思维导图</h3><button type="button" class="button secondary" id="topic-node">添加分支</button></div>
+                <div id="topic-map" class="topic-map" role="region" aria-label="可横向滚动的课题思维导图" tabindex="0"></div>
+              </section>
+              <section data-topic-panel="tasks" hidden>
+                <div class="topic-section-heading">
+                  <h3>学习待办</h3>
+                  <div class="topic-actions">
+                    <button type="button" class="button primary" id="topic-study-order">AI 排学习顺序</button>
+                    <select id="topic-task-filter" aria-label="筛选学习待办"><option value="all">全部状态</option><option value="todo">待补</option><option value="done">已学</option></select>
+                    <button type="button" class="button secondary" id="topic-task">添加待办</button>
+                  </div>
+                </div>
+                <details id="topic-study-route" class="topic-study-route panel" open hidden>
+                  <summary>建议学习顺序</summary>
+                  <p id="topic-study-hint" class="muted"></p>
+                  <ol id="topic-study-steps"></ol>
+                </details>
+                <ul id="topic-tasks" class="topic-records topic-tasks"></ul>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="trash" class="view" hidden>
+        <div class="view-heading"><h1>回收站</h1></div>
+        <div class="selection-tools">
+          <label><input id="select-trashed" type="checkbox"> 全选</label>
+          <button id="restore-selected" type="button" class="button secondary" disabled>恢复选中讲座</button>
+        </div>
+        <div id="trash-list" class="lecture-list"></div>
+      </section>
+      <section id="mail" class="view" hidden>
+        <div class="view-heading">
+          <h1>邮件通知</h1>
+          <p id="campus-mail-status" class="muted" role="status">正在读取南科大邮箱配置。</p>
+        </div>
+        <details class="mail-settings"><summary>同步与导入邮件</summary>
+        <section class="panel mail-controls" aria-labelledby="mail-range-label">
+          <h2 id="mail-range-label">同步收信范围</h2>
+          <div class="discovery-grid mail-dates">
+            <label>开始日期 <input type="date" id="mail-start"></label>
+            <label>结束日期 <input type="date" id="mail-end"></label>
+          </div>
+          <p class="muted">按收信日期筛选，包含开始和结束当天。留空则同步最近 14 天。</p>
+          <button type="button" class="button secondary" id="mail-sync">同步 QQ 邮箱</button>
+          <button type="button" class="button secondary" id="campus-mail-sync">同步南科大邮箱</button>
+        </section>
+        <form id="mail-form" class="panel mail-controls">
+          <label for="mail-file">导入 .eml</label>
+          <input type="file" id="mail-file" accept=".eml,message/rfc822" required>
+          <button type="submit" class="button primary">导入邮件</button>
+        </form>
+        </details>
+        <div class="mail-list-tools">
+          <label for="mail-sort">排序</label>
+          <select id="mail-sort"><option value="received">按邮件时间</option><option value="lecture">按讲座时间</option></select>
+          <button type="button" id="mail-refresh-info" class="button secondary">刷新讲座信息</button>
+        </div>
+        <p class="muted">同步会整理新邮件的讲座信息。「刷新讲座信息」可补齐已收录邮件。</p>
+        <div id="mail-list" class="lecture-list"></div>
+      </section>
+      <section id="connections" class="view" hidden>
+        <div class="view-heading"><h1>连接设置</h1></div>
+        <section class="panel integration">
+          <h2>模型 API</h2>
+          <p id="model-status" role="status"></p>
+          <p class="muted">将 <code>.env.example</code> 复制为 <code>.env</code>，在本机填写 <code>DEEPSEEK_API_KEY</code> 后重启。生成准备卡时才会调用模型。</p>
+          <a href="https://platform.deepseek.com/" rel="noreferrer" target="_blank">DeepSeek 开放平台</a>
+        </section>
+        <section class="panel integration">
+          <h2>南科大邮箱</h2>
+          <p id="campus-connection-status" role="status"></p>
+          <p class="muted">在校邮设置中勾选 IMAP/SMTP 并保存。程序使用 <code>imap.exmail.qq.com:993</code> 通过 TLS 只读收取讲座通知。</p>
+          <p class="muted">在本机 <code>.env</code> 填写 <code>LECTURE_SUSTECH_ADDRESS</code> 和 <code>LECTURE_SUSTECH_IMAP_CODE</code>。可运行 <code>python app.py check-campus-mail</code> 单独验证登录。</p>
+        </section>
+        <section class="panel integration">
+          <h2>QQ 邮箱</h2>
+          <p id="qq-status" role="status"></p>
+          <p class="muted">开启 IMAP 后，在本机填写 QQ 邮箱地址与客户端授权码。同步采用只读连接，保存匹配通知的基本信息与正文。</p>
+          <a href="https://hiflow.tencent.com/document/applications/qq-mail/" rel="noreferrer" target="_blank">腾讯 IMAP 授权说明</a>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <aside id="compare-dock" class="compare-dock" aria-label="讲座对比托盘">
+    <div class="compare-dock-controls">
+    <button type="button" id="compare-open" class="button secondary">
+      <span>讲座对比</span><span id="compare-count">0 / 3</span>
+    </button>
+    <button type="button" class="text-button" id="compare-dock-min" aria-label="收起对比托盘" title="收起托盘">−</button>
+    </div>
+    <button type="button" id="compare-dock-clear" class="text-button" hidden>清空已选</button>
+    <p id="compare-hint">拖入讲座</p>
+  </aside>
+  <p id="compare-feedback" class="sr-only" role="status"></p>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-top">
+      <p class="eyebrow">讲座详情</p>
+      <form method="dialog"><button class="button secondary" type="submit">关闭</button></form>
+    </div>
+    <div class="dialog-body" id="detail-scroll" tabindex="0" aria-label="讲座详细内容">
+    <h2 id="detail-title"></h2>
+    <p id="detail-original-title" class="muted original-title" hidden></p>
+    <dl id="detail-meta" class="metadata-grid"></dl>
+    <div id="detail-keywords"></div>
+    <div id="poster-recognition" class="detail-actions poster-recognition" hidden>
+      <p id="poster-status" class="muted" role="status"></p>
+      <button type="button" id="poster-retry" class="button secondary" hidden>重新识别海报</button>
+    </div>
+    <p id="detail-summary"></p>
+    <div id="notice-text" class="mail-body"></div>
+    <div id="detail-media" class="detail-media"></div>
+    <div id="detail-links" class="inline-links"></div>
+    <form id="push-source" class="push-source" hidden>
+      <label for="push-images">补充公众号海报或截图</label>
+      <input id="push-images" name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="push-image-help">
+      <p id="push-image-help" class="muted">打开原公告，截下含题目、举办时间和报名方式的区域。最多选 2 张，每张 4 MB。</p>
+      <label for="push-text">可同时粘贴公告正文</label>
+      <textarea id="push-text" name="text" rows="4" maxlength="12000" placeholder="粘贴讲座公告正文"></textarea>
+      <button type="submit" class="button secondary">保存并识别</button>
+      <p id="push-status" class="muted" role="status"></p>
+    </form>
+    <div class="detail-actions">
+      <button type="button" class="button secondary" id="paper-lookup">查找相关论文</button>
+      <button type="button" class="button primary" id="prepare">生成会前准备卡</button>
+      <button type="button" class="button secondary compare-toggle" id="compare-detail" hidden>加入对比</button>
+      <button type="button" class="button secondary" id="topic-detail" hidden>加入课题</button>
+      <button type="button" class="button secondary" id="trash-detail">移到回收站</button>
+    </div>
+    <p id="compare-detail-status" class="muted" role="status" hidden></p>
+    <p id="topic-detail-status" class="muted" role="status" hidden></p>
+    <p id="detail-status" class="muted" role="status"></p>
+    <div id="detail-results"></div>
+    </div>
+  </dialog>
+  <dialog id="topic-picker" aria-labelledby="topic-picker-heading">
+    <div class="dialog-top">
+      <h2 id="topic-picker-heading">加入课题</h2>
+      <form method="dialog"><button type="submit" class="button secondary">关闭</button></form>
+    </div>
+    <div class="dialog-body">
+      <p id="topic-picker-source"></p>
+      <form id="topic-picker-form">
+        <label for="topic-destination">保存到</label>
+        <select id="topic-destination"></select>
+        <div id="topic-picker-new" hidden>
+          <label for="topic-picker-name">新课题名称</label>
+          <input id="topic-picker-name" maxlength="80" placeholder="例如 AI 辅助机制设计">
+        </div>
+        <p id="topic-picker-status" class="muted" role="status"></p>
+        <button type="submit" class="button primary">加入课题</button>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="topic-editor" aria-labelledby="topic-editor-heading">
+    <div class="dialog-top">
+      <h2 id="topic-editor-heading"></h2>
+      <div class="topic-actions">
+        <button type="button" class="button secondary" id="topic-node-task" hidden>加入学习待办</button>
+        <form method="dialog"><button type="submit" class="button secondary">关闭</button></form>
+      </div>
+    </div>
+    <div class="dialog-body">
+      <form id="topic-editor-form">
+        <div id="topic-editor-fields"></div>
+        <div id="topic-editor-references"></div>
+        <p id="topic-editor-status" class="muted" role="status"></p>
+        <div class="topic-actions editor-footer">
+          <button type="submit" class="button primary">保存</button>
+          <button type="button" class="button secondary" id="topic-child" hidden>添加子节点</button>
+          <button type="button" class="text-button" id="topic-remove" hidden>移除</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="topic-overview" aria-labelledby="topic-overview-heading">
+    <div class="dialog-top"><h2 id="topic-overview-heading">研究方向总览</h2><form method="dialog"><button class="button secondary">关闭</button></form></div>
+    <div class="dialog-body" id="topic-overview-body"></div>
+  </dialog>
+  <button type="button" id="guide-reopen" class="text-button guide-reopen">使用引导</button>
+  <div id="guide" hidden><div id="guide-ring"></div><div id="guide-card" role="dialog" aria-label="网站使用引导">
+    <p id="guide-text"></p><div class="topic-actions"><button id="guide-skip" type="button" class="text-button">跳过</button><button id="guide-next" type="button" class="button primary">下一步</button></div>
+  </div></div>
+</body>
+</html>
+        <section class="panel integration">
+          <h2>连接个人邮箱</h2>
+          <form id="personal-mail">
+            <div class="personal-mail-fields">
+              <label>邮箱类型<select name="provider"><option value="qq">QQ 邮箱</option><option value="sustech">南科大邮箱</option></select></label>
+              <label>完整邮箱地址<input name="address" type="email" required autocomplete="email"></label>
+              <label>IMAP 客户端授权码<input name="code" type="password" required maxlength="160" autocomplete="off"></label>
+            </div>
+            <p class="muted">只读同步最近 14 天的讲座通知。每次同步输入授权码，系统即时使用并清空输入框。</p>
+            <div class="topic-actions"><button class="button secondary" type="submit" value="verify">验证连接</button><button class="button primary" type="submit" value="sync">验证并同步</button></div>
+            <p id="personal-mail-status" role="status" hidden></p>
+          </form>
+          <details class="mail-setup"><summary>如何取得 IMAP 客户端授权码</summary>
+            <ol>
+              <li><strong>QQ 邮箱</strong>。从网页端【设置】进入【账号】或【账号与安全】，找到 IMAP/SMTP 服务，按提示开启、完成验证并复制客户端授权码。</li>
+              <li><strong>南科大邮箱</strong>。在学校邮箱网页端打开【设置 → 收发信设置】，开启 IMAP/SMTP；按学校邮箱界面提示生成客户端专用密码。入口名称可能随学校配置变化。</li>
+              <li>回到此处选邮箱类型，填完整地址和授权码，再点【验证并同步】。成功后到【邮件通知】查看。学校禁用客户端时，请向校方邮箱服务确认。</li>
+            </ol>
+            <p>可在邮箱设置中撤销授权码。公开站资料与当前浏览器工作区绑定。</p>
+            <p><a href="https://hiflow.tencent.com/document/applications/qq-mail/" target="_blank" rel="noopener noreferrer">腾讯 QQ 邮箱授权说明</a> · <a href="https://sustech.online/service/email/" target="_blank" rel="noopener noreferrer">南科大学生邮箱说明</a></p>
+          </details>
+        </section>

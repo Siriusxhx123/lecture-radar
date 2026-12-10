@@ -1,0 +1,519 @@
+{
+  "source": "https://business.sustech.edu.cn/web/academic_lecture.php",
+  "fetched_at": "2026-12-08T22:25:02+08:00",
+  "pages": 2,
+  "refreshed_count": 20,
+  "events": [
+    {
+      "id": "business-246",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=246",
+      "title": "Robust enhanced index tracking portfolio selection under distributional uncertainty",
+      "speaker": "蔡军，滑铁卢大学，教授",
+      "organizer": "杨招军、李仲飞",
+      "time_text": "2026-11-13 16:00",
+      "starts_at": "2026-11-13T16:00+08:00",
+      "location": "商学院558",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202611131717502092_s.jpg",
+      "detail_fetched": true,
+      "published_on": "2026-11-12",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/crop/202611131718169385.jpg"
+      ]
+    },
+    {
+      "id": "business-245",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=245",
+      "title": "基于深度学习方法的跳跃扩散过程下期权定价与对冲研究",
+      "speaker": "郑多思",
+      "organizer": "黄伟",
+      "time_text": "2026-11-03 10:00",
+      "starts_at": "2026-11-03T10:00+08:00",
+      "location": "南方科技大学台州楼M04会议室",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202610291631515091_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-10-29",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202610291632239417.png"
+      ]
+    },
+    {
+      "id": "business-243",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=243",
+      "title": "隐因子模型研究：空间结构一致性建模与股票收益涨跌建模",
+      "speaker": "唐若皓",
+      "organizer": "周皓",
+      "time_text": "2026-10-29 16:00",
+      "starts_at": "2026-10-29T16:00+08:00",
+      "location": "商学院558",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202610261453445709_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-10-26",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202610261453599886.png"
+      ]
+    },
+    {
+      "id": "business-244",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=244",
+      "title": "因子定价与股票截面关联：基于均值收缩和因子暴露图的研究",
+      "speaker": "李凌霄",
+      "organizer": "王缘",
+      "time_text": "2026-10-29 14:00",
+      "starts_at": "2026-10-29T14:00+08:00",
+      "location": "商学院558",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202610261508441822_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-10-26",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202610261509542394.png"
+      ]
+    },
+    {
+      "id": "business-242",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=242",
+      "title": "《可转移效用博弈的交易明智核》《健康选择中的行为偏差：预防与治疗》",
+      "speaker": "巴塞罗那自治大学 David Pérez‑Castrillo教授， Inés Macho-Stadler教授",
+      "organizer": "周愚，谢健，孙宁",
+      "time_text": "2026-10-13 14:30",
+      "starts_at": "2026-10-13T14:30+08:00",
+      "location": "商学院大楼558",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202610091714561078_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-10-09",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202610091715169917.png"
+      ]
+    },
+    {
+      "id": "business-241",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=241",
+      "title": "Are Low Information Costs Always Better? Evidence from Prefecture-level Open Data and Analyst Forecast",
+      "speaker": "朱振梅，复旦大学，副教授",
+      "organizer": "王文峰",
+      "time_text": "2026-09-24 10:00",
+      "starts_at": "2026-09-24T10:00+08:00",
+      "location": "商学院大楼557",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202609231648525116_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-09-23",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202609231653486606.png"
+      ]
+    },
+    {
+      "id": "business-239",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=239",
+      "title": "Dual Nature of Generative AI in Knowledge-Intensive Organizations: How Consulting Firms Reconfigure Professional Authority in the Age of Generative AI",
+      "speaker": "Christine ABDALLA MIKHAEIL，法国IÉSEG管理学院，助理教授",
+      "organizer": "杨玉坤",
+      "time_text": "2026-09-23 10:00",
+      "starts_at": "2026-09-23T10:00+08:00",
+      "location": "商学院大楼558",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202609201612165245_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-09-20",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202609201612426211.png"
+      ]
+    },
+    {
+      "id": "business-240",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=240",
+      "title": "大模型时代：技术生态与金融场景实践",
+      "speaker": "张甜瑾，招商证券",
+      "organizer": "王赫",
+      "time_text": "2026-09-18 14:00",
+      "starts_at": "2026-09-18T14:00+08:00",
+      "location": "商学院206",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202609201642004469_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-09-17",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202609201642374513.png"
+      ]
+    },
+    {
+      "id": "business-238",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=238",
+      "title": "Generative AI and Corporate Resource Adjustment Decisions",
+      "speaker": "余扬新，香港城市大学，教授",
+      "organizer": "王文峰",
+      "time_text": "2026-09-10 10:30",
+      "starts_at": "2026-09-10T10:30+08:00",
+      "location": "商学院大楼557",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202609091611145720_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-09-09",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202609091611417874.png"
+      ]
+    },
+    {
+      "id": "business-237",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=237",
+      "title": "A Theory of Proper Exclusion Rights for Resource Allocation",
+      "speaker": "杨再福，澳门大学，讲席教授",
+      "organizer": "孙宁",
+      "time_text": "2026-06-02 14:30",
+      "starts_at": "2026-06-02T14:30+08:00",
+      "location": "商学院557",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202605291656451600_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-05-29",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202605291657001459.png"
+      ]
+    },
+    {
+      "id": "business-236",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=236",
+      "title": "Earnings Management via Product Information: Evidence from Solicited Amazon Reviews",
+      "speaker": "周雨晴",
+      "organizer": "朱昊然",
+      "time_text": "2026-05-28 14:30",
+      "starts_at": "2026-05-28T14:30+08:00",
+      "location": "商学院大楼557",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202605251730368574_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-05-25",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202605251730466630.png"
+      ]
+    },
+    {
+      "id": "business-235",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=235",
+      "title": "The Effect of Modern Information Technologies on Firm Valuation",
+      "speaker": "Jing XIE",
+      "organizer": "杨贤",
+      "time_text": "2026-05-27 16:00",
+      "starts_at": "2026-05-27T16:00+08:00",
+      "location": "商学院557会议室",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202605251724574341_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-05-25",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202605251725417229.png"
+      ]
+    },
+    {
+      "id": "business-234",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=234",
+      "title": "Why Geography Binds Small Startups: Talent Diffusion and the Lifecycle of Regional Advantage",
+      "speaker": "David Hsu",
+      "organizer": "杨贤",
+      "time_text": "2026-05-25 16:00",
+      "starts_at": "2026-05-25T16:00+08:00",
+      "location": "商学院557会议室",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202605251716534805_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-05-20",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202605251718039221.png"
+      ]
+    },
+    {
+      "id": "business-231",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=231",
+      "title": "Strategic Neglect: Capital Misallocation within Venture Capital",
+      "speaker": "付辉, 副教授, 江南大学",
+      "organizer": "杨招军",
+      "time_text": "2026-05-22 10:00",
+      "starts_at": "2026-05-22T10:00+08:00",
+      "location": "商学院大楼 557",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202605141713225832_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-05-14",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202605141713541938.png"
+      ]
+    },
+    {
+      "id": "business-233",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=233",
+      "title": "债券投资与公募固收内部实践",
+      "speaker": "王欣悦，易方达基金，投教专员",
+      "organizer": "杨招军",
+      "time_text": "2026-05-21 19:00",
+      "starts_at": "2026-05-21T19:00+08:00",
+      "location": "商学院 208",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202605251710136457_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-05-20",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202605251710271405.png"
+      ]
+    },
+    {
+      "id": "business-232",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=232",
+      "title": "Research of Monotone Preference and Multi Period Mean-Variance Portfolio Selection",
+      "speaker": "杜晋叶",
+      "organizer": "李仲飞, Moris Simon Strub",
+      "time_text": "2026-05-20 16:00",
+      "starts_at": "2026-05-20T16:00+08:00",
+      "location": "商学院558会议",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202605151521427180_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-05-15",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202605151521551963.png"
+      ]
+    },
+    {
+      "id": "business-222",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=222",
+      "title": "企业创新决策中的信息治理与激励机制研究：基于博弈论的分析",
+      "speaker": "陈萌",
+      "organizer": "樊潇帅、陈康林",
+      "time_text": "2026-05-20 14:00",
+      "starts_at": "2026-05-20T14:00+08:00",
+      "location": "商学院558会议室",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202605121754074988_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-05-12",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202605121754388461.png"
+      ]
+    },
+    {
+      "id": "business-217",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=217",
+      "title": "拟合时间序列与股票收益横截面的稀疏因子",
+      "speaker": "王晨铧",
+      "organizer": "王缘",
+      "time_text": "2026-05-15 17:30",
+      "starts_at": "2026-05-15T17:30+08:00",
+      "location": "商学院109",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202605141652581068_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-05-12",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202605141653099891.png"
+      ]
+    },
+    {
+      "id": "business-228",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=228",
+      "title": "基于面板向量自回归的中国汽车销量与技术创新的动态研究",
+      "speaker": "宋定钊",
+      "organizer": "李垚",
+      "time_text": "2026-05-15 17:00",
+      "starts_at": "2026-05-15T17:00+08:00",
+      "location": "商学院107",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202605141701268876_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-05-12",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202605141701345979.png"
+      ]
+    },
+    {
+      "id": "business-221",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=221",
+      "title": "人际投射偏差对网络外部性市场中垄断企业定价策略、免费增值策略及利润的影响研究",
+      "speaker": "朱长清",
+      "organizer": "樊潇帅",
+      "time_text": "2026-05-15 17:00",
+      "starts_at": "2026-05-15T17:00+08:00",
+      "location": "商学院108",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202605121750134146_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-05-12",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202605121750302397.png"
+      ]
+    },
+    {
+      "id": "business-215",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=215",
+      "title": "在维度诅咒中寻找信号——构造高维随机贴现因子",
+      "speaker": "李泽恺",
+      "organizer": "王新杰",
+      "time_text": "2026-05-15 16:30",
+      "starts_at": "2026-05-15T16:30+08:00",
+      "location": "商学院109",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202605141643587285_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-05-12",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202605141644097272.png"
+      ]
+    },
+    {
+      "id": "business-226",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=226",
+      "title": "补贴还是认证？——考虑消费者绿色偏好的减碳政策机制研究",
+      "speaker": "高瑆玙",
+      "organizer": "樊潇帅",
+      "time_text": "2026-05-15 16:00",
+      "starts_at": "2026-05-15T16:00+08:00",
+      "location": "商学院108",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202605121808549023_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-05-12",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202605121809077079.png"
+      ]
+    },
+    {
+      "id": "business-223",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=223",
+      "title": "气候风险、政策激励与企业绿色创新研究",
+      "speaker": "蔡欢",
+      "organizer": "王树勋",
+      "time_text": "2026-05-15 16:00",
+      "starts_at": "2026-05-15T16:00+08:00",
+      "location": "商学院432会议室",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202605121759273626_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-05-12",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202605121759391142.png"
+      ]
+    },
+    {
+      "id": "business-220",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=220",
+      "title": "外卖与堂食评分的差异性分析——基于美团外卖平台的实证研究",
+      "speaker": "周怡佳",
+      "organizer": "柯玮玲",
+      "time_text": "2026-05-15 16:00",
+      "starts_at": "2026-05-15T16:00+08:00",
+      "location": "商学院107",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202605141659052609_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-05-12",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202605141659563670.png"
+      ]
+    },
+    {
+      "id": "business-216",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=216",
+      "title": "基于信息设计的电动汽车充电队列拥堵治理：排队博弈与AI智能体实验",
+      "speaker": "刘泓毅",
+      "organizer": "何翘楚",
+      "time_text": "2026-05-15 15:30",
+      "starts_at": "2026-05-15T15:30+08:00",
+      "location": "商学院109",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202605141638328397_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-05-12",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202605141638417272.png"
+      ]
+    },
+    {
+      "id": "business-225",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=225",
+      "title": "突发公共卫生事件下应急医疗物资供应链的政企竞合演化研究",
+      "speaker": "陈子宁",
+      "organizer": "李垚",
+      "time_text": "2026-05-15 15:00",
+      "starts_at": "2026-05-15T15:00+08:00",
+      "location": "商学院107",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202605141657198975_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-05-12",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202605141657296181.png"
+      ]
+    },
+    {
+      "id": "business-224",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=224",
+      "title": "基于深度学习的表情识别方法及其在实时患者情绪识别系统中的应用",
+      "speaker": "陈钰莹",
+      "organizer": "李媛媛",
+      "time_text": "2026-05-15 15:00",
+      "starts_at": "2026-05-15T15:00+08:00",
+      "location": "商学院108",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202605121803319345_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-05-12",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202605121803471870.png"
+      ]
+    },
+    {
+      "id": "business-218",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=218",
+      "title": "Curbing Emissions: Product Offering Across Markets in Supply Chains",
+      "speaker": "颜方毅",
+      "organizer": "陈康林",
+      "time_text": "2026-05-15 14:30",
+      "starts_at": "2026-05-15T14:30+08:00",
+      "location": "商学院109",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202605141651221599_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-05-12",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202605141651309551.png"
+      ]
+    },
+    {
+      "id": "business-229",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=229",
+      "title": "基于本地最优点分布交换的联邦贝叶斯优化算法",
+      "speaker": "魏锦涛",
+      "organizer": "王松昊",
+      "time_text": "2026-05-15 14:00",
+      "starts_at": "2026-05-15T14:00+08:00",
+      "location": "商学院108",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202605121821524289_s.png",
+      "detail_fetched": true,
+      "published_on": "2026-05-12",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/202605121822004031.png"
+      ]
+    },
+    {
+      "id": "business-227",
+      "source_url": "https://business.sustech.edu.cn/web/academicl_detail.php?id=227",
+      "title": "文化松紧度如何塑造人机交互？跨文化视角下的人与生成式AI互动机制",
+      "speaker": "骆诗航",
+      "organizer": "李少波",
+      "time_text": "2026-05-15 14:00",
+      "starts_at": "2026-05-15T14:00+08:00",
+      "location": "商学院107",
+      "thumbnail_url": "https://business.sustech.edu.cn/userfiles/academic/crop/202605141725444966_s.jpg",
+      "detail_fetched": true,
+      "published_on": "2026-05-12",
+      "notice_text": "",
+      "poster_urls": [
+        "https://business.sustech.edu.cn/userfiles/editor/crop/202605141725583002.jpg"
+      ]
+    }
+  ],
+  "warnings": []
+}

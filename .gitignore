@@ -1,0 +1,10 @@
+.env
+.venv/
+runtime/
+__pycache__/
+.pytest_cache/
+
+.vercel
+.env*
+!.env.example
+交付/

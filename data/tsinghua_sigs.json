@@ -1,0 +1,374 @@
+{
+  "source": "https://www.sigs.tsinghua.edu.cn/xsdt/list.htm",
+  "fetched_at": "2026-12-08T22:25:01+08:00",
+  "pages": 2,
+  "refreshed_count": 25,
+  "warnings": [],
+  "events": [
+    {
+      "id": "tsinghua-sigs-295081",
+      "title": "（12月7日）清华大学深圳国际研究生院健康工程系列论坛123期",
+      "source_url": "https://www.sigs.tsinghua.edu.cn/2026/1130/c7810a295081/page.htm",
+      "event_type": "学术论坛",
+      "published_on": "2026-11-30",
+      "time_text": "（12月7日）",
+      "starts_at": "2026-12-07",
+      "location": "",
+      "detail_status": "read",
+      "poster_urls": [
+        "https://www.sigs.tsinghua.edu.cn/_upload/article/images/9e/b9/5caace0f44109db9a4074d26648c/ad30a1b0-1405-4763-b27a-ffd2c8554375.jpg"
+      ],
+      "detail_fetched": true
+    },
+    {
+      "id": "tsinghua-sigs-295080",
+      "title": "（12月4日）清华大学深圳国际研究生院健康工程系列论坛122期",
+      "source_url": "https://www.sigs.tsinghua.edu.cn/2026/1130/c7810a295080/page.htm",
+      "event_type": "学术论坛",
+      "published_on": "2026-11-30",
+      "time_text": "（12月4日）",
+      "starts_at": "2026-12-04",
+      "location": "",
+      "detail_status": "read",
+      "poster_urls": [
+        "https://www.sigs.tsinghua.edu.cn/_upload/article/images/ca/89/2802112f4677a5352101f545ce67/5f1acc7a-c3e6-42e9-bc1b-09f7561a0889.jpg"
+      ],
+      "detail_fetched": true
+    },
+    {
+      "id": "tsinghua-sigs-293207",
+      "title": "（9月11日）清华大学深圳国际研究生院健康工程系列论坛113期",
+      "source_url": "https://www.sigs.tsinghua.edu.cn/2026/0911/c7810a293207/page.htm",
+      "event_type": "学术论坛",
+      "published_on": "2026-09-11",
+      "time_text": "（9月11日）",
+      "starts_at": "2026-09-11",
+      "location": "",
+      "detail_status": "read",
+      "poster_urls": [
+        "https://www.sigs.tsinghua.edu.cn/_upload/article/images/eb/37/bc34430a4691943ab97e051975b4/a8da8d8a-b06d-4e17-8e4e-2f2788725af1.jpg"
+      ],
+      "detail_fetched": true
+    },
+    {
+      "id": "tsinghua-sigs-292582",
+      "title": "（8月18日）清华大学深圳国际研究生院健康工程系列论坛112期",
+      "source_url": "https://www.sigs.tsinghua.edu.cn/2026/0814/c7810a292582/page.htm",
+      "event_type": "学术论坛",
+      "published_on": "2026-08-14",
+      "time_text": "（8月18日）",
+      "starts_at": "2026-08-18",
+      "location": "",
+      "detail_status": "read",
+      "poster_urls": [
+        "https://www.sigs.tsinghua.edu.cn/_upload/article/images/73/a0/d8b12fe84bce92bb8f432eedec20/3d7358fa-b0d9-442b-b583-78d787e9d151.jpg"
+      ],
+      "detail_fetched": true
+    },
+    {
+      "id": "tsinghua-sigs-292498",
+      "title": "（8月9日）清华大学深圳国际研究生院健康工程系列论坛111期",
+      "source_url": "https://www.sigs.tsinghua.edu.cn/2026/0809/c7810a292498/page.htm",
+      "event_type": "学术论坛",
+      "published_on": "2026-08-09",
+      "time_text": "（8月9日）",
+      "starts_at": "2026-08-09",
+      "location": "",
+      "detail_status": "read",
+      "poster_urls": [
+        "https://www.sigs.tsinghua.edu.cn/_upload/article/images/84/5b/31745e1a47c8bab71969e1ae9040/4f22b3f5-eabd-4068-8fb7-46c476cdd73f.jpg"
+      ],
+      "detail_fetched": true
+    },
+    {
+      "id": "tsinghua-sigs-291964",
+      "title": "（7月2日）清华大学深圳国际研究生院健康工程系列论坛110期",
+      "source_url": "https://www.sigs.tsinghua.edu.cn/2026/0701/c7810a291964/page.htm",
+      "event_type": "学术论坛",
+      "published_on": "2026-07-01",
+      "time_text": "（7月2日）",
+      "starts_at": "2026-07-02",
+      "location": "",
+      "detail_status": "read",
+      "poster_urls": [
+        "https://www.sigs.tsinghua.edu.cn/_upload/article/images/4f/9e/1b7a9ff8427c9953318a349a501b/303ad30a-759e-4130-af7c-d6d53e0a04cb.jpg"
+      ],
+      "detail_fetched": true
+    },
+    {
+      "id": "tsinghua-sigs-291394",
+      "title": "（6月15日）清华大学深圳国际研究生院健康工程系列论坛109期",
+      "source_url": "https://www.sigs.tsinghua.edu.cn/2026/0609/c7810a291394/page.htm",
+      "event_type": "学术论坛",
+      "published_on": "2026-06-09",
+      "time_text": "（6月15日）",
+      "starts_at": "2026-06-15",
+      "location": "",
+      "detail_status": "read",
+      "poster_urls": [
+        "https://www.sigs.tsinghua.edu.cn/_upload/article/images/cf/5c/47ce43ca443c9c6fbc2b16631ef1/8d1cdef7-3df7-4e18-9656-cef5292347ad.jpg",
+        "https://www.sigs.tsinghua.edu.cn/_upload/article/images/cf/5c/47ce43ca443c9c6fbc2b16631ef1/bd16b1c2-2cb5-4370-babc-05cd0993aaf5.jpg"
+      ],
+      "detail_fetched": true
+    },
+    {
+      "id": "tsinghua-sigs-291423",
+      "title": "（6月11日）创新管理研究院公开学术讲座",
+      "source_url": "https://www.sigs.tsinghua.edu.cn/2026/0610/c7810a291423/page.htm",
+      "event_type": "学术讲座",
+      "published_on": "2026-06-10",
+      "time_text": "（6月11日）",
+      "starts_at": "2026-06-11",
+      "location": "",
+      "detail_status": "read",
+      "notice_text": "【主讲】 长江商学院运营管理教授朱阳\n【主题】 平台设计与颠覆性创新的时机选择——基于博弈论的战略研究\n【 主 持】 创新管理研究院冯娟教授\n【时间】 2026年6月11日 13:30-15:30\n【地点】 清华大学深圳国际研究生院信息楼603\n【语言】 中文\n【主办】 清华大学深圳国际研究生院创新管理研究院、 清华大学经济管理深圳研究院大湾区数字经济研究中心",
+      "detail_fetched": true,
+      "notice_paragraphs": [
+        "【主讲】 长江商学院运营管理教授朱阳",
+        "【主题】 平台设计与颠覆性创新的时机选择——基于博弈论的战略研究",
+        "【 主 持】 创新管理研究院冯娟教授",
+        "【时间】 2026年6月11日 13:30-15:30",
+        "【地点】 清华大学深圳国际研究生院信息楼603",
+        "【语言】 中文",
+        "【主办】 清华大学深圳国际研究生院创新管理研究院、 清华大学经济管理深圳研究院大湾区数字经济研究中心"
+      ]
+    },
+    {
+      "id": "tsinghua-sigs-291147",
+      "title": "（6月8日）清华大学深圳国际研究生院健康工程系列论坛108期",
+      "source_url": "https://www.sigs.tsinghua.edu.cn/2026/0601/c7810a291147/page.htm",
+      "event_type": "学术论坛",
+      "published_on": "2026-06-01",
+      "time_text": "（6月8日）",
+      "starts_at": "2026-06-08",
+      "location": "",
+      "detail_status": "read",
+      "poster_urls": [
+        "https://www.sigs.tsinghua.edu.cn/_upload/article/images/62/0d/556a5a8b4d57a2cf4ae88d1100db/92392093-a3e3-4a37-b5e1-086a50946cf8.jpg"
+      ],
+      "detail_fetched": true
+    },
+    {
+      "id": "tsinghua-sigs-291226",
+      "title": "未来人居研究院学术讲座 2026年6月6日",
+      "source_url": "https://www.sigs.tsinghua.edu.cn/2026/0603/c7810a291226/page.htm",
+      "event_type": "学术讲座",
+      "published_on": "2026-06-03",
+      "time_text": "2026年6月6日",
+      "starts_at": "2026-06-06",
+      "location": "",
+      "detail_status": "read",
+      "notice_text": "1. 时间： 2026年6月6日（周六）14:00–16:00\n2. 地点： 未来人居研究院（ H楼）学术报告厅\n3. 主题： “ 深圳作为方法：超级城市实验启示系列 — Why Shenzhen 系列学术讲座 ”\n4. 汇报人：\n黄伟文 深圳市当代艺术与城市规划馆 副 馆长；\n刘 磊 深圳市当代艺术与城市规划馆规划中心总监；\n宋 科 哈尔滨工业大学（深圳）未来学部建筑学院，副教授；",
+      "poster_urls": [
+        "https://www.sigs.tsinghua.edu.cn/_upload/article/images/52/34/a69b6b694c46b3fbc7a9a1793b98/eb643498-3c8d-4d1b-93d6-e8cde8dfd497.png"
+      ],
+      "detail_fetched": true,
+      "notice_paragraphs": [
+        "1. 时间： 2026年6月6日（周六）14:00–16:00",
+        "2. 地点： 未来人居研究院（ H楼）学术报告厅",
+        "3. 主题： “ 深圳作为方法：超级城市实验启示系列 — Why Shenzhen 系列学术讲座 ”",
+        "4. 汇报人：",
+        "黄伟文 深圳市当代艺术与城市规划馆 副 馆长；",
+        "刘 磊 深圳市当代艺术与城市规划馆规划中心总监；",
+        "宋 科 哈尔滨工业大学（深圳）未来学部建筑学院，副教授；"
+      ]
+    },
+    {
+      "id": "tsinghua-sigs-290839",
+      "title": "（5月16日）清华大学深圳国际研究生院健康工程系列论坛107期",
+      "source_url": "https://www.sigs.tsinghua.edu.cn/2026/0514/c7810a290839/page.htm",
+      "event_type": "学术论坛",
+      "published_on": "2026-05-14",
+      "time_text": "（5月16日）",
+      "starts_at": "2026-05-16",
+      "location": "",
+      "detail_status": "read",
+      "poster_urls": [
+        "https://www.sigs.tsinghua.edu.cn/_upload/article/images/29/90/65c0a33843f295711cd2a666c2bb/fee49f11-0f67-4fdb-970b-0dbf0fc61713.jpg"
+      ],
+      "detail_fetched": true
+    },
+    {
+      "id": "tsinghua-sigs-290471",
+      "title": "（4月29日）清华大学深圳国际研究生院健康工程系列论坛106期",
+      "source_url": "https://www.sigs.tsinghua.edu.cn/2026/0423/c7810a290471/page.htm",
+      "event_type": "学术论坛",
+      "published_on": "2026-04-23",
+      "time_text": "（4月29日）",
+      "starts_at": "2026-04-29",
+      "location": "",
+      "detail_status": "read",
+      "poster_urls": [
+        "https://www.sigs.tsinghua.edu.cn/_upload/article/images/41/78/16658fa6481793544d71f791f7e8/dc73ac6d-7b62-425e-be42-7de54ddeff3b.jpg"
+      ],
+      "detail_fetched": true
+    },
+    {
+      "id": "tsinghua-sigs-290315",
+      "title": "（4月21日）清华大学深圳国际研究生院知识产权主题讲座——高价值专利培育",
+      "source_url": "https://www.sigs.tsinghua.edu.cn/2026/0420/c7810a290315/page.htm",
+      "event_type": "学术讲座",
+      "published_on": "2026-04-20",
+      "time_text": "（4月21日）",
+      "starts_at": "2026-04-21",
+      "location": "",
+      "detail_status": "read",
+      "poster_urls": [
+        "https://www.sigs.tsinghua.edu.cn/_upload/article/images/fb/17/3e2054bc4727bb94e8e88b6b9cd6/87b57720-0b8a-47c0-b2c3-1b7a11b10288.png"
+      ],
+      "detail_fetched": true
+    },
+    {
+      "id": "tsinghua-sigs-290048",
+      "title": "（4月16日）清华大学深圳国际研究生院健康工程系列论坛105期",
+      "source_url": "https://www.sigs.tsinghua.edu.cn/2026/0407/c7810a290048/page.htm",
+      "event_type": "学术论坛",
+      "published_on": "2026-04-07",
+      "time_text": "（4月16日）",
+      "starts_at": "2026-04-16",
+      "location": "",
+      "detail_status": "read",
+      "poster_urls": [
+        "https://www.sigs.tsinghua.edu.cn/_upload/article/images/36/a9/95681fe148fe9fdd72a2469e61de/66d75977-afd1-47f3-adeb-fc25f89ed952.jpg"
+      ],
+      "detail_fetched": true
+    },
+    {
+      "id": "tsinghua-sigs-289890",
+      "title": "（4月3日）清华大学深圳国际研究生院健康工程系列论坛103期",
+      "source_url": "https://www.sigs.tsinghua.edu.cn/2026/0327/c7810a289890/page.htm",
+      "event_type": "学术论坛",
+      "published_on": "2026-03-27",
+      "time_text": "（4月3日）",
+      "starts_at": "2026-04-03",
+      "location": "",
+      "detail_status": "read",
+      "poster_urls": [
+        "https://www.sigs.tsinghua.edu.cn/_upload/article/images/af/29/7dfa9af741abaa52a9452d299d0e/0c85fa88-c023-4cb5-81b7-a3790a238a7b.jpg"
+      ],
+      "detail_fetched": true
+    },
+    {
+      "id": "tsinghua-sigs-289483",
+      "title": "（3月24日）清华大学深圳国际研究生院健康工程系列论坛102期",
+      "source_url": "https://www.sigs.tsinghua.edu.cn/2026/0306/c7810a289483/page.htm",
+      "event_type": "学术论坛",
+      "published_on": "2026-03-06",
+      "time_text": "（3月24日）",
+      "starts_at": "2026-03-24",
+      "location": "",
+      "detail_status": "read",
+      "poster_urls": [
+        "https://www.sigs.tsinghua.edu.cn/_upload/article/images/bd/ec/13ab0a8b4f3b96562d99f060865a/da8e7ec5-00f1-4147-824e-885950cbe7a3.jpg"
+      ],
+      "detail_fetched": true
+    },
+    {
+      "id": "tsinghua-sigs-289672",
+      "title": "（3月19日）清华大学深圳国际研究生院健康工程系列论坛101期",
+      "source_url": "https://www.sigs.tsinghua.edu.cn/2026/0316/c7810a289672/page.htm",
+      "event_type": "学术论坛",
+      "published_on": "2026-03-16",
+      "time_text": "（3月19日）",
+      "starts_at": "2026-03-19",
+      "location": "",
+      "detail_status": "read",
+      "poster_urls": [
+        "https://www.sigs.tsinghua.edu.cn/_upload/article/images/a1/07/c6fc916041eeb57bb11d83cf5bcb/5ae8b899-e113-437b-bf28-a560fc611e78.jpg"
+      ],
+      "detail_fetched": true
+    },
+    {
+      "id": "tsinghua-sigs-288063",
+      "title": "（1月14日）清华大学深圳国际研究生院健康工程系列论坛100期",
+      "source_url": "https://www.sigs.tsinghua.edu.cn/2025/1231/c7810a288063/page.htm",
+      "event_type": "学术论坛",
+      "published_on": "2025-12-31",
+      "time_text": "（1月14日）",
+      "starts_at": "2026-01-14",
+      "location": "",
+      "detail_status": "read",
+      "poster_urls": [
+        "https://www.sigs.tsinghua.edu.cn/_upload/article/images/b7/80/6604e93d4d6685713cec7409cd90/a6526d49-f754-4262-9715-a38c30e5bbbe.jpg"
+      ],
+      "detail_fetched": true
+    },
+    {
+      "id": "tsinghua-sigs-288013",
+      "title": "（1月9日）清华大学深圳国际研究生院健康工程系列论坛99期",
+      "source_url": "https://www.sigs.tsinghua.edu.cn/2025/1229/c7810a288013/page.htm",
+      "event_type": "学术论坛",
+      "published_on": "2025-12-29",
+      "time_text": "（1月9日）",
+      "starts_at": "2026-01-09",
+      "location": "",
+      "detail_status": "listed"
+    },
+    {
+      "id": "tsinghua-sigs-288011",
+      "title": "（1月8日）清华大学深圳国际研究生院健康工程系列论坛98期",
+      "source_url": "https://www.sigs.tsinghua.edu.cn/2025/1229/c7810a288011/page.htm",
+      "event_type": "学术论坛",
+      "published_on": "2025-12-29",
+      "time_text": "（1月8日）",
+      "starts_at": "2026-01-08",
+      "location": "",
+      "detail_status": "listed"
+    },
+    {
+      "id": "tsinghua-sigs-287896",
+      "title": "（1月7日）清华大学深圳国际研究生院健康工程系列论坛97期",
+      "source_url": "https://www.sigs.tsinghua.edu.cn/2025/1223/c7810a287896/page.htm",
+      "event_type": "学术论坛",
+      "published_on": "2025-12-23",
+      "time_text": "（1月7日）",
+      "starts_at": "2026-01-07",
+      "location": "",
+      "detail_status": "listed"
+    },
+    {
+      "id": "tsinghua-sigs-287848",
+      "title": "（12月26日）清华大学深圳国际研究生院健康工程系列论坛96期",
+      "source_url": "https://www.sigs.tsinghua.edu.cn/2025/1219/c7810a287848/page.htm",
+      "event_type": "学术论坛",
+      "published_on": "2025-12-19",
+      "time_text": "（12月26日）",
+      "starts_at": "2025-12-26",
+      "location": "",
+      "detail_status": "listed"
+    },
+    {
+      "id": "tsinghua-sigs-287800",
+      "title": "（12月19日）清华大学深圳国际研究生院健康工程系列论坛94期",
+      "source_url": "https://www.sigs.tsinghua.edu.cn/2025/1216/c7810a287800/page.htm",
+      "event_type": "学术论坛",
+      "published_on": "2025-12-16",
+      "time_text": "（12月19日）",
+      "starts_at": "2025-12-19",
+      "location": "",
+      "detail_status": "listed"
+    },
+    {
+      "id": "tsinghua-sigs-287799",
+      "title": "（12月18日）清华大学深圳国际研究生院健康工程系列论坛95期",
+      "source_url": "https://www.sigs.tsinghua.edu.cn/2025/1216/c7810a287799/page.htm",
+      "event_type": "学术论坛",
+      "published_on": "2025-12-16",
+      "time_text": "（12月18日）",
+      "starts_at": "2025-12-18",
+      "location": "",
+      "detail_status": "listed"
+    },
+    {
+      "id": "tsinghua-sigs-287598",
+      "title": "（12月16日）清华大学深圳国际研究生院健康工程系列论坛92期",
+      "source_url": "https://www.sigs.tsinghua.edu.cn/2025/1208/c7810a287598/page.htm",
+      "event_type": "学术论坛",
+      "published_on": "2025-12-08",
+      "time_text": "（12月16日）",
+      "starts_at": "2025-12-16",
+      "location": "",
+      "detail_status": "listed"
+    }
+  ]
+}

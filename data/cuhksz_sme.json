@@ -1,0 +1,501 @@
+{
+  "source": "https://sme.cuhk.edu.cn/taxonomy/term/66",
+  "fetched_at": "2026-12-08T22:25:04+08:00",
+  "pages": 2,
+  "refreshed_count": 12,
+  "warnings": [],
+  "events": [
+    {
+      "id": "cuhksz-sme-3698",
+      "title": "强化学习与个人投资者的股票交易",
+      "source_url": "https://sme.cuhk.edu.cn/event/3698",
+      "event_type": "学术讲座",
+      "published_on": "",
+      "time_text": "2026-11-27 星期五 11:30 - 13:00",
+      "starts_at": "2026-11-27T11:30+08:00",
+      "location": "综合教学楼C402会议室",
+      "detail_status": "read",
+      "notice_text": "标题：强化学习与个人投资者的股票交易\n日期和时间：2026-11-27 星期五 11:30 - 13:00\n地点：综合教学楼C402会议室\n主讲人：金加祺 康奈尔大学\n摘要：The trading behavior of individual investors is usually studied using frameworks that focus on these investors’ beliefs and preferences. We examine whether this trading behavior can instead be understood in a framework rooted in one of the human brain’s basic decision-making algorithms: reinforcement learning. We build a model of stock trading behavior under reinforcement learning, examine its implications, and test some of its predictions in brokerage data. We find that reinforcement learning---a framework that does not require conscious, explicit “thinking”---can nonetheless be helpful for understanding the trading of individual investors.\n主讲人简介：金加祺教授现任康奈尔大学 SC 约翰逊商学院金融学副教授，并担任美国国家经济研究局（ NBER ）研究员。他的研究领域涵盖资产定价、行为金融学、神经经济学和家庭金融。他的许多研究探讨信念偏差与非传统偏好如何影响资产价格、投资者行为和企业行为。他近期的研究开始将心理学和神经科学中更为根本的理念引入经济与金融决策模型。 金教授的研究成果发表于《经济学季刊》（ Quarterly Journal of Economics ）、《金融学杂志》（ Journal of Finance ）、《金融研究评论》（ Review of Financial Studies ）和《金融经济学杂志》（ Journal of Financial Economics ）。他的研究曾荣获 Q-Group 的杰克 · 特雷诺奖（ Jack Treynor Prize ）、 AQR 顶尖金融学毕业生奖（ AQR Top Finance Graduate Award ）、弗农 ·L· 史密斯卓越奖（ Vernon L. Smith Excellence Award ）以及 MFA 杰出论文奖（ MFA Outstanding Paper Award ）。 金教授于耶鲁大学获得金融经济学博士学位，拥有清华大学数学与物理学学士学位及加州理工学院电气工程硕士学位。他还曾在花旗集团担任研究与交易分析师两年。在加入康奈尔大学之前，金教授曾任职于加州理工学院人文与社会科学部。",
+      "detail_fetched": true,
+      "speaker": "金加祺 康奈尔大学",
+      "discipline": "金融",
+      "notice_fields": [
+        {
+          "label": "标题",
+          "value": "强化学习与个人投资者的股票交易"
+        },
+        {
+          "label": "日期和时间",
+          "value": "2026-11-27 星期五 11:30 - 13:00"
+        },
+        {
+          "label": "地点",
+          "value": "综合教学楼C402会议室"
+        },
+        {
+          "label": "主讲人",
+          "value": "金加祺 康奈尔大学"
+        },
+        {
+          "label": "摘要",
+          "value": "The trading behavior of individual investors is usually studied using frameworks that focus on these investors’ beliefs and preferences. We examine whether this trading behavior can instead be understood in a framework rooted in one of the human brain’s basic decision-making algorithms: reinforcement learning. We build a model of stock trading behavior under reinforcement learning, examine its implications, and test some of its predictions in brokerage data. We find that reinforcement learning---a framework that does not require conscious, explicit “thinking”---can nonetheless be helpful for understanding the trading of individual investors."
+        },
+        {
+          "label": "主讲人简介",
+          "value": "金加祺教授现任康奈尔大学 SC 约翰逊商学院金融学副教授，并担任美国国家经济研究局（ NBER ）研究员。他的研究领域涵盖资产定价、行为金融学、神经经济学和家庭金融。他的许多研究探讨信念偏差与非传统偏好如何影响资产价格、投资者行为和企业行为。他近期的研究开始将心理学和神经科学中更为根本的理念引入经济与金融决策模型。 金教授的研究成果发表于《经济学季刊》（ Quarterly Journal of Economics ）、《金融学杂志》（ Journal of Finance ）、《金融研究评论》（ Review of Financial Studies ）和《金融经济学杂志》（ Journal of Financial Economics ）。他的研究曾荣获 Q-Group 的杰克 · 特雷诺奖（ Jack Treynor Prize ）、 AQR 顶尖金融学毕业生奖（ AQR Top Finance Graduate Award ）、弗农 ·L· 史密斯卓越奖（ Vernon L. Smith Excellence Award ）以及 MFA 杰出论文奖（ MFA Outstanding Paper Award ）。 金教授于耶鲁大学获得金融经济学博士学位，拥有清华大学数学与物理学学士学位及加州理工学院电气工程硕士学位。他还曾在花旗集团担任研究与交易分析师两年。在加入康奈尔大学之前，金教授曾任职于加州理工学院人文与社会科学部。"
+        }
+      ]
+    },
+    {
+      "id": "cuhksz-sme-3700",
+      "title": "当 Copilot 加入团队：人工智能采纳与团队绩效",
+      "source_url": "https://sme.cuhk.edu.cn/event/3700",
+      "event_type": "学术讲座",
+      "published_on": "",
+      "time_text": "2026-11-27 星期五 10:30 - 12:00",
+      "starts_at": "2026-11-27T10:30+08:00",
+      "location": "综合教学楼D403会议室",
+      "detail_status": "read",
+      "notice_text": "标题：当 Copilot 加入团队：人工智能采纳与团队绩效\n日期和时间：2026-11-27 星期五 10:30 - 12:00\n地点：综合教学楼D403会议室\n主讲人：Prof. Navid Asgari 福特汉姆大学\n摘要：An unresolved question about AI is whether individual productivity gains carry over to established teams. We argue that individual AI adoption by team members can negatively affect team performance by disrupting coordination. By changing adopters’ customary activities, adoption erodes the predictive knowledge of one another’s actions on which coordination relies. We examine this account in collaborative software development following the release of GitHub Copilot in June 2021. Using a classifier we trained to detect AI-assisted code, we infer individual adoption dates and teams’ first exposure to an adopting member. We estimate exposure effects with the generalized synthetic control method, constructing counterfactual output from pre-exposure histories and never-exposed teams’ trajectories. In a monthly panel of 556 teams, exposure reduces output by about 3.6 merged pull requests per month, or 11 percent of pre-exposure output. The loss widens over the following year and holds in a broader sample of 6,801 teams. Consistent with a coordination account, losses are generally greater in larger teams, in teams with stronger interdependencies among members, and in teams dispersed across time zones, and smaller in teams with denser review networks. Exposure also increases activity-mix divergence, which accounts for part of the loss in a mediation analysis. These findings identify a collective cost of individual AI adoption: the organizational value of AI depends partly on how teams accommodate changes in members’ contributions.\n主讲人简介：Navid Asgari是福特汉姆大学加贝利商学院战略学副教授，暨格罗斯家族商业讲席教授。他的研究考察技术变革如何重塑知识与创新的组织方式。他的早期研究探讨了药物发现自动化技术如何重塑生物制药企业之间的合作。在组织间关系研究的基础上，他将研究方向转向企业内部，研究企业如何在其边界内组织知识流动并协调各方贡献。在Alfred P. Sloan基金会的资助下，他目前的工作考察人工智能如何变革知识生产与组织设计。他曾担任纽约 IBM 研究院的研究员，目前仍与该实验室保持持续合作，通过考察企业在已有发现的基础上进行构建、重组和转化的过程中知识如何演进，来延展这一研究。",
+      "detail_fetched": true,
+      "speaker": "Prof. Navid Asgari 福特汉姆大学",
+      "discipline": "管理",
+      "notice_fields": [
+        {
+          "label": "标题",
+          "value": "当 Copilot 加入团队：人工智能采纳与团队绩效"
+        },
+        {
+          "label": "日期和时间",
+          "value": "2026-11-27 星期五 10:30 - 12:00"
+        },
+        {
+          "label": "地点",
+          "value": "综合教学楼D403会议室"
+        },
+        {
+          "label": "主讲人",
+          "value": "Prof. Navid Asgari 福特汉姆大学"
+        },
+        {
+          "label": "摘要",
+          "value": "An unresolved question about AI is whether individual productivity gains carry over to established teams. We argue that individual AI adoption by team members can negatively affect team performance by disrupting coordination. By changing adopters’ customary activities, adoption erodes the predictive knowledge of one another’s actions on which coordination relies. We examine this account in collaborative software development following the release of GitHub Copilot in June 2021. Using a classifier we trained to detect AI-assisted code, we infer individual adoption dates and teams’ first exposure to an adopting member. We estimate exposure effects with the generalized synthetic control method, constructing counterfactual output from pre-exposure histories and never-exposed teams’ trajectories. In a monthly panel of 556 teams, exposure reduces output by about 3.6 merged pull requests per month, or 11 percent of pre-exposure output. The loss widens over the following year and holds in a broader sample of 6,801 teams. Consistent with a coordination account, losses are generally greater in larger teams, in teams with stronger interdependencies among members, and in teams dispersed across time zones, and smaller in teams with denser review networks. Exposure also increases activity-mix divergence, which accounts for part of the loss in a mediation analysis. These findings identify a collective cost of individual AI adoption: the organizational value of AI depends partly on how teams accommodate changes in members’ contributions."
+        },
+        {
+          "label": "主讲人简介",
+          "value": "Navid Asgari是福特汉姆大学加贝利商学院战略学副教授，暨格罗斯家族商业讲席教授。他的研究考察技术变革如何重塑知识与创新的组织方式。他的早期研究探讨了药物发现自动化技术如何重塑生物制药企业之间的合作。在组织间关系研究的基础上，他将研究方向转向企业内部，研究企业如何在其边界内组织知识流动并协调各方贡献。在Alfred P. Sloan基金会的资助下，他目前的工作考察人工智能如何变革知识生产与组织设计。他曾担任纽约 IBM 研究院的研究员，目前仍与该实验室保持持续合作，通过考察企业在已有发现的基础上进行构建、重组和转化的过程中知识如何演进，来延展这一研究。"
+        }
+      ]
+    },
+    {
+      "id": "cuhksz-sme-3701",
+      "title": "从对话到消费选择：平台 AI 购物助手与消费者需求",
+      "source_url": "https://sme.cuhk.edu.cn/event/3701",
+      "event_type": "学术讲座",
+      "published_on": "",
+      "time_text": "2026-11-27 星期五 10:30 - 12:00",
+      "starts_at": "2026-11-27T10:30+08:00",
+      "location": "综合教学楼D403会议室",
+      "detail_status": "read",
+      "notice_text": "标题：从对话到消费选择：平台 AI 购物助手与消费者需求\n日期和时间：2026-11-27 星期五 10:30 - 12:00\n地点：综合教学楼D403会议室\n主讲人：钟菡 多伦多大学\n摘要：We study how greater use of a platform-embedded AI assistant affects consumer search and demand. We run a large field experiment on Ctrip, a major Chinese online travel platform, and focus on the 756,310 users who had used the assistant before the experiment. The treatment makes the chat icon more salient, increasing AI chat requests by 9.8% and creating experimental variation in AI chat usage. Using the treatment- induced increase in chat requests to estimate the AI-usage channel, we find that AI chat usage increases activity at every stage of the purchase funnel: total search queries, browsing, clicks, and hotel orders. Click-through and conversion rates remain largely unchanged. We identify geographic demand activation as one mechanism: chat helps users translate broad and vague travel intent into specific locations and hotel options, expanding search toward distant provinces and niche scenic or leisure-oriented destinations. Our results show that shopping AI assistants can create value by complementing conventional search and activating exploration at the top of the purchase funnel, even when click-through and conversion rates remain unchanged.\n主讲人简介：钟菡现就读于多伦多大学罗特曼管理学院定量营销博士项目，将于2027年8月加入麦吉尔大学德索泰尔管理学院，担任市场营销助理教授。她的研究主要聚焦人工智能、数字营销与消费者行为，重点关注人工智能技术如何影响数字平台上的消费者搜索和购买决策。",
+      "detail_fetched": true,
+      "speaker": "钟菡 多伦多大学",
+      "discipline": "市场营销",
+      "notice_fields": [
+        {
+          "label": "标题",
+          "value": "从对话到消费选择：平台 AI 购物助手与消费者需求"
+        },
+        {
+          "label": "日期和时间",
+          "value": "2026-11-27 星期五 10:30 - 12:00"
+        },
+        {
+          "label": "地点",
+          "value": "综合教学楼D403会议室"
+        },
+        {
+          "label": "主讲人",
+          "value": "钟菡 多伦多大学"
+        },
+        {
+          "label": "摘要",
+          "value": "We study how greater use of a platform-embedded AI assistant affects consumer search and demand. We run a large field experiment on Ctrip, a major Chinese online travel platform, and focus on the 756,310 users who had used the assistant before the experiment. The treatment makes the chat icon more salient, increasing AI chat requests by 9.8% and creating experimental variation in AI chat usage. Using the treatment- induced increase in chat requests to estimate the AI-usage channel, we find that AI chat usage increases activity at every stage of the purchase funnel: total search queries, browsing, clicks, and hotel orders. Click-through and conversion rates remain largely unchanged. We identify geographic demand activation as one mechanism: chat helps users translate broad and vague travel intent into specific locations and hotel options, expanding search toward distant provinces and niche scenic or leisure-oriented destinations. Our results show that shopping AI assistants can create value by complementing conventional search and activating exploration at the top of the purchase funnel, even when click-through and conversion rates remain unchanged."
+        },
+        {
+          "label": "主讲人简介",
+          "value": "钟菡现就读于多伦多大学罗特曼管理学院定量营销博士项目，将于2027年8月加入麦吉尔大学德索泰尔管理学院，担任市场营销助理教授。她的研究主要聚焦人工智能、数字营销与消费者行为，重点关注人工智能技术如何影响数字平台上的消费者搜索和购买决策。"
+        }
+      ]
+    },
+    {
+      "id": "cuhksz-sme-3699",
+      "title": "评判贡献者：当 AI 降低贡献成本时，开源社区如何管控准入权限",
+      "source_url": "https://sme.cuhk.edu.cn/event/3699",
+      "event_type": "学术讲座",
+      "published_on": "",
+      "time_text": "2026-11-27 星期五 10:30 - 12:00",
+      "starts_at": "2026-11-27T10:30+08:00",
+      "location": "综合教学楼D604会议室",
+      "detail_status": "read",
+      "notice_text": "标题：评判贡献者：当 AI 降低贡献成本时，开源社区如何管控准入权限\n日期和时间：2026-11-27 星期五 10:30 - 12:00\n地点：综合教学楼D604会议室\n主讲人：Michail Batikas 新里斯本大学商业经济学院\n摘要：Anyone can propose a change to an open-source project, but only its maintainers decide which proposals to accept, and with them who enters the project. Generative AI makes proposals cheap to produce and tells a maintainer less about whether a change is sound, while checking a proposal has become costlier. We use a census of who closed the 2.3 million unmerged proposals (pull requests) that developers without write access sent to 92,000 of the 367,000 GitHub repositories we follow from 2021 to 2026. Maintainers' refusal of outside proposals was flat through 2024 and rose in 2025, most from mid-2025, when agents that open pull requests became cheap. It rose for newcomers and returning developers in about the same proportion and did not follow review load. In points, the rise fell mostly on newcomers who had left little trace, while newcomers who had first opened an issue were spared. Refused newcomers return about a third less often than accepted ones. No design isolated AI as the cause, so the timing is descriptive. We extend control theory to controllers without authority facing a technology held by those they control. They keep output control and raise its threshold, lean more on what they know about the sender, and the cost falls on the newcomers who have left the least trace of their work.\n主讲人简介：Michail Batikas是新里斯本大学商业经济学院的助理教授。Batikas研究数字平台与在线社区的治理模式，以及监管政策、新技术会为其带来哪些改变。相关研究成果发表于 Marketing Science与International Journal of Industrial Organization，并在 NBER Summer Institute、Workshop on Information Systems and Economics 等学术会议上报告。加入 Nova SBE 前，他曾任职于雷恩高等商学院、慕尼黑大学以及欧盟委员会联合研究中心。Batikas拥有庞培法布拉大学信息系统博士学位。",
+      "detail_fetched": true,
+      "speaker": "Michail Batikas 新里斯本大学商业经济学院",
+      "discipline": "信息系统与运营管理",
+      "notice_fields": [
+        {
+          "label": "标题",
+          "value": "评判贡献者：当 AI 降低贡献成本时，开源社区如何管控准入权限"
+        },
+        {
+          "label": "日期和时间",
+          "value": "2026-11-27 星期五 10:30 - 12:00"
+        },
+        {
+          "label": "地点",
+          "value": "综合教学楼D604会议室"
+        },
+        {
+          "label": "主讲人",
+          "value": "Michail Batikas 新里斯本大学商业经济学院"
+        },
+        {
+          "label": "摘要",
+          "value": "Anyone can propose a change to an open-source project, but only its maintainers decide which proposals to accept, and with them who enters the project. Generative AI makes proposals cheap to produce and tells a maintainer less about whether a change is sound, while checking a proposal has become costlier. We use a census of who closed the 2.3 million unmerged proposals (pull requests) that developers without write access sent to 92,000 of the 367,000 GitHub repositories we follow from 2021 to 2026. Maintainers' refusal of outside proposals was flat through 2024 and rose in 2025, most from mid-2025, when agents that open pull requests became cheap. It rose for newcomers and returning developers in about the same proportion and did not follow review load. In points, the rise fell mostly on newcomers who had left little trace, while newcomers who had first opened an issue were spared. Refused newcomers return about a third less often than accepted ones. No design isolated AI as the cause, so the timing is descriptive. We extend control theory to controllers without authority facing a technology held by those they control. They keep output control and raise its threshold, lean more on what they know about the sender, and the cost falls on the newcomers who have left the least trace of their work."
+        },
+        {
+          "label": "主讲人简介",
+          "value": "Michail Batikas是新里斯本大学商业经济学院的助理教授。Batikas研究数字平台与在线社区的治理模式，以及监管政策、新技术会为其带来哪些改变。相关研究成果发表于 Marketing Science与International Journal of Industrial Organization，并在 NBER Summer Institute、Workshop on Information Systems and Economics 等学术会议上报告。加入 Nova SBE 前，他曾任职于雷恩高等商学院、慕尼黑大学以及欧盟委员会联合研究中心。Batikas拥有庞培法布拉大学信息系统博士学位。"
+        }
+      ]
+    },
+    {
+      "id": "cuhksz-sme-3697",
+      "title": "关税与企业上游战略采购",
+      "source_url": "https://sme.cuhk.edu.cn/event/3697",
+      "event_type": "学术讲座",
+      "published_on": "",
+      "time_text": "2026-11-25 星期三 12:00 - 13:15",
+      "starts_at": "2026-11-25T12:00+08:00",
+      "location": "教学综合楼D，703会议室",
+      "detail_status": "read",
+      "notice_text": "标题：关税与企业上游战略采购\n日期和时间：2026-11-25 星期三 12:00 - 13:15\n地点：教学综合楼D，703会议室\n主讲人：赵敏渊 教授 圣路易斯华盛顿大学\n摘要：We identify a distinct real response to tariffs—upstream import shifting—whereby firms import the upstream components of tariff-exposed products and complete the assembly stage of production domestically. This tariff-avoidance strategy lowers tariff costs, preserves supply-chain flexibility, and offers the political benefit of resembling reshoring. Using transaction-level shipment data and product-level tariff shocks from 2011 to 2019, we find that tariff hikes lead firms to shift their imports upstream. Firms expand demand for assembly jobs but not for jobs tied to broader manufacturing activity. The response is stronger among firms with limited cost pass-through, greater concern over policy uncertainty, and higher political costs, but is undermined by supply-chain coordination costs and limited tax sophistication. Our findings document a distinct margin of supply chain adjustment motivated by tariff-avoidance incentives, extending research on the real effects of tax-based instruments from corporate income tax to tariffs.\n主讲人简介：Jean Zeng（曾洁银）现任新加坡国立大学商学院会计系助理教授。她本科毕业于清华大学经济系，随后在加州大学伯克利分校哈斯商学院获得会计学博士学位。她的研究主要关注信息以及社会与政治环境如何影响企业、投资者及各类市场参与者的决策行为，具体研究方向涵盖社会政治议题、企业创新、大数据与内幕交易等。其学术成果已发表于 Review of Accounting Studies、Contemporary Accounting Research、Journal of Financial and Quantitative Analysis 以及 Nature Human Behaviour 等多本国际知名学术期刊。",
+      "detail_fetched": true,
+      "speaker": "赵敏渊 教授 圣路易斯华盛顿大学",
+      "discipline": "会计",
+      "notice_fields": [
+        {
+          "label": "标题",
+          "value": "关税与企业上游战略采购"
+        },
+        {
+          "label": "日期和时间",
+          "value": "2026-11-25 星期三 12:00 - 13:15"
+        },
+        {
+          "label": "地点",
+          "value": "教学综合楼D，703会议室"
+        },
+        {
+          "label": "主讲人",
+          "value": "赵敏渊 教授 圣路易斯华盛顿大学"
+        },
+        {
+          "label": "摘要",
+          "value": "We identify a distinct real response to tariffs—upstream import shifting—whereby firms import the upstream components of tariff-exposed products and complete the assembly stage of production domestically. This tariff-avoidance strategy lowers tariff costs, preserves supply-chain flexibility, and offers the political benefit of resembling reshoring. Using transaction-level shipment data and product-level tariff shocks from 2011 to 2019, we find that tariff hikes lead firms to shift their imports upstream. Firms expand demand for assembly jobs but not for jobs tied to broader manufacturing activity. The response is stronger among firms with limited cost pass-through, greater concern over policy uncertainty, and higher political costs, but is undermined by supply-chain coordination costs and limited tax sophistication. Our findings document a distinct margin of supply chain adjustment motivated by tariff-avoidance incentives, extending research on the real effects of tax-based instruments from corporate income tax to tariffs."
+        },
+        {
+          "label": "主讲人简介",
+          "value": "Jean Zeng（曾洁银）现任新加坡国立大学商学院会计系助理教授。她本科毕业于清华大学经济系，随后在加州大学伯克利分校哈斯商学院获得会计学博士学位。她的研究主要关注信息以及社会与政治环境如何影响企业、投资者及各类市场参与者的决策行为，具体研究方向涵盖社会政治议题、企业创新、大数据与内幕交易等。其学术成果已发表于 Review of Accounting Studies、Contemporary Accounting Research、Journal of Financial and Quantitative Analysis 以及 Nature Human Behaviour 等多本国际知名学术期刊。"
+        }
+      ]
+    },
+    {
+      "id": "cuhksz-sme-3696",
+      "title": "一般化的孔多塞陪审团定理及其对区块链加权投票的启示",
+      "source_url": "https://sme.cuhk.edu.cn/event/3696",
+      "event_type": "学术讲座",
+      "published_on": "",
+      "time_text": "2026-11-23 星期一 10:30 - 12:00",
+      "starts_at": "2026-11-23T10:30+08:00",
+      "location": "综合教学楼D904会议室",
+      "detail_status": "read",
+      "notice_text": "标题：一般化的孔多塞陪审团定理及其对区块链加权投票的启示\n日期和时间：2026-11-23 星期一 10:30 - 12:00\n地点：综合教学楼D904会议室\n主讲人：Manuel Mueller-Frank 纳瓦拉大学\n摘要：We analyze information aggregation through weighted-majority voting, motivated by blockchain-based voting mechanisms with concentrated voting power, strategic voters, and token-denominated payoffs. We distinguish asymptotic aggregation---the existence of strategy profile sequences implementing the realized state with a probability converging to one---from asymptotic implementation, which requires such profiles to be Bayes--Nash equilibria. We show that, for every admissible information structure, balance---the existence of coalitions whose aggregate weight approaches one half---is necessary for asymptotic aggregation. Under weak additional conditions, balance is also sufficient for asymptotic robust aggregation, i.e., asymptotic aggregation for all admissible information structures. For such balanced weight sequences, constant-payment mechanisms satisfy asymptotic robust implementation if and only if the payment token is implementation invariant or satisfies positive implementation impact. By contrast, every majority-incentive mechanism, which directly rewards agreement with the implemented outcome, fails asymptotic robust implementation for every weight sequence and payment token type.\n主讲人简介：Manuel Mueller-Frank教授现任纳瓦拉大学经济学系教授。他于美国西北大学获得经济学博士和硕士学位，并于德国波恩大学获得经济学本科学位。他的研究聚焦于博弈论和信息经济学。其研究成果发表于多家国际知名学术期刊，包括 Econometrica 、 Review of Economic Studies 、 American Economic Journal: Microeconomics、Journal of Economic Theory 、 Theoretical Economics 、 Operations Research以及Mathematics of Operations Research 。",
+      "detail_fetched": true,
+      "speaker": "Manuel Mueller-Frank 纳瓦拉大学",
+      "discipline": "经济",
+      "notice_fields": [
+        {
+          "label": "标题",
+          "value": "一般化的孔多塞陪审团定理及其对区块链加权投票的启示"
+        },
+        {
+          "label": "日期和时间",
+          "value": "2026-11-23 星期一 10:30 - 12:00"
+        },
+        {
+          "label": "地点",
+          "value": "综合教学楼D904会议室"
+        },
+        {
+          "label": "主讲人",
+          "value": "Manuel Mueller-Frank 纳瓦拉大学"
+        },
+        {
+          "label": "摘要",
+          "value": "We analyze information aggregation through weighted-majority voting, motivated by blockchain-based voting mechanisms with concentrated voting power, strategic voters, and token-denominated payoffs. We distinguish asymptotic aggregation---the existence of strategy profile sequences implementing the realized state with a probability converging to one---from asymptotic implementation, which requires such profiles to be Bayes--Nash equilibria. We show that, for every admissible information structure, balance---the existence of coalitions whose aggregate weight approaches one half---is necessary for asymptotic aggregation. Under weak additional conditions, balance is also sufficient for asymptotic robust aggregation, i.e., asymptotic aggregation for all admissible information structures. For such balanced weight sequences, constant-payment mechanisms satisfy asymptotic robust implementation if and only if the payment token is implementation invariant or satisfies positive implementation impact. By contrast, every majority-incentive mechanism, which directly rewards agreement with the implemented outcome, fails asymptotic robust implementation for every weight sequence and payment token type."
+        },
+        {
+          "label": "主讲人简介",
+          "value": "Manuel Mueller-Frank教授现任纳瓦拉大学经济学系教授。他于美国西北大学获得经济学博士和硕士学位，并于德国波恩大学获得经济学本科学位。他的研究聚焦于博弈论和信息经济学。其研究成果发表于多家国际知名学术期刊，包括 Econometrica 、 Review of Economic Studies 、 American Economic Journal: Microeconomics、Journal of Economic Theory 、 Theoretical Economics 、 Operations Research以及Mathematics of Operations Research 。"
+        }
+      ]
+    },
+    {
+      "id": "cuhksz-sme-3695",
+      "title": "含有大量生成控制变量的回归分析",
+      "source_url": "https://sme.cuhk.edu.cn/event/3695",
+      "event_type": "学术讲座",
+      "published_on": "",
+      "time_text": "2026-11-20 星期五 11:00 - 12:30",
+      "starts_at": "2026-11-20T11:00+08:00",
+      "location": "综合教学楼D904会议室",
+      "detail_status": "read",
+      "notice_text": "标题：含有大量生成控制变量的回归分析\n日期和时间：2026-11-20 星期五 11:00 - 12:30\n地点：综合教学楼D904会议室\n主讲人：Timothy Christensen 耶鲁大学\n摘要：We consider linear regression when some covariates are endogenous, a variable sufficient to control for endogeneity exists but is latent, and the practitioner can generate many proxies for the latent control. For instance, one could cheaply but imperfectly impute the latent control using different AI/ML methods, each generating a different proxy. There are several options the practitioner might consider in this scenario: including all proxies or factors computed from the proxies as controls, instrumental variables estimation, and some nonlinear variants thereof. We use a transparent model to derive the implicit estimand each approach targets, determine when these estimands recover the parameter of interest, and provide some practical recommendations. We show that with a sufficiently rich set of generated controls, practitioners can consistently estimate the parameter of interest without relying on validation data.\n主讲人简介：Timothy Christensen是耶鲁大学经济学教授。加入耶鲁大学之前，他曾任伦敦大学学院经济学教授。2014年，他在耶鲁大学获得经济学博士学位。他的研究领域广泛，涵盖理论计量经济学与应用计量经济学、金融计量经济学，以及统计学与数据科学。近期，他主要研究计量经济学与机器学习的交叉领域，致力于将非结构化数据融入定量经济建模。他曾获得美国国家科学基金会和欧洲研究委员会的资助。",
+      "detail_fetched": true,
+      "speaker": "Timothy Christensen 耶鲁大学",
+      "discipline": "经济",
+      "notice_fields": [
+        {
+          "label": "标题",
+          "value": "含有大量生成控制变量的回归分析"
+        },
+        {
+          "label": "日期和时间",
+          "value": "2026-11-20 星期五 11:00 - 12:30"
+        },
+        {
+          "label": "地点",
+          "value": "综合教学楼D904会议室"
+        },
+        {
+          "label": "主讲人",
+          "value": "Timothy Christensen 耶鲁大学"
+        },
+        {
+          "label": "摘要",
+          "value": "We consider linear regression when some covariates are endogenous, a variable sufficient to control for endogeneity exists but is latent, and the practitioner can generate many proxies for the latent control. For instance, one could cheaply but imperfectly impute the latent control using different AI/ML methods, each generating a different proxy. There are several options the practitioner might consider in this scenario: including all proxies or factors computed from the proxies as controls, instrumental variables estimation, and some nonlinear variants thereof. We use a transparent model to derive the implicit estimand each approach targets, determine when these estimands recover the parameter of interest, and provide some practical recommendations. We show that with a sufficiently rich set of generated controls, practitioners can consistently estimate the parameter of interest without relying on validation data."
+        },
+        {
+          "label": "主讲人简介",
+          "value": "Timothy Christensen是耶鲁大学经济学教授。加入耶鲁大学之前，他曾任伦敦大学学院经济学教授。2014年，他在耶鲁大学获得经济学博士学位。他的研究领域广泛，涵盖理论计量经济学与应用计量经济学、金融计量经济学，以及统计学与数据科学。近期，他主要研究计量经济学与机器学习的交叉领域，致力于将非结构化数据融入定量经济建模。他曾获得美国国家科学基金会和欧洲研究委员会的资助。"
+        }
+      ]
+    },
+    {
+      "id": "cuhksz-sme-3690",
+      "title": "接力棒的传递：气候行动、资产出售与天然气燃烧排放",
+      "source_url": "https://sme.cuhk.edu.cn/event/3690",
+      "event_type": "学术讲座",
+      "published_on": "",
+      "time_text": "2026-11-13 星期五 11:30 - 13:00",
+      "starts_at": "2026-11-13T11:30+08:00",
+      "location": "综合教学楼C102会议室",
+      "detail_status": "read",
+      "notice_text": "标题：接力棒的传递：气候行动、资产出售与天然气燃烧排放\n日期和时间：2026-11-13 星期五 11:30 - 13:00\n地点：综合教学楼C102会议室\n主讲人：徐胜君 阿尔伯塔大学\n摘要：We study how oil well transactions between public and private firms affect carbon emissions. Using precise geographic coordinates to link wells to gas flaring events detected in satellite imagery, we show that wells sold by public firms to private operators experience increased flaring intensity relative to geographically adjacent, non-transacted control wells. Further tests suggest that this increase is unlikely to reflect the selection of increasingly polluting wells, and is more consistent with private acquirers, who face weaker environmental scrutiny, raising flaring at the wells they purchase. Our findings suggest a novel channel through which environmental shareholder pressure can prove counterproductive: porous firm boundaries facilitate the transfer of polluting assets to operators willing to increase emissions.\n主讲人简介：徐胜君教授现任阿尔伯塔大学（ University of Alberta ）金融学助理教授。他的研究领域涵盖公司金融、劳动经济学、家庭金融与政治经济学，主要考察公共政策与制度摩擦如何影响企业投资决策、劳动力配置以及家庭财务表现。 徐教授的研究成果发表于《金融研究评论》（ Review of Financial Studies ）、《管理科学》（ Management Science ）、《公司金融评论》（ Review of Corporate Finance Studies ）以及《公司金融杂志》（ Journal of Corporate Finance ）等国际权威期刊。",
+      "detail_fetched": true,
+      "speaker": "徐胜君 阿尔伯塔大学",
+      "discipline": "金融",
+      "notice_fields": [
+        {
+          "label": "标题",
+          "value": "接力棒的传递：气候行动、资产出售与天然气燃烧排放"
+        },
+        {
+          "label": "日期和时间",
+          "value": "2026-11-13 星期五 11:30 - 13:00"
+        },
+        {
+          "label": "地点",
+          "value": "综合教学楼C102会议室"
+        },
+        {
+          "label": "主讲人",
+          "value": "徐胜君 阿尔伯塔大学"
+        },
+        {
+          "label": "摘要",
+          "value": "We study how oil well transactions between public and private firms affect carbon emissions. Using precise geographic coordinates to link wells to gas flaring events detected in satellite imagery, we show that wells sold by public firms to private operators experience increased flaring intensity relative to geographically adjacent, non-transacted control wells. Further tests suggest that this increase is unlikely to reflect the selection of increasingly polluting wells, and is more consistent with private acquirers, who face weaker environmental scrutiny, raising flaring at the wells they purchase. Our findings suggest a novel channel through which environmental shareholder pressure can prove counterproductive: porous firm boundaries facilitate the transfer of polluting assets to operators willing to increase emissions."
+        },
+        {
+          "label": "主讲人简介",
+          "value": "徐胜君教授现任阿尔伯塔大学（ University of Alberta ）金融学助理教授。他的研究领域涵盖公司金融、劳动经济学、家庭金融与政治经济学，主要考察公共政策与制度摩擦如何影响企业投资决策、劳动力配置以及家庭财务表现。 徐教授的研究成果发表于《金融研究评论》（ Review of Financial Studies ）、《管理科学》（ Management Science ）、《公司金融评论》（ Review of Corporate Finance Studies ）以及《公司金融杂志》（ Journal of Corporate Finance ）等国际权威期刊。"
+        }
+      ]
+    },
+    {
+      "id": "cuhksz-sme-3686",
+      "title": "为何抢先？信息价值与全球专利申请战略",
+      "source_url": "https://sme.cuhk.edu.cn/event/3686",
+      "event_type": "学术讲座",
+      "published_on": "",
+      "time_text": "2026-11-02 星期一 12:00 - 13:30",
+      "starts_at": "2026-11-02T12:00+08:00",
+      "location": "综合教学楼D403会议室",
+      "detail_status": "read",
+      "notice_text": "标题：为何抢先？信息价值与全球专利申请战略\n日期和时间：2026-11-02 星期一 12:00 - 13:30\n地点：综合教学楼D403会议室\n主讲人：赵敏渊 教授 圣路易斯华盛顿大学\n摘要：The Patent Cooperation Treaty (PCT) provides firms a streamlined path to global patent protection, allowing them to defer national-phase entry for 30–31 months while preserving priority rights. Although waiting allows firms to learn more about an invention's technological and market potential, some firms choose to enter foreign jurisdictions earlier. We argue that firms' decisions about when and where to seek patent protection reflect a trade-off between the option value of waiting and the informational value of patent examination. Because patent offices differ in stringency, even an anticipated grant from a more lenient office provides limited assurance that an invention will qualify for protection elsewhere. Firms can therefore benefit from seeking examination in a stringent jurisdiction early, obtaining informative evidence while preserving the option to defer entry into other jurisdictions. Using a sample of PCT patent families filed by Fortune Global 500 firms from 2010 to 2018, we find that families originating in more lenient offices are more likely to enter foreign jurisdictions early, and that conditional on foreign entry, firms tend to approach more stringent offices first. Although initial filing locations are largely anchored in the geography of invention and firms' home countries, firms that diversify their initial filing locations are more likely to start with a more stringent office. The rush, then, reflects firms' efforts to generate information through early examination to guide their global patenting decisions.\n主讲人简介：赵敏渊现任美国圣路易斯华盛顿大学奥林商学院战略学副教授。她的研究聚焦全球背景下企业战略与外部环境之间的相互作用，尤其关注跨国企业的创新与知识产权战略。她目前担任多个战略管理期刊的编委，相关研究成果发表于 Management Science 、 Strategic Management Journal 和 Journal of International Business Studies 等国际顶尖学术期刊。加入奥林商学院之前，赵敏渊曾任教于明尼苏达大学卡尔森商学院、密歇根大学罗斯商学院和宾夕法尼亚大学沃顿商学院。她曾多次获得教学奖项，涵盖密歇根大学、新加坡国立大学与加州大学洛杉矶分校的联合 EMBA 项目、沃顿商学院 MBA 项目，以及华盛顿大学圣路易斯和上海的 EMBA 项目。她也曾在创业企业、智库和汽车行业有工作经验。",
+      "detail_fetched": true,
+      "speaker": "赵敏渊 教授 圣路易斯华盛顿大学",
+      "discipline": "管理",
+      "notice_fields": [
+        {
+          "label": "标题",
+          "value": "为何抢先？信息价值与全球专利申请战略"
+        },
+        {
+          "label": "日期和时间",
+          "value": "2026-11-02 星期一 12:00 - 13:30"
+        },
+        {
+          "label": "地点",
+          "value": "综合教学楼D403会议室"
+        },
+        {
+          "label": "主讲人",
+          "value": "赵敏渊 教授 圣路易斯华盛顿大学"
+        },
+        {
+          "label": "摘要",
+          "value": "The Patent Cooperation Treaty (PCT) provides firms a streamlined path to global patent protection, allowing them to defer national-phase entry for 30–31 months while preserving priority rights. Although waiting allows firms to learn more about an invention's technological and market potential, some firms choose to enter foreign jurisdictions earlier. We argue that firms' decisions about when and where to seek patent protection reflect a trade-off between the option value of waiting and the informational value of patent examination. Because patent offices differ in stringency, even an anticipated grant from a more lenient office provides limited assurance that an invention will qualify for protection elsewhere. Firms can therefore benefit from seeking examination in a stringent jurisdiction early, obtaining informative evidence while preserving the option to defer entry into other jurisdictions. Using a sample of PCT patent families filed by Fortune Global 500 firms from 2010 to 2018, we find that families originating in more lenient offices are more likely to enter foreign jurisdictions early, and that conditional on foreign entry, firms tend to approach more stringent offices first. Although initial filing locations are largely anchored in the geography of invention and firms' home countries, firms that diversify their initial filing locations are more likely to start with a more stringent office. The rush, then, reflects firms' efforts to generate information through early examination to guide their global patenting decisions."
+        },
+        {
+          "label": "主讲人简介",
+          "value": "赵敏渊现任美国圣路易斯华盛顿大学奥林商学院战略学副教授。她的研究聚焦全球背景下企业战略与外部环境之间的相互作用，尤其关注跨国企业的创新与知识产权战略。她目前担任多个战略管理期刊的编委，相关研究成果发表于 Management Science 、 Strategic Management Journal 和 Journal of International Business Studies 等国际顶尖学术期刊。加入奥林商学院之前，赵敏渊曾任教于明尼苏达大学卡尔森商学院、密歇根大学罗斯商学院和宾夕法尼亚大学沃顿商学院。她曾多次获得教学奖项，涵盖密歇根大学、新加坡国立大学与加州大学洛杉矶分校的联合 EMBA 项目、沃顿商学院 MBA 项目，以及华盛顿大学圣路易斯和上海的 EMBA 项目。她也曾在创业企业、智库和汽车行业有工作经验。"
+        }
+      ]
+    },
+    {
+      "id": "cuhksz-sme-3685",
+      "title": "理解公司债超额收益",
+      "source_url": "https://sme.cuhk.edu.cn/event/3685",
+      "event_type": "学术讲座",
+      "published_on": "",
+      "time_text": "2026-11-02 星期一 11:30 - 13:00",
+      "starts_at": "2026-11-02T11:30+08:00",
+      "location": "综合教学楼A503会议室",
+      "detail_status": "read",
+      "notice_text": "标题：理解公司债超额收益\n日期和时间：2026-11-02 星期一 11:30 - 13:00\n地点：综合教学楼A503会议室\n主讲人：宋兆刚 新加坡管理大学 约翰斯·霍普金斯大学\n摘要：This paper provides a comprehensive analysis of excess returns specific to corporate bonds. We construct a measure of excess returns that uses synthetic Treasury securities with identical cash flows as benchmarks, thereby fully removing interest-rate effects and isolating the component of returns specific to corporate bonds. Using a monthly sample from 2002 to 2024, we find that corporate-bond-specific excess returns differ significantly from standard, T-bill-based excess returns, both on average and in the cross section. We further examine the effects of a broad set of bond-level characteristics and systematic risk factors on corporate-bond-specific excess returns. In addition, we decompose interest-rate effects into duration and higher-order components. Together, these findings provide a foundational benchmark for future research on corporate bond returns.\n主讲人简介：宋兆刚（Zhaogang Song），现任新加坡管理大学李光前商学院金融学教授、丰树房地产讲席教授，并（休职期间）兼任约翰斯·霍普金斯大学凯瑞商学院金融学教授及 R. Clayton Emory 房地产与基础设施讲席教授。他曾任美联储理事会经济学家，为联邦公开市场委员会（FOMC）监测分析金融市场动态，并曾担任美国商品期货交易委员会（CFTC）学术专家。其研究领域涵盖固定收益市场、金融中介、货币政策与房地产金融，注重运用资产定价、市场结构与流动性、金融中介及宏观金融等多种分析框架。研究成果发表于《金融学杂志》《金融研究评论》《金融经济学杂志》等顶级学术期刊，并曾获多项重要研究奖项。他拥有康奈尔大学经济学博士学位。",
+      "detail_fetched": true,
+      "speaker": "宋兆刚 新加坡管理大学 约翰斯·霍普金斯大学",
+      "discipline": "金融",
+      "notice_fields": [
+        {
+          "label": "标题",
+          "value": "理解公司债超额收益"
+        },
+        {
+          "label": "日期和时间",
+          "value": "2026-11-02 星期一 11:30 - 13:00"
+        },
+        {
+          "label": "地点",
+          "value": "综合教学楼A503会议室"
+        },
+        {
+          "label": "主讲人",
+          "value": "宋兆刚 新加坡管理大学 约翰斯·霍普金斯大学"
+        },
+        {
+          "label": "摘要",
+          "value": "This paper provides a comprehensive analysis of excess returns specific to corporate bonds. We construct a measure of excess returns that uses synthetic Treasury securities with identical cash flows as benchmarks, thereby fully removing interest-rate effects and isolating the component of returns specific to corporate bonds. Using a monthly sample from 2002 to 2024, we find that corporate-bond-specific excess returns differ significantly from standard, T-bill-based excess returns, both on average and in the cross section. We further examine the effects of a broad set of bond-level characteristics and systematic risk factors on corporate-bond-specific excess returns. In addition, we decompose interest-rate effects into duration and higher-order components. Together, these findings provide a foundational benchmark for future research on corporate bond returns."
+        },
+        {
+          "label": "主讲人简介",
+          "value": "宋兆刚（Zhaogang Song），现任新加坡管理大学李光前商学院金融学教授、丰树房地产讲席教授，并（休职期间）兼任约翰斯·霍普金斯大学凯瑞商学院金融学教授及 R. Clayton Emory 房地产与基础设施讲席教授。他曾任美联储理事会经济学家，为联邦公开市场委员会（FOMC）监测分析金融市场动态，并曾担任美国商品期货交易委员会（CFTC）学术专家。其研究领域涵盖固定收益市场、金融中介、货币政策与房地产金融，注重运用资产定价、市场结构与流动性、金融中介及宏观金融等多种分析框架。研究成果发表于《金融学杂志》《金融研究评论》《金融经济学杂志》等顶级学术期刊，并曾获多项重要研究奖项。他拥有康奈尔大学经济学博士学位。"
+        }
+      ]
+    },
+    {
+      "id": "cuhksz-sme-3683",
+      "title": "通过暗数据衡量员工投入度：预测员工事前离职风险的关键绩效指标",
+      "source_url": "https://sme.cuhk.edu.cn/event/3683",
+      "event_type": "学术讲座",
+      "published_on": "",
+      "time_text": "2026-10-30 星期五 10:30 - 12:00",
+      "starts_at": "2026-10-30T10:30+08:00",
+      "location": "会议楼Ⅱ，102会议室",
+      "detail_status": "read",
+      "notice_text": "标题：通过暗数据衡量员工投入度：预测员工事前离职风险的关键绩效指标\n日期和时间：2026-10-30 星期五 10:30 - 12:00\n地点：会议楼Ⅱ，102会议室\n主讲人：Yingfei Fiona Wang教授 新加坡国立大学\n摘要：Employee commitment to the firm is an economically important but unobservable state variable in human capital management: employees hold private information about their intent to stay, and firms typically learn of a departure only at resignation, when intervention is no longer possible. We develop and validate an ex ante measure of employee-level turnover risk—a forward-looking predictive key performance indicator (KPI)—from two types of “dark” data that firms already collect as a byproduct of operations: attendance records and Office Automation (OA) logs. Machine learning models trained on these data improve out-of-sample turnover prediction by 36–38% over a benchmark based on curated employee profile data, and the two data sources are largely substitutable, consistent with their being noisy signals of the same latent construct. Two validation analyses indicate that the measure captures commitment rather than a statistical artifact: a parsimonious, theory-driven commitment index recovers roughly one-half to two-thirds of the data-driven models’ predictive gains, and employees with higher predicted turnover risk exhibit significantly lower engagement on the firm’s enterprise social media platform, an independent data source excluded from the prediction models. Our results establish ex ante turnover risk as a measurable leading indicator of human capital risk within the firm.\n主讲人简介：Fiona Wang 博士现任新加坡国立大学商学院会计学系助理教授。她的研究主要关注信息如何帮助企业管理人力资本，以实现绩效目标。研究领域涵盖激励机制与绩效评价体系的设计与实施、数字化赋能在企业管理中的应用，以及企业文化、员工福利等非正式管理控制机制。她综合运用档案数据、实地研究及问卷调查等方法，致力于深入探讨与组织决策者密切相关的实际问题，并为企业管理实践及相关政策制定提供有价值的参考。",
+      "detail_fetched": true,
+      "speaker": "Yingfei Fiona Wang教授 新加坡国立大学",
+      "discipline": "会计",
+      "notice_fields": [
+        {
+          "label": "标题",
+          "value": "通过暗数据衡量员工投入度：预测员工事前离职风险的关键绩效指标"
+        },
+        {
+          "label": "日期和时间",
+          "value": "2026-10-30 星期五 10:30 - 12:00"
+        },
+        {
+          "label": "地点",
+          "value": "会议楼Ⅱ，102会议室"
+        },
+        {
+          "label": "主讲人",
+          "value": "Yingfei Fiona Wang教授 新加坡国立大学"
+        },
+        {
+          "label": "摘要",
+          "value": "Employee commitment to the firm is an economically important but unobservable state variable in human capital management: employees hold private information about their intent to stay, and firms typically learn of a departure only at resignation, when intervention is no longer possible. We develop and validate an ex ante measure of employee-level turnover risk—a forward-looking predictive key performance indicator (KPI)—from two types of “dark” data that firms already collect as a byproduct of operations: attendance records and Office Automation (OA) logs. Machine learning models trained on these data improve out-of-sample turnover prediction by 36–38% over a benchmark based on curated employee profile data, and the two data sources are largely substitutable, consistent with their being noisy signals of the same latent construct. Two validation analyses indicate that the measure captures commitment rather than a statistical artifact: a parsimonious, theory-driven commitment index recovers roughly one-half to two-thirds of the data-driven models’ predictive gains, and employees with higher predicted turnover risk exhibit significantly lower engagement on the firm’s enterprise social media platform, an independent data source excluded from the prediction models. Our results establish ex ante turnover risk as a measurable leading indicator of human capital risk within the firm."
+        },
+        {
+          "label": "主讲人简介",
+          "value": "Fiona Wang 博士现任新加坡国立大学商学院会计学系助理教授。她的研究主要关注信息如何帮助企业管理人力资本，以实现绩效目标。研究领域涵盖激励机制与绩效评价体系的设计与实施、数字化赋能在企业管理中的应用，以及企业文化、员工福利等非正式管理控制机制。她综合运用档案数据、实地研究及问卷调查等方法，致力于深入探讨与组织决策者密切相关的实际问题，并为企业管理实践及相关政策制定提供有价值的参考。"
+        }
+      ]
+    },
+    {
+      "id": "cuhksz-sme-3682",
+      "title": "薪酬预测与借贷",
+      "source_url": "https://sme.cuhk.edu.cn/event/3682",
+      "event_type": "学术讲座",
+      "published_on": "",
+      "time_text": "2026-10-26 星期一 12:00 - 13:15",
+      "starts_at": "2026-10-26T12:00+08:00",
+      "location": "综合教学楼D504会议室",
+      "detail_status": "read",
+      "notice_text": "标题：薪酬预测与借贷\n日期和时间：2026-10-26 星期一 12:00 - 13:15\n地点：综合教学楼D504会议室\n主讲人：Aytekin Ertan教授 伦敦商学院\n摘要：Using confidential supervisory data from the Federal Reserve’s FR Y-14 collections, we examine the implications of the accuracy with which banks project their own compensation expense. We find that banks underproject compensation on average and that they project performance-contingent pay less accurately than salaries and benefits. Projection errors predict lending, and the direction of the error matters: banks whose realized compensation falls short of their projections subsequently reduce loan growth, whereas compensation above projections is not followed by any change. For fixed compensation, errors in either direction are followed by lower lending, consistent with planning quality carrying information about decisions; for variable compensation, only shortfalls matter, consistent with planning quality and with realized performance. Banks that plan larger reductions in compensation under the severely adverse scenario exhibit modestly lower subsequent tail risk. Overall, our inferences suggest that supervisory projections of operating expenses are informative about the quality of banks’ internal information.\n主讲人简介：Aytekin Ertan 教授于 2014年从耶鲁大学获得博士学位后加入伦敦商学院。他的研究分为三个方向：披露监管的实际影响、会计在银行业与信贷契约中的作用，以及银行监管与财务报告之间的相互作用。 Aytekin 教授在顶级期刊上广泛发表研究成果，包括《会计评论》（ Accounting Review ）、《会计与经济学杂志》（ Journal of Accounting & Economics ）、《会计研究杂志》（ Journal of Accounting Research ）、《会计研究评论》（ Review of Accounting Studies ）和《金融研究评论》（ Review of Financial Studies ）。他为众多学术刊物担任审稿人，并担任《会计评论》（ Accounting Review ）、《会计研究评论》（ Review of Accounting Studies ）和《当代会计研究》（ Contemporary Accounting Research ）的编委。 在伦敦商学院， Aytekin 教授仅在高管教育项目中教授并购、私募股权、估值以及财务报告与分析。他负责并购项目，并为全球数十家企业客户交付定制课程。他还曾在 EMBA 、全日制 MBA 、金融硕士和博士项目中授课。",
+      "detail_fetched": true,
+      "speaker": "Aytekin Ertan教授 伦敦商学院",
+      "discipline": "会计",
+      "notice_fields": [
+        {
+          "label": "标题",
+          "value": "薪酬预测与借贷"
+        },
+        {
+          "label": "日期和时间",
+          "value": "2026-10-26 星期一 12:00 - 13:15"
+        },
+        {
+          "label": "地点",
+          "value": "综合教学楼D504会议室"
+        },
+        {
+          "label": "主讲人",
+          "value": "Aytekin Ertan教授 伦敦商学院"
+        },
+        {
+          "label": "摘要",
+          "value": "Using confidential supervisory data from the Federal Reserve’s FR Y-14 collections, we examine the implications of the accuracy with which banks project their own compensation expense. We find that banks underproject compensation on average and that they project performance-contingent pay less accurately than salaries and benefits. Projection errors predict lending, and the direction of the error matters: banks whose realized compensation falls short of their projections subsequently reduce loan growth, whereas compensation above projections is not followed by any change. For fixed compensation, errors in either direction are followed by lower lending, consistent with planning quality carrying information about decisions; for variable compensation, only shortfalls matter, consistent with planning quality and with realized performance. Banks that plan larger reductions in compensation under the severely adverse scenario exhibit modestly lower subsequent tail risk. Overall, our inferences suggest that supervisory projections of operating expenses are informative about the quality of banks’ internal information."
+        },
+        {
+          "label": "主讲人简介",
+          "value": "Aytekin Ertan 教授于 2014年从耶鲁大学获得博士学位后加入伦敦商学院。他的研究分为三个方向：披露监管的实际影响、会计在银行业与信贷契约中的作用，以及银行监管与财务报告之间的相互作用。 Aytekin 教授在顶级期刊上广泛发表研究成果，包括《会计评论》（ Accounting Review ）、《会计与经济学杂志》（ Journal of Accounting & Economics ）、《会计研究杂志》（ Journal of Accounting Research ）、《会计研究评论》（ Review of Accounting Studies ）和《金融研究评论》（ Review of Financial Studies ）。他为众多学术刊物担任审稿人，并担任《会计评论》（ Accounting Review ）、《会计研究评论》（ Review of Accounting Studies ）和《当代会计研究》（ Contemporary Accounting Research ）的编委。 在伦敦商学院， Aytekin 教授仅在高管教育项目中教授并购、私募股权、估值以及财务报告与分析。他负责并购项目，并为全球数十家企业客户交付定制课程。他还曾在 EMBA 、全日制 MBA 、金融硕士和博士项目中授课。"
+        }
+      ]
+    }
+  ]
+}
