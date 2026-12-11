@@ -551,20 +551,6 @@ def create_app(project_root=ROOT):
             expected = f"https://{request.host}" if cloud and app.config["SESSION_COOKIE_SECURE"] else request.host_url.rstrip("/")
             if (cloud or origin) and origin != expected:
                 abort(403, "请求须由本页面发起。")
-            path = request.path
-            if cloud and path.startswith("/api/"):
-                limit_expensive_request(path)
-
-    def limit_expensive_request(path):
-        costly = (
-            path in {"/api/comparison/conclusion", "/api/lectures/rank", "/api/topics/suggest-question",
-                     "/api/topics/overview", "/api/papers/lookup", "/api/discovery/search"}
-            or path.startswith("/api/prepare/")
-            or path.endswith(("/generate", "/study-order", "/poster-info", "/lecture-info", "/push-text"))
-        )
-        if costly and cloud.configured:
-            cloud.consume("session:" + session["workspace"], 35)
-            cloud.consume("site:tools", 300)
 
     def workspace_image(folder, image):
         filename = f"{image['id']}.{image['kind']}"

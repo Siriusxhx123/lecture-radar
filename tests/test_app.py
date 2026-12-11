@@ -212,6 +212,27 @@ def test_hosted_session_state_isolated(tmp_path, monkeypatch):
     assert all("隔离课题" not in value for value in records.values())
 
 
+def test_hosted_ai_request_skips_the_usage_quota(tmp_path, monkeypatch):
+    from cloud_storage import BrowserStorage
+
+    monkeypatch.setenv("RADAR_HOSTED", "1")
+    monkeypatch.setenv("RADAR_SESSION_SECRET", "sandbox" * 9)
+    monkeypatch.setenv("UPSTASH_REDIS_REST_URL", "https://example.invalid")
+    monkeypatch.setenv("UPSTASH_REDIS_REST_TOKEN", "fake")
+    quota = Mock(side_effect=site.ServiceError("体验额度已用完。", 429))
+    monkeypatch.setattr(BrowserStorage, "consume", quota)
+    monkeypatch.setattr(site, "ask_model", Mock(return_value={"question": "排队信息如何影响选择？"}))
+
+    hosted = site.create_app(tmp_path).test_client()
+    host = "https://radar.example"
+    response = hosted.post("/api/topics/suggest-question", base_url=host, headers={"Origin": host},
+                           json={"name": "排队与信息设计"})
+
+    assert response.status_code == 200
+    assert response.json["question"] == "排队信息如何影响选择？"
+    quota.assert_not_called()
+
+
 def test_account_migrates_guest_and_syncs_across_browsers(tmp_path, monkeypatch):
     from account_access import REGISTER
     from cloud_storage import BrowserStorage
