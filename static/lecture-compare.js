@@ -112,9 +112,26 @@ function renderComparison() {
   }
   const count = events.length;
   const preferred = currentPreference()?.id;
+  const dock = $("compare-dock");
+  const selection = $("compare-dock-selection");
+  selection.hidden = !count;
+  selection.replaceChildren(...events.map(event => {
+    const title = displayedTitle(event);
+    const row = element("li");
+    const remove = topicButton("×", () => {
+      const index = comparison.ids.indexOf(event.id);
+      changeComparison(event.id, true);
+      const remaining = selection.querySelectorAll("button");
+      (remaining[Math.min(index, remaining.length - 1)] || $("compare-open")).focus();
+    }, "text-button compare-dock-remove");
+    remove.setAttribute("aria-label", `移出对比：${title}`);
+    row.append(element("span", title), remove);
+    return row;
+  }));
+  dock.classList.toggle("has-selection", count > 0);
   $("compare-dock-clear").hidden = !count;
   $("compare-count").textContent = `${count} / ${comparisonLimit}`;
-  $("compare-dock").classList.remove("has-feedback");
+  dock.classList.remove("has-feedback");
   $("compare-hint").textContent = count < 2 ? "拖入讲座，至少选 2 场" : "打开并排对比";
   for (const button of document.querySelectorAll(".compare-toggle[data-compare-id]")) updateCompareToggle(button);
   $("compare-clear").hidden = !count;
@@ -286,6 +303,8 @@ function bindLectureComparison() {
   $("compare-dock-min").addEventListener("click", event => {
     const collapsed = dock.classList.toggle("is-collapsed");
     const button = event.currentTarget;
+    $("compare-dock-body").hidden = collapsed;
+    button.setAttribute("aria-expanded", String(!collapsed));
     button.textContent = collapsed ? "＋" : "−";
     button.setAttribute("aria-label", collapsed ? "展开对比托盘" : "收起对比托盘");
     button.title = collapsed ? "展开托盘" : "收起托盘";

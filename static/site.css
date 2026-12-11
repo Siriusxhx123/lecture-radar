@@ -299,8 +299,20 @@ h1 { font-size: clamp(2.1rem, 3.5vw, 3.25rem); letter-spacing: -.025em; }
 #discovery-results .lecture-actions .button, .mail-entry .mail-open { background: transparent; border-color: transparent; }
 .library-columns, .library-wechat-heading { background: #efeee5; }
 .library-scopes button[aria-pressed="true"] { background: var(--green); border-color: var(--green); }
-.mail-settings { border-block: 1px solid var(--border); padding: .7rem 0; margin-bottom: 1rem; }
-.mail-settings .panel { margin: .75rem 0 0; }
+.mail-settings { margin-bottom: .75rem; border: 1px solid var(--border); border-radius: .65rem; background: var(--surface); }
+.mail-settings > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: .85rem;
+  min-height: 3rem; padding: .7rem 1rem; border-radius: inherit; list-style: none;
+}
+.mail-settings > summary::-webkit-details-marker { display: none; }
+.mail-settings > summary::after {
+  content: ""; flex: none; width: .45rem; height: .45rem; margin-right: .15rem;
+  border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-.13rem) rotate(45deg);
+}
+.mail-settings[open] > summary::after { transform: translateY(.1rem) rotate(225deg); }
+.mail-settings > summary:hover { background: var(--light-green); }
+.mail-settings-body { padding: .2rem 1rem 1rem; border-top: 1px solid var(--border); }
+#mail-form .button { margin-top: .65rem; }
 .mail-list-tools { justify-content: flex-start; }
 .button.primary:hover { background: #193e2a; }
 @media (max-width: 850px) {
@@ -364,6 +376,17 @@ h1 { font-size: clamp(2.1rem, 3.5vw, 3.25rem); letter-spacing: -.025em; }
   border-radius: .7rem;
   box-shadow: 0 .2rem .9rem #403d2a1f;
 }
+.compare-dock.has-selection:not(.is-collapsed) { width: min(19rem, calc(100vw - 8.3rem)); }
+#compare-dock-selection {
+  display: grid; gap: .35rem; margin: .25rem .55rem .4rem; padding: 0; list-style: none;
+  max-height: min(12rem, 38vh); overflow: auto; overscroll-behavior: contain;
+}
+#compare-dock-selection li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: .3rem;
+  padding: .35rem .45rem; background: var(--background); border-radius: .35rem;
+  font-size: .82rem; line-height: 1.45; overflow-wrap: anywhere;
+}
+#compare-dock-selection .compare-dock-remove { padding: 0 .25rem; min-width: 1.5rem; text-decoration: none; }
 .compare-dock.is-drop-target { outline: 2px dashed #758e74; outline-offset: 3px; }
 .compare-dock.is-over, .compare-dock.is-over #compare-open { background: var(--light-green); }
 #compare-open { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: .5rem; border-color: transparent; padding: .35rem .6rem; min-height: 2.2rem; }

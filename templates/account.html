@@ -13,21 +13,30 @@
 <body class="account-page">
   <header class="account-header">
     <a class="account-brand" href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='lecture-radar.png') }}" width="36" height="36" alt=""><span>Lecture Radar <small>讲座雷达</small></span></a>
-    <a href="{{ url_for('index') }}" class="account-browse">浏览讲座 →</a>
+    <a href="{{ url_for('index', guest=1) }}" class="account-browse">以访客身份浏览 →</a>
   </header>
   <main class="account-layout">
-    <section class="account-art" aria-label="近期学术讲座海报">
+    <section class="account-art" aria-label="讲座主题插画">
       <div class="poster-field" aria-hidden="true">
-        {% for poster in posters %}
-        <div class="floating-poster poster-{{ loop.index }}">
-          <div class="poster-fallback"><small>{{ poster.school }}</small><strong>{{ poster.title }}</strong></div>
-          <img src="{{ poster.url }}" alt="" decoding="async">
+        <div class="floating-poster poster-1">
+          <strong>信号<br>与选择</strong>
+          <div class="poster-sketch orbit-sketch"><i></i><i></i><i></i><b></b></div>
         </div>
-        {% endfor %}
+        <div class="floating-poster poster-2">
+          <strong>数据的<br>形状</strong>
+          <div class="poster-sketch chart-sketch"><i></i><i></i><i></i><i></i><b></b></div>
+        </div>
+        <div class="floating-poster poster-3">
+          <strong>模型<br>之外</strong>
+          <div class="poster-sketch loop-sketch"><i></i><i></i><i></i><b></b></div>
+        </div>
+        <div class="floating-poster poster-4">
+          <strong>决策<br>之后</strong>
+          <div class="poster-sketch fork-sketch"><i></i><i></i><i></i><b></b></div>
+        </div>
       </div>
       <div class="account-art-copy">
-        <p>LECTURE RADAR</p>
-        <h2>让讲座成为<br>研究的起点。</h2>
+        <h2>从讲座<br>到课题</h2>
       </div>
     </section>
     <section class="account-content" aria-labelledby="account-title">

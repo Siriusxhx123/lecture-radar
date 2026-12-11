@@ -18,15 +18,17 @@ function renderResearchPreferences(preferences) {
   const list = element("ul");
   for (const item of [...preferences].reverse()) {
     const row = element("li");
-    row.append(element("strong", item.title));
+    row.append(element("strong", item.title, "preference-title"));
     if (item.note) row.append(element("p", item.note, "muted"));
-    row.append(
+    const actions = element("div", null, "preference-actions");
+    actions.append(
       topicButton("修改说明", event => {
         const note = window.prompt("这场讲座更吸引你的地方", item.note);
         if (note !== null) action(event.currentTarget, "正在保存", () => changePreference({ operation: "edit", group: item.group, note }));
       }),
       topicButton("取消偏好", event => action(event.currentTarget, "正在移除", () => changePreference({ operation: "remove", group: item.group }))),
     );
+    row.append(actions);
     list.append(row);
   }
   box.append(list);
@@ -257,6 +259,7 @@ const guideSteps = [
 ];
 let guideStep = 0;
 let guideReturn;
+let guidePending = document.body.dataset.guide === "pending";
 
 function positionGuide() {
   if ($("guide").hidden) return;
@@ -278,6 +281,7 @@ function positionGuide() {
 }
 
 function showGuide() {
+  if (!$("guide").hidden) return;
   guideReturn = document.activeElement;
   switchView("discovery");
   guideStep = 0;
@@ -294,8 +298,14 @@ function showGuide() {
 function dismissGuide() {
   $("guide").hidden = true;
   for (const selector of [".masthead", ".workspace", "#compare-dock", "#guide-reopen"]) document.querySelector(selector).inert = false;
-  try { localStorage.setItem("radar-guide-seen", "1"); } catch { /* Continue without storage. */ }
-  if (guideReturn?.isConnected) guideReturn.focus();
+  if (guidePending) {
+    call("/api/guide", { method: "POST", keepalive: true })
+      .then(() => { guidePending = false; })
+      .catch(() => { /* The guide can be marked again from the corner control. */ });
+  } else if (!document.body.classList.contains("hosted")) {
+    try { localStorage.setItem("radar-guide-seen", "1"); } catch { /* Continue without storage. */ }
+  }
+  if (guideReturn?.isConnected && !guideReturn.closest("[hidden]")) guideReturn.focus();
 }
 
 function bindReleaseUI() {
@@ -346,5 +356,8 @@ function bindReleaseUI() {
       $(document.activeElement.id === "guide-skip" ? "guide-next" : "guide-skip").focus();
     }
   });
-  try { if (!localStorage.getItem("radar-guide-seen")) requestAnimationFrame(showGuide); } catch { /* The help button remains available. */ }
+  if (guidePending) requestAnimationFrame(showGuide);
+  else if (!document.body.classList.contains("hosted")) {
+    try { if (!localStorage.getItem("radar-guide-seen")) requestAnimationFrame(showGuide); } catch { /* The help button remains available. */ }
+  }
 }

@@ -33,8 +33,8 @@ from mail_media import IMAGE_SIZE_LIMIT, download_public_images, validated_image
 from research_features import ask_model, compare_conclusion, lecture_context, lookup_papers, rank_lectures
 from cloud_storage import cloud_path, create_storage, start_browser_workspace
 from topic_workspace import (
-    AI_PLAN_VERSION, add_materials, ai_plan, change_topic, find_item, local_plan, merge_plan,
-    new_topic, study_order, study_order_key, update_study_order_staleness,
+    AI_PLAN_VERSION, EXAMPLE_TOPIC_ID, add_materials, ai_plan, change_topic, example_topic, find_item,
+    local_plan, merge_plan, new_topic, study_order, study_order_key, update_study_order_staleness,
 )
 
 ROOT = Path(__file__).resolve().parent
@@ -178,6 +178,7 @@ def create_app(project_root=ROOT):
     push_image_dir = runtime / "push_images"
     trash_path = runtime / "lecture_trash.json"
     topics_path = runtime / "research_topics.json"
+    guide_path = runtime / "guide_seen.json"
     account_files = [path.name for path in (
         profile_path, mail_path, cards_path, schedule_path, info_path,
         web_info_path, push_text_path, trash_path, topics_path,
@@ -579,28 +580,25 @@ def create_app(project_root=ROOT):
 
     @app.get("/")
     def index():
+        account = session.get("account")
+        if cloud and not account and request.args.get("guest") != "1":
+            return redirect(url_for("account_page"))
         workspace_key = hashlib.sha256(session["workspace"].encode()).hexdigest()[:20] if cloud else ""
         return render_template("index.html", hosted=bool(cloud), workspace_key=workspace_key,
-                               account=session.get("account"),
-                               account_csrf=account_access.csrf_token() if session.get("account") else "")
+                               account=account, guide_pending=bool(account) and not read_json(guide_path, False),
+                               account_csrf=account_access.csrf_token() if account else "")
 
-    def login_posters():
-        _, events = load_catalog(lambda name: read_json(project_root / "data" / name, {}))
-        pools = {source_id: [] for source_id in (BUSINESS_SOURCE, "tsinghua-sigs")}
-        for event in events:
-            source_id = event["source_id"]
-            if source_id not in pools or "答辩" in event["title"]:
-                continue
-            for href in event.get("poster_urls") or []:
-                url = academic_poster(event, href) or official_asset(href, "/userfiles/")
-                if url:
-                    pools[source_id].append({"id": event["id"], "title": event.get("topic_title") or event["title"],
-                                             "school": SOURCES[source_id][0], "url": url})
-                    break
-        business, sigs = pools.values()
-        featured = {"business-246", "business-239"}  # Portfolio research and generative AI seminars.
-        business.sort(key=lambda poster: poster["id"] not in featured)
-        return ([*business[:1], *sigs[:1], *business[1:2], *sigs[1:2], *business[2:6]])[:4]
+    @app.post("/api/guide")
+    def mark_guide_seen():
+        if not session.get("account"):
+            raise ServiceError("请先登录。", 401)
+        try:
+            if not read_json(guide_path, False):
+                save_json(guide_path, True)
+        except ServiceError as failure:
+            if failure.status != 409 or not read_json(guide_path, False):
+                raise
+        return jsonify(seen=True)
 
     @app.route("/account", methods=["GET", "POST"])
     def account_page():
@@ -626,7 +624,7 @@ def create_app(project_root=ROOT):
             except ServiceError as failure:
                 error, status_code = str(failure), failure.status
         return render_template("account.html", registering=registering, entered_name=entered_name,
-                               error=error, configured=cloud.configured, posters=login_posters(),
+                               error=error, configured=cloud.configured,
                                csrf=account_access.csrf_token()), status_code
 
     @app.post("/account/logout")
@@ -1045,6 +1043,18 @@ def create_app(project_root=ROOT):
             topics = read_json(topics_path, [])
             topics.append(topic)
             save_json(topics_path, topics)
+        return jsonify(topic=topic), 201
+
+    @app.post("/api/topics/example")
+    def create_example_topic():
+        with store_lock:
+            topics = read_json(topics_path, [])
+            existing = next((topic for topic in topics if topic["id"] == EXAMPLE_TOPIC_ID), None)
+            if existing:
+                return jsonify(topic=existing)
+            event = next((row for row in snapshot()["events"] if row["id"] == "business-241"), None)
+            topic = example_topic(event)
+            save_json(topics_path, [*topics, topic])
         return jsonify(topic=topic), 201
 
     @app.post("/api/topics/<topic_id>")

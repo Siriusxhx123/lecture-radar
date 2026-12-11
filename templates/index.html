@@ -13,7 +13,7 @@
   <script src="{{ url_for('static', filename='release-ui.js') }}" defer></script>
   <script src="{{ url_for('static', filename='app.js') }}" defer></script>
 </head>
-<body{% if hosted %} class="hosted" data-workspace="{{ workspace_key }}"{% endif %}>
+<body{% if hosted %} class="hosted" data-workspace="{{ workspace_key }}" data-guide="{{ 'pending' if guide_pending else 'manual' }}"{% endif %}>
   <header class="masthead">
     <div class="masthead-inner">
       <div class="brand"><img class="brand-mark" src="{{ url_for('static', filename='lecture-radar.png') }}" alt="" width="40" height="40"><span>Lecture Radar <small>/ 讲座雷达</small></span></div>
@@ -196,12 +196,16 @@
             <h2>我的课题</h2>
             <button id="topic-overview-open" type="button" class="button secondary full" hidden>研究方向总览</button>
             <ul id="topic-list"></ul>
+            <button id="topic-example" type="button" class="topic-select topic-example">
+              <span>载入课题示例</span>
+              <strong>公开数据能改善分析师预测吗？</strong>
+            </button>
           </aside>
           <div class="topic-main">
             <p id="topic-page-status" class="status-message" role="status" hidden></p>
             <div class="panel topic-placeholder" id="topic-empty">
               <h2>把感兴趣的讲座放进课题</h2>
-              <p class="muted">新建课题后，可在讲座详情、讲座对比或相关论文中选择「加入课题」。</p>
+              <p class="muted">可先载入示例查看导图和学习待办，也可以新建自己的课题。</p>
             </div>
             <div id="topic-board" hidden>
               <div class="topic-board-heading">
@@ -275,8 +279,9 @@
           <h1>邮件通知</h1>
           <p id="campus-mail-status" class="muted" role="status">正在读取南科大邮箱配置。</p>
         </div>
-        <details class="panel mail-settings personal-mail-panel">
+        <details class="mail-settings personal-mail-panel">
           <summary>连接个人邮箱</summary>
+          <div class="mail-settings-body">
           <form id="personal-mail">
             <div class="personal-mail-fields">
               <label>邮箱类型<select name="provider"><option value="qq">QQ 邮箱</option><option value="sustech">南科大邮箱</option></select></label>
@@ -304,9 +309,10 @@
             <button type="button" class="button secondary" id="mail-sync">同步已配置的 QQ 邮箱</button>
             <button type="button" class="button secondary" id="campus-mail-sync">同步南科大邮箱</button>
           </div>
+          </div>
         </details>
         <details class="mail-settings"><summary>导入 .eml 邮件</summary>
-          <form id="mail-form" class="panel mail-controls">
+          <form id="mail-form" class="mail-settings-body">
             <label for="mail-file">选择 .eml 文件</label>
             <input type="file" id="mail-file" accept=".eml,message/rfc822" required>
             <button type="submit" class="button primary">导入邮件</button>
@@ -328,10 +334,13 @@
     <button type="button" id="compare-open" class="button secondary">
       <span>讲座对比</span><span id="compare-count">0 / 3</span>
     </button>
-    <button type="button" class="text-button" id="compare-dock-min" aria-label="收起对比托盘" title="收起托盘">−</button>
+    <button type="button" class="text-button" id="compare-dock-min" aria-label="收起对比托盘" title="收起托盘" aria-expanded="true" aria-controls="compare-dock-body">−</button>
     </div>
-    <button type="button" id="compare-dock-clear" class="text-button" hidden>清空已选</button>
-    <p id="compare-hint">拖入讲座</p>
+    <div id="compare-dock-body">
+      <ol id="compare-dock-selection" aria-label="已选讲座" hidden></ol>
+      <button type="button" id="compare-dock-clear" class="text-button" hidden>清空已选</button>
+      <p id="compare-hint">拖入讲座</p>
+    </div>
   </aside>
   <p id="compare-feedback" class="sr-only" role="status"></p>
 
@@ -422,8 +431,8 @@
     </div></div>
     <div class="dialog-body"><p id="topic-overview-status" role="status" hidden></p><div id="topic-overview-body"></div></div>
   </dialog>
-  <button type="button" id="guide-reopen" class="text-button guide-reopen">使用引导</button>
-  <div id="guide" hidden><div id="guide-ring"></div><div id="guide-card" role="dialog" aria-label="网站使用引导">
+  <button type="button" id="guide-reopen" class="button secondary guide-reopen">使用引导</button>
+  <div id="guide" hidden><div id="guide-ring"></div><div id="guide-card" role="dialog" aria-modal="true" aria-label="网站使用引导">
     <p id="guide-text"></p><div class="topic-actions"><button id="guide-skip" type="button" class="text-button">跳过</button><button id="guide-next" type="button" class="button primary">下一步</button></div>
   </div></div>
 </body>

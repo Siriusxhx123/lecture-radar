@@ -199,8 +199,11 @@ def test_hosted_session_state_isolated(tmp_path, monkeypatch):
     first = application.test_client()
     second = application.test_client()
     host = "https://radar.example"
-    assert first.get("/", base_url=host).status_code == 200
-    assert second.get("/", base_url=host).status_code == 200
+    landing = first.get("/", base_url=host)
+    assert landing.status_code == 302 and landing.location == "/account"
+    assert b'id="account-name"' in first.get("/account", base_url=host).data
+    assert first.get("/?guest=1", base_url=host).status_code == 200
+    assert second.get("/?guest=1", base_url=host).status_code == 200
     assert first.post("/api/topics", base_url=host, headers={"Origin": "https://another.example"},
                       json={"name": "不允许"}).status_code == 403
     assert first.post("/api/topics", base_url=host, headers={"Origin": host}, json={"name": "隔离课题"}).status_code == 201
@@ -285,6 +288,10 @@ def test_account_migrates_guest_and_syncs_across_browsers(tmp_path, monkeypatch)
     }).status_code == 409
     assert submit_form(second, "/account", {"username": "researcher", "password": "wrong"}).status_code == 401
     assert submit_form(second, "/account", {"username": "RESEARCHER", "password": password}).status_code == 303
+    assert b'data-guide="pending"' in first.get("/", base_url=host).data
+    assert first.post("/api/guide", base_url=host, headers={"Origin": host}).json == {"seen": True}
+    assert b'data-guide="manual"' in second.get("/", base_url=host).data
+    assert visitor.post("/api/guide", base_url=host, headers={"Origin": host}).status_code == 401
     assert second.get("/api/topics", base_url=host).json["topics"][0]["name"] == "访客课题"
     assert first.post("/api/topics", base_url=host, headers={"Origin": host},
                       json={"name": "新建课题"}).status_code == 201
@@ -300,6 +307,20 @@ def test_account_migrates_guest_and_syncs_across_browsers(tmp_path, monkeypatch)
     assert len(second.get("/api/topics", base_url=host).json["topics"]) == 2
     assert password not in records["radar:account:researcher"]
     assert all(not key.endswith(":research_topics.json") for key in expirations)
+
+
+def test_topic_example_can_be_loaded_once_and_keeps_its_links(client):
+    created = client.post("/api/topics/example", json={})
+    assert created.status_code == 201
+    topic = created.json["topic"]
+    assert topic["example"] and topic["lectures"][0]["id"] == "business-241"
+    assert topic["papers"][0]["url"] == "https://doi.org/10.1257/aer.101.6.2590"
+    nodes = {node["id"]: node for node in topic["nodes"]}
+    assert {task["status"] for task in topic["tasks"]} == {"done", "todo"}
+    assert all(nodes[task["node_id"]]["refs"] for task in topic["tasks"])
+    reused = client.post("/api/topics/example", json={})
+    assert reused.status_code == 200 and reused.json["topic"] == topic
+    assert len(client.get("/api/topics").json["topics"]) == 1
 
 
 def test_date_only_stays_date_only():

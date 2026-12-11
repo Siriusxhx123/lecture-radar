@@ -9,6 +9,7 @@ from lecture_services import ServiceError, request_model_json
 
 AI_PLAN_VERSION = 2
 STUDY_ORDER_VERSION = 2
+EXAMPLE_TOPIC_ID = "example-open-data"
 RESEARCH_SECTIONS = (("questions", "研究问题"), ("methods", "研究方法"), ("gaps", "知识缺口"))
 
 
@@ -24,6 +25,39 @@ def new_topic(data):
         "description": text(data.get("description", ""), 800),
         "lectures": [], "papers": [], "nodes": [], "tasks": [], "revision": 0,
     }
+
+
+def example_topic(event):
+    topic = new_topic({
+        "name": "示例｜公开数据能改善分析师预测吗？",
+        "description": "地方开放数据降低搜集成本后，分析师的预测偏差和预测分歧会如何变化？",
+    })
+    topic["id"] = EXAMPLE_TOPIC_ID
+    topic["example"] = True
+    add_materials(topic, event=event, paper={
+        "title": "Bayesian Persuasion",
+        "authors": "Emir Kamenica, Matthew Gentzkow",
+        "year": "2011",
+        "url": "https://doi.org/10.1257/aer.101.6.2590",
+        "note": "用于理解信息披露如何通过信念影响决策。预测效果仍需结合讲座的实证设计判断。",
+    })
+    lecture_refs = [f"lecture:{event['id']}"] if event else []
+    paper_refs = [f"paper:{topic['papers'][0]['id']}"]
+    branches = {
+        "questions": ("预测误差与预测分歧", "区分相对于实际结果的误差和分析师之间的分歧。", lecture_refs),
+        "methods": ("开放前后的比较", "找出讲座中的处理组、比较组和开放时间，再核对政策前趋势。", lecture_refs),
+        "gaps": ("从披露到信念更新", "读理论论文的基本模型，对照分析师如何把新增数据纳入预测。", paper_refs),
+    }
+    nodes = []
+    for section, section_title in RESEARCH_SECTIONS:
+        nodes.append({"key": section, "title": section_title, "note": "", "refs": [], "section": True})
+        title, note, refs = branches[section]
+        nodes.append({"key": f"{section}-detail", "parent_key": section, "title": title, "note": note, "refs": refs})
+    merge_plan(topic, {"nodes": nodes, "tasks": []}, "example")
+    for node in topic["nodes"]:
+        change_topic(topic, {"operation": "task.from_node", "id": node["id"]})
+    topic["tasks"][0]["status"] = "done"
+    return topic
 
 
 def lecture_material(event, card):

@@ -288,6 +288,7 @@ function renderStudyRoute(topic, progress) {
 function renderTopicWorkspace() {
   const topic = currentTopic();
   $("topic-overview-open").hidden = topicWorkspace.topics.length < 2;
+  $("topic-example").hidden = topicWorkspace.topics.some(record => record.example);
   const list = $("topic-list");
   list.replaceChildren(...topicWorkspace.topics.map(record => {
     const item = element("li");
@@ -474,6 +475,16 @@ function updateNodeTaskButton(topic, node) {
 
 function bindTopicWorkspace() {
   $("topic-create").addEventListener("click", () => openTopicEditor("create"));
+  $("topic-example").addEventListener("click", event => topicAction(event.currentTarget, "topic-page-status", async () => {
+    const { topic } = await topicPost("/api/topics/example", {});
+    rememberTopic(topic);
+    topicWorkspace.selected = topic.id;
+    topicWorkspace.tab = "materials";
+    topicWorkspace.focusedNode = "";
+    $("topic-task-filter").value = "all";
+    renderTopicWorkspace();
+    $("topic-list").querySelector('[aria-pressed="true"]')?.focus();
+  }));
   $("topic-rename").addEventListener("click", () => openTopicEditor("rename", currentTopic()));
   $("topic-delete").addEventListener("click", event => {
     const topic = currentTopic();
