@@ -262,6 +262,7 @@ summary:focus-visible, .text-button:focus-visible { outline: 2px solid var(--gre
 #profile-keywords span, .keyword-list li { padding: .09rem .55rem; border: 1px solid #dedccb; border-radius: .45rem; background: #f2f1e7; color: #414734; }
 #profile-keywords span { max-width: 100%; font-size: .85rem; border-radius: 1rem; }
 #research-profile[open] :is(#profile-description, #profile-keywords) { display: none; }
+#profile-form :is(input, textarea, button):focus-visible { outline-offset: -3px; }
 .source-panel { margin-top: 1rem; border-top: 1px solid var(--border); padding: .85rem .15rem .25rem; }
 .source-panel summary, .mail-settings summary { font-weight: 650; color: var(--green); }
 h1, .list-heading h2, .lecture-title, .library-row-title, dialog h2 { font-family: var(--serif); }

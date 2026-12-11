@@ -630,13 +630,16 @@ function lectureMetadata(event, notice) {
   $("detail-original-title").hidden = !original || title === original;
   $("detail-original-title").textContent = original && title !== original ? `原公告标题 · ${original}` : "";
   renderKeywords($("detail-keywords"), notice?.keywords || event.keywords);
+  const eventType = info.event_type || event.event_type || "";
+  const defense = eventType.includes("答辩");
   const fields = [
     ["高校", info.school || (event.school !== "我的邮箱" ? event.school : "")],
-    ["讲座方向", [info.discipline || event.discipline, info.event_type || event.event_type].filter(Boolean).join(" · ")],
-    ["讲者", info.speaker || event.speaker],
+    ["讲座方向", [info.discipline || event.discipline, eventType].filter(Boolean).join(" · ")],
+    [defense ? "答辩人" : "讲者", info.speaker || event.speaker],
     ["时间", notice?.schedule?.evidence || notice?.schedule?.starts_at?.slice(0, 16).replace("T", " ")
       || event.time_text || event.starts_at?.slice(0, 16).replace("T", " ")],
-    ["地点", info.location || event.location], ["邀请人", info.organizer || event.organizer],
+    ["地点", info.location || event.location],
+    defense ? ["导师", info.advisor || event.advisor] : ["邀请人", info.organizer || event.organizer],
   ];
   const registration = info.registration || event.registration;
   if (registration) fields.push(["报名方式", registration]);
@@ -742,10 +745,11 @@ async function loadPublicLecture(event, retry = false) {
     renderPublicPosters(updated, posters);
     const hasPoster = Boolean(posters.length || updated.push_images?.length);
     const missing = hasPoster ? missingPosterFields(updated) : [];
-    status.textContent = missing.length
+    const unread = hasPoster && updated.poster_read === false;
+    status.textContent = unread ? "已整理公告文字，海报暂未识别。可打开原图或重试。" : missing.length
       ? "已检查海报，仍待核实 " + missing.join("、") + "。"
       : "讲座信息已载入。";
-    button.hidden = !missing.length;
+    button.hidden = !unread && !missing.length;
     if (!result.cached) setSource(await call("/api/lectures"));
   } catch (error) {
     if (state.activeEvent !== event) return;

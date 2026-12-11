@@ -312,12 +312,16 @@ def create_app(project_root=ROOT):
         if not info:
             return result
         result["info_basis"] = "AI 根据原公告整理"
-        for field in ("discipline", "speaker", "location", "organizer", "registration", "summary", "poster_note"):
+        for field in ("discipline", "event_type", "speaker", "advisor", "location", "organizer", "registration", "summary", "poster_note"):
             if not result.get(field) and info.get(field):
                 result[field] = info[field]
+        if "poster_read" in info:
+            result["poster_read"] = info["poster_read"]
         base, parsed = event.get("starts_at") or "", info.get("starts_at") or ""
         if parsed and (not base or len(base) == 10 and len(parsed) > 10 and parsed.startswith(base)):
             result.update(starts_at=parsed, time_text=info.get("time_text") or parsed[:16].replace("T", " "))
+        elif parsed == base and info.get("poster_read") and info.get("time_text"):
+            result["time_text"] = info["time_text"]
         elif not result.get("time_text") and info.get("time_text") and (not parsed or parsed == base):
             result["time_text"] = info["time_text"]
         return result
@@ -357,6 +361,14 @@ def create_app(project_root=ROOT):
                     return event_id, {**existing.get(event_id, {}), "attempted_fingerprint": signature}, str(error)
 
             selected = pending[:WEB_ENRICH_LIMIT]
+            if cloud:
+                # Vercel stores uploaded screenshots in Redis, not in the
+                # process filesystem. Resolve them before entering a worker.
+                selected = [
+                    (*item[:-1], [io.BytesIO(base64.b64decode(raw)) for path in item[-1]
+                                 if (raw := read_json(path, ""))])
+                    for item in selected
+                ]
             with ThreadPoolExecutor(max_workers=ENRICH_WORKERS) as pool:
                 results = list(pool.map(extract, selected))
             updates = {event_id: data for event_id, data, _ in results}

@@ -847,6 +847,42 @@ def test_opening_public_poster_enriches_and_reuses_result(client, tmp_path, monk
     model.assert_called_once()
 
 
+def test_defense_poster_reuses_official_url_when_server_cannot_download_it(client, monkeypatch):
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "test-only")
+    url = "https://business.sustech.edu.cn/userfiles/editor/202610261453599886.png"
+    download = Mock(side_effect=services.requests.Timeout)
+    model = Mock(return_value=({
+        "poster_readable": True, "event_type": "博士学位论文答辩", "speaker": "唐若皓", "advisor": "周皓",
+        "starts_at": "2026-10-29T16:00", "time_text": "2026年10月29日 16:00–18:00", "location": "商学院558会议室",
+    }, {}))
+    monkeypatch.setattr(services, "poster_image_block", download)
+    monkeypatch.setattr(services, "request_model_json", model)
+
+    path = "/api/lectures/business-243/lecture-info"
+    response = client.post(path)
+    assert response.status_code == 200
+    event = response.json["event"]
+    assert event["speaker"] == "唐若皓" and event["advisor"] == "周皓"
+    assert event["event_type"] == "博士学位论文答辩" and event["poster_read"]
+    assert event["starts_at"] == "2026-10-29T16:00+08:00"
+    assert event["time_text"] == "2026年10月29日 16:00–18:00"
+    download.assert_called_once_with(url)
+    assert model.call_args.args[-1][1]["image_url"]["url"] == url
+    assert client.post(path).json["cached"]
+    model.assert_called_once()
+
+
+def test_rejected_remote_poster_still_extracts_available_text(monkeypatch):
+    monkeypatch.setattr(services, "poster_image_block", Mock(side_effect=services.requests.Timeout))
+    model = Mock(side_effect=[services.ServiceError("图片不可读", upstream_status=400), ({"speaker": "金老师"}, {})])
+    monkeypatch.setattr(services, "request_model_json", model)
+    info, _ = services.extract_mail_lecture("https://api.deepseek.com/chat/completions", "test-only", "deepseek-flash",
+                                          {"subject": "学术讲座", "notice_text": "主讲人：金老师"}, [],
+                                          poster_urls=["https://business.sustech.edu.cn/userfiles/editor/test.png"])
+    assert info["speaker"] == "金老师" and info["poster_read"] is False
+    assert isinstance(model.call_args.args[-1], str)
+
+
 def test_pasted_wechat_announcement_updates_basic_info_without_model(client, tmp_path):
     event = {"id": "szu-push-test", "title": "经济学讲座", "source_url": "https://mp.weixin.qq.com/s/sample",
              "detail_status": "external_blocked", "published_on": "2026-12-07"}

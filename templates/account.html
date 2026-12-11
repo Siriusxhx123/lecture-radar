@@ -12,32 +12,38 @@
 </head>
 <body class="account-page">
   <header class="account-header">
-    <a class="account-brand" href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='lecture-radar.png') }}" width="36" height="36" alt=""><span>Lecture Radar <small>讲座雷达</small></span></a>
+    <a class="account-brand" href="{{ url_for('index') }}">
+      <img src="{{ url_for('static', filename='lecture-radar.png') }}" width="40" height="40" alt="">
+      <span class="account-wordmark"><strong>讲座雷达</strong><span lang="en">Lecture Radar</span></span>
+    </a>
     <a href="{{ url_for('index', guest=1) }}" class="account-browse">以访客身份浏览 →</a>
   </header>
   <main class="account-layout">
-    <section class="account-art" aria-label="讲座主题插画">
-      <div class="poster-field" aria-hidden="true">
-        <div class="floating-poster poster-1">
-          <strong>信号<br>与选择</strong>
-          <div class="poster-sketch orbit-sketch"><i></i><i></i><i></i><b></b></div>
-        </div>
-        <div class="floating-poster poster-2">
-          <strong>数据的<br>形状</strong>
-          <div class="poster-sketch chart-sketch"><i></i><i></i><i></i><i></i><b></b></div>
-        </div>
-        <div class="floating-poster poster-3">
-          <strong>模型<br>之外</strong>
-          <div class="poster-sketch loop-sketch"><i></i><i></i><i></i><b></b></div>
-        </div>
-        <div class="floating-poster poster-4">
-          <strong>决策<br>之后</strong>
-          <div class="poster-sketch fork-sketch"><i></i><i></i><i></i><b></b></div>
-        </div>
+    <section class="account-art" aria-labelledby="account-art-title">
+      {% set decks = [
+        [("信号\n与选择", "orbit"), ("网络\n与博弈", "fork"), ("记忆\n的边界", "loop")],
+        [("数据的\n形状", "chart"), ("因果\n与巧合", "fork"), ("测量\n偏差", "chart")],
+        [("模型\n之外", "loop"), ("时间的\n结构", "orbit"), ("推断\n与反例", "chart")],
+        [("决策\n之后", "fork"), ("概率\n与风险", "orbit"), ("优化\n的边界", "loop")]
+      ] %}
+      <div class="poster-field">
+        {% for deck in decks %}
+        <button class="floating-poster poster-{{ loop.index }}" type="button"
+          data-deck="{{ deck | tojson | forceescape }}" aria-label="{{ deck[0][0] | replace('\n', '') }}，翻到下一个主题" aria-describedby="poster-instruction">
+          <span class="poster-face" data-page="0">
+            <strong class="poster-title">{{ deck[0][0] }}</strong>
+            <span class="poster-sketch {{ deck[0][1] }}-sketch" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span>
+            <span class="poster-turn-mark" aria-hidden="true">↻</span>
+          </span>
+        </button>
+        {% endfor %}
       </div>
       <div class="account-art-copy">
-        <h2>从讲座<br>到课题</h2>
+        <h2 id="account-art-title">从讲座到课题</h2>
+        <p>从一场讲座找到研究线索，把相关论文、思路和下一步留在课题里。</p>
+        <p id="poster-instruction">点击海报，翻看下一个主题 <span aria-hidden="true">↗</span></p>
       </div>
+      <p id="poster-announcement" class="sr-only" role="status"></p>
     </section>
     <section class="account-content" aria-labelledby="account-title">
       <div class="account-inner">
