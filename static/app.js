@@ -974,9 +974,12 @@ async function switchView(view) {
     }
     try {
       if (view === "mail") {
-        setSource(await call("/api/lectures"));
-        renderServices(await call("/api/status"));
-        await renderMail();
+        await Promise.all([
+          call("/api/lectures").then(setSource),
+          call("/api/status").then(renderServices),
+          renderMail(),
+          loadMailConnections(),
+        ]);
       }
       if (view === "trash") await renderTrash();
       if (view === "topics") await showTopicWorkspace();

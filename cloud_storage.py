@@ -14,6 +14,9 @@ from flask import Flask, g, has_request_context, request, session
 from lecture_services import ServiceError
 
 
+MAIL_DUE_INDEX = "radar:mail:due:v1"
+
+
 class BrowserStorage:
     def __init__(self, url, token, secret):
         self.url, self.token = url, token
@@ -37,7 +40,10 @@ class BrowserStorage:
         raise ServiceError("在线存储暂时不可用，请重试。", 503)
 
     def key(self, path):
-        return f"radar:{session['workspace']}:{path}"
+        return f"radar:{self.workspace()}:{path}"
+
+    def workspace(self):
+        return g.get("mail_worker_workspace") or session["workspace"]
 
     def encode(self, content):
         return self.crypto.encrypt(json.dumps(content, ensure_ascii=False).encode()).decode()
@@ -57,16 +63,23 @@ class BrowserStorage:
             return default
         return self.decode(raw)
 
-    def write(self, path, content):
+    def write(self, path, content, *, mail_due=None):
         if not self.crypto:
             raise ServiceError("在线工作区尚未配置存储。请联系部署者。", 503)
         value = self.encode(content)
         expected = g.storage_versions.get(path) or ""
-        command = ["EVAL",
-            "if (redis.call('GET',KEYS[1]) or '') ~= ARGV[1] then return 0 end "
-            "redis.call('SET',KEYS[1],ARGV[2]); "
-            "if ARGV[3] ~= '0' then redis.call('EXPIRE',KEYS[1],ARGV[3]) end; return 1",
-            "1", self.key(path), expected, value, "0" if session.get("account") else str(90 * 86400)]
+        script = ("if (redis.call('GET',KEYS[1]) or '') ~= ARGV[1] then return 0 end "
+                  "redis.call('SET',KEYS[1],ARGV[2]); "
+                  "if ARGV[3] ~= '0' then redis.call('EXPIRE',KEYS[1],ARGV[3]) end; ")
+        keys = [self.key(path)]
+        persistent = session.get("account") or g.get("mail_worker_workspace")
+        args = [expected, value, "0" if persistent else str(90 * 86400)]
+        if mail_due is not None:
+            keys.append(MAIL_DUE_INDEX)
+            args.extend((str(mail_due), self.workspace()))
+            script += ("if ARGV[4] == '0' then redis.call('ZREM',KEYS[2],ARGV[5]) "
+                       "else redis.call('ZADD',KEYS[2],ARGV[4],ARGV[5]) end; ")
+        command = ["EVAL", script + "return 1", str(len(keys)), *keys, *args]
         if self.execute(command) != 1:
             raise ServiceError("工作区刚被另一个页面更新，请刷新后重试。", 409)
         g.storage_versions[path] = value

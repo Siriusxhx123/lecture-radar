@@ -323,6 +323,101 @@ def test_topic_example_can_be_loaded_once_and_keeps_its_links(client):
     assert len(client.get("/api/topics").json["topics"]) == 1
 
 
+def test_saved_mailboxes_are_private_and_sync_from_the_signed_scheduler(tmp_path, monkeypatch):
+    import base64
+    import time
+
+    import jwt
+
+    from cloud_storage import BrowserStorage, MAIL_DUE_INDEX
+    from mail_connections import CONNECTIONS_FILE
+
+    key = "test-signing-key" * 3
+    for name, value in {
+        "RADAR_HOSTED": "1", "RADAR_SESSION_SECRET": "sandbox" * 9,
+        "UPSTASH_REDIS_REST_URL": "https://example.invalid", "UPSTASH_REDIS_REST_TOKEN": "fake",
+        "QSTASH_CURRENT_SIGNING_KEY": key, "QSTASH_NEXT_SIGNING_KEY": key,
+    }.items():
+        monkeypatch.setenv(name, value)
+    records = {"radar:login:owner-device": "owned", "radar:login:other-device": "isolated"}
+    due = {}
+
+    def fake_redis(_, command):
+        if command[0] == "GET":
+            return records.get(command[1])
+        if command[0] == "ZRANGEBYSCORE":
+            assert command[1] == MAIL_DUE_INDEX
+            return [workspace for workspace, score in due.items() if score <= int(command[3])]
+        _, script, count, *items = command
+        keys, args = items[:int(count)], items[int(count):]
+        name = keys[0]
+        if "INCR" in script:
+            records[name] = records.get(name, 0) + 1
+            return records[name]
+        if records.get(name, "") != args[0]:
+            return 0
+        records[name] = args[1]
+        if len(keys) == 2:
+            score, workspace = int(args[3]), args[4]
+            if score:
+                due[workspace] = score
+            else:
+                due.pop(workspace, None)
+        return 1
+
+    monkeypatch.setattr(BrowserStorage, "execute", fake_redis)
+    qq = Mock(return_value=[services.read_message(eml())])
+    campus = Mock(return_value=[])
+    monkeypatch.setattr(site, "sync_qq", qq)
+    monkeypatch.setattr(site, "sync_sustech", campus)
+    application = site.create_app(tmp_path)
+    host = "https://radar.example"
+    owner, other = application.test_client(), application.test_client()
+    for client, name, workspace in ((owner, "owner", "owned"), (other, "other", "isolated")):
+        with client.session_transaction(base_url=host) as session:
+            session.update(account=name, workspace=workspace, login_token=f"{name}-device")
+    headers = {"Origin": host}
+    options = {"base_url": host, "headers": headers}
+    connect = "/api/mail/connect"
+    get_path = "/api/mail/connections"
+    assert owner.post(connect, json={"provider": "qq", "address": "123@qq.com", "code": "test-qq-code",
+                                     "remember": True}, **options).json["added"] == 1
+    assert owner.post(connect, json={"provider": "sustech", "address": "user@mail.sustech.edu.cn",
+                                     "code": "test-campus-code", "remember": True}, **options).status_code == 200
+    rows = owner.get(get_path, base_url=host).json["connections"]
+    assert {row["address"] for row in rows} == {"123@qq.com", "user@mail.sustech.edu.cn"}
+    assert all("code" not in row for row in rows)
+    key_name = f"radar:owned:{CONNECTIONS_FILE}"
+    encrypted = records[key_name]
+    assert "test-qq-code" not in encrypted and "123@qq.com" not in encrypted
+    mailbox_id = next(row["id"] for row in rows if row["provider"] == "qq")
+    edit = f"{get_path}/{mailbox_id}"
+    assert not other.get(get_path, base_url=host).json["connections"]
+    assert other.post(edit, json={"operation": "sync"}, **options).status_code == 404
+    assert owner.post(edit, json={"operation": "sync"}, **options).json["added"] == 0
+    assert owner.post(edit, json={"operation": "automatic", "enabled": True}, **options).status_code == 200
+    assert due["owned"] > time.time()
+
+    storage = application.extensions["radar_storage"]
+    data = storage.decode(records[key_name])
+    next(row for row in data if row["id"] == mailbox_id)["next_sync_at"] = 1
+    records[key_name] = storage.encode(data)
+    due["owned"] = 1
+    route = "/api/mail/automatic"
+    assert other.post(route, data="{}", base_url=host).status_code == 401
+    stamp = int(time.time())
+    digest = base64.urlsafe_b64encode(hashlib.sha256(b"{}").digest()).decode().rstrip("=")
+    signature = jwt.encode({"iss": "Upstash", "sub": host + route, "nbf": stamp - 3, "exp": stamp + 30,
+                            "body": digest}, key, algorithm="HS256")
+    scheduler_headers = {"Upstash-Signature": signature}
+    assert other.post(route, data="{}", headers=scheduler_headers, base_url=host).json["synced"] == 1
+    assert other.post(route, data="{}", headers=scheduler_headers, base_url=host).json["synced"] == 0
+    assert qq.call_count == 3 and campus.call_count == 1
+    assert owner.post(edit, json={"operation": "disconnect"}, **options).status_code == 200
+    assert "owned" not in due
+    assert len(owner.get("/api/mail", base_url=host).json) == 1
+
+
 def test_date_only_stays_date_only():
     assert timestamp("2026年12月5日") == "2026-12-05"
     assert timestamp("2026-02-31 15:00") is None

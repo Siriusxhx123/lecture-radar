@@ -325,20 +325,7 @@ function bindReleaseUI() {
     overviewMemo = { key, result };
     if ($("topic-overview").open && key === overviewKey()) renderResearchOverview(result);
   }));
-  $("personal-mail").addEventListener("submit", event => {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const data = Object.fromEntries(new FormData(form));
-    data.verify_only = event.submitter.value === "verify";
-    topicAction(event.submitter, "personal-mail-status", async () => {
-      const result = await topicPost("/api/mail/connect", data);
-      topicMessage("personal-mail-status", data.verify_only ? "连接验证成功。" : `同步成功，新增 ${result.added} 条。`);
-      if (!data.verify_only) {
-        setSource(await call("/api/lectures"));
-        await renderMail();
-      }
-    }).finally(() => form.elements.code.value = "");
-  });
+  bindPersonalMail();
   $("guide-reopen").addEventListener("click", showGuide);
   $("guide-skip").addEventListener("click", dismissGuide);
   $("guide-next").addEventListener("click", () => {

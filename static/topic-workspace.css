@@ -157,6 +157,12 @@ body:has(#topics:not([hidden])) .workspace { padding-bottom: 7rem; }
 .paper-candidate p { margin: .15rem 0; }
 .personal-mail-fields { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .8rem; }
 .personal-mail-fields input, .personal-mail-fields select { display: block; margin-top: .25rem; }
+.connected-mail { margin-bottom: .75rem; }
+.connected-mail p { margin: .25rem 0; }
+.saved-mail-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1rem; padding: .7rem 0; border-top: 1px solid var(--border); }
+.saved-mail-row strong { overflow-wrap: anywhere; }
+.saved-mail-row [aria-pressed="true"] { border-color: var(--green); background: var(--light-green); }
+.saved-mail-row .topic-actions { flex-wrap: wrap; }
 .personal-mail-panel form { margin-top: .4rem; }
 .mail-local-sync { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .9rem; }
 .mail-setup { margin-top: 1rem; padding-top: .85rem; border-top: 1px solid var(--border); }

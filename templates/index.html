@@ -11,6 +11,7 @@
   <script src="{{ url_for('static', filename='lecture-compare.js') }}" defer></script>
   <script src="{{ url_for('static', filename='topic-workspace.js') }}" defer></script>
   <script src="{{ url_for('static', filename='release-ui.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='mail-connections.js') }}" defer></script>
   <script src="{{ url_for('static', filename='app.js') }}" defer></script>
 </head>
 <body{% if hosted %} class="hosted" data-workspace="{{ workspace_key }}" data-guide="{{ 'pending' if guide_pending else 'manual' }}"{% endif %}>
@@ -279,6 +280,14 @@
           <h1>邮件通知</h1>
           <p id="campus-mail-status" class="muted" role="status">正在读取南科大邮箱配置。</p>
         </div>
+        {% if hosted and account %}
+        <section id="mail-connections" class="panel connected-mail" aria-labelledby="mail-connections-title">
+          <h2 id="mail-connections-title">已连接的邮箱</h2>
+          <p class="muted">开启自动同步后，网页关闭时也会按计划查收。</p>
+          <div id="mail-connection-list"><p class="muted">正在读取邮箱连接。</p></div>
+          <p id="mail-connection-status" role="status" hidden></p>
+        </section>
+        {% endif %}
         <details class="mail-settings personal-mail-panel">
           <summary>连接个人邮箱</summary>
           <div class="mail-settings-body">
@@ -288,19 +297,22 @@
               <label>完整邮箱地址<input name="address" type="email" required autocomplete="email"></label>
               <label>IMAP 客户端授权码<input name="code" type="password" required maxlength="160" autocomplete="off"></label>
             </div>
-            <div class="discovery-grid mail-dates">
-              <label>开始日期 <input type="date" id="mail-start" name="start_date"></label>
-              <label>结束日期 <input type="date" id="mail-end" name="end_date"></label>
+            {% if hosted and account %}
+            <p class="muted">连接后加密保存 IMAP 授权码，用于只读同步。断开连接会删除保存的授权码。</p>
+            {% else %}
+            <p class="muted">授权码仅供当次使用。{% if hosted %}登录后可保存邮箱连接并开启自动同步。{% endif %}</p>
+            {% endif %}
+            <div class="topic-actions">
+              <button class="button secondary" type="submit" value="verify">验证连接</button>
+              <button class="button primary" type="submit" value="sync">{{ '连接并同步' if hosted and account else '验证并同步' }}</button>
             </div>
-            <p class="muted">按收信日期只读同步，留空则同步最近 14 天。授权码仅供当次使用。</p>
-            <div class="topic-actions"><button class="button secondary" type="submit" value="verify">验证连接</button><button class="button primary" type="submit" value="sync">验证并同步</button></div>
             <p id="personal-mail-status" role="status" hidden></p>
           </form>
           <details class="mail-setup"><summary>如何取得 IMAP 客户端授权码</summary>
             <ol>
               <li><strong>QQ 邮箱</strong>。从网页端【设置】进入【账号】或【账号与安全】，开启 IMAP/SMTP 服务并复制客户端授权码。</li>
               <li><strong>南科大邮箱</strong>。在网页端【设置 → 收发信设置】开启 IMAP/SMTP，按校邮提示生成客户端专用密码。</li>
-              <li>选择邮箱类型，填入完整邮箱地址和授权码，点击【验证并同步】。导入的讲座会出现在下方。</li>
+              <li>选择邮箱类型，填入完整邮箱地址和授权码，再点击同步。导入的讲座会出现在下方。</li>
             </ol>
             <p>如需终止授权，可在对应邮箱设置中撤销授权码。</p>
             <p><a href="https://hiflow.tencent.com/document/applications/qq-mail/" target="_blank" rel="noopener noreferrer">腾讯 QQ 邮箱说明</a> · <a href="https://sustech.online/service/email/" target="_blank" rel="noopener noreferrer">南科大学生邮箱说明</a></p>
@@ -309,6 +321,16 @@
             <button type="button" class="button secondary" id="mail-sync">同步已配置的 QQ 邮箱</button>
             <button type="button" class="button secondary" id="campus-mail-sync">同步南科大邮箱</button>
           </div>
+          </div>
+        </details>
+        <details class="mail-settings">
+          <summary>手动同步日期范围</summary>
+          <div class="mail-settings-body">
+            <div class="discovery-grid mail-dates">
+              <label>开始日期 <input type="date" id="mail-start" name="start_date" form="personal-mail"></label>
+              <label>结束日期 <input type="date" id="mail-end" name="end_date" form="personal-mail"></label>
+            </div>
+            <p class="muted">按邮件收到的日期筛选，留空则同步最近 14 天。</p>
           </div>
         </details>
         <details class="mail-settings"><summary>导入 .eml 邮件</summary>

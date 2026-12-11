@@ -17,7 +17,7 @@ from tempfile import NamedTemporaryFile
 
 import requests
 from dotenv import load_dotenv
-from flask import Flask, abort, jsonify, redirect, render_template, request, send_file, send_from_directory, session, url_for
+from flask import Flask, abort, g, jsonify, redirect, render_template, request, send_file, send_from_directory, session, url_for
 
 import account_access
 from academic_web_sources import WECHAT, academic_poster, collect_academic, notice_time
@@ -29,9 +29,10 @@ from lecture_services import (IMAP_HOST, LECTURE_INFO_VERSION, LECTURE_SUBJECT, 
                               recommend_lectures, sync_qq, sync_sustech)
 from lecture_sources import INDEX_URL, collect, find_papers, now, official_asset
 from mail_grouping import group_notices
+from mail_connections import MailConnections
 from mail_media import IMAGE_SIZE_LIMIT, download_public_images, validated_images
 from research_features import ask_model, compare_conclusion, lecture_context, lookup_papers, rank_lectures
-from cloud_storage import cloud_path, create_storage, start_browser_workspace
+from cloud_storage import MAIL_DUE_INDEX, cloud_path, create_storage, start_browser_workspace
 from topic_workspace import (
     AI_PLAN_VERSION, EXAMPLE_TOPIC_ID, add_materials, ai_plan, change_topic, example_topic, find_item,
     local_plan, merge_plan, new_topic, study_order, study_order_key, update_study_order_staleness,
@@ -165,6 +166,7 @@ def create_app(project_root=ROOT):
     snapshot_path = project_root / "data" / "business_lectures.json"
     runtime = project_root / "runtime"
     cloud = create_storage(app, runtime)
+    connections = MailConnections(cloud) if cloud else None
     if cloud:
         app.config["MAX_CONTENT_LENGTH"] = 4_400_000
     profile_path = runtime / "profile.json"
@@ -537,7 +539,7 @@ def create_app(project_root=ROOT):
     def keep_preview_local():
         if not cloud and urlsplit(request.host_url).hostname not in {"localhost", "127.0.0.1", "::1"}:
             abort(403, "此开发版仅从本机地址访问。")
-        if request.endpoint == "static":
+        if request.endpoint in {"static", "run_automatic_mail"}:
             return
         if cloud:
             account_access.verify_session(cloud)
@@ -1238,6 +1240,79 @@ def create_app(project_root=ROOT):
             raise ServiceError("请在邮件通知填写你自己的南科大邮箱和客户端授权码。", 409)
         return jsonify(sync_campus(selected_mail_range()))
 
+    def receive_connected_mail(connection, date_range):
+        provider = sync_sustech if connection["provider"] == "sustech" else sync_qq
+        notices = provider(connection["address"], connection["code"],
+                           known_ids=known_mail_ids(), date_range=date_range)
+        return {"added": add_mail(notices), "matched": len(notices)}
+
+    def require_mail_account():
+        if not connections or not session.get("account"):
+            raise ServiceError("请登录后管理已连接的邮箱。", 401)
+
+    def scheduler_keys():
+        return os.getenv("QSTASH_CURRENT_SIGNING_KEY", ""), os.getenv("QSTASH_NEXT_SIGNING_KEY", "")
+
+    @app.get("/api/mail/connections")
+    def connected_mail():
+        require_mail_account()
+        return jsonify(connections=connections.public(), automatic_available=all(scheduler_keys()))
+
+    @app.post("/api/mail/connections/<mailbox_id>")
+    def update_mail_connection(mailbox_id):
+        require_mail_account()
+        data = topic_input()
+        operation = data.get("operation")
+        result = {}
+        if operation == "sync":
+            date_range = selected_mail_range()
+            cloud.consume("imap:" + session["workspace"], 10)
+            cloud.consume("site:imap", 80)
+            result = connections.sync(mailbox_id, receive_connected_mail, date_range)
+        elif operation == "automatic" and isinstance(data.get("enabled"), bool):
+            if data["enabled"] and not all(scheduler_keys()):
+                raise ServiceError("自动同步服务暂不可用。可以先手动同步。", 503)
+            connections.set_automatic(mailbox_id, data["enabled"])
+        elif operation == "disconnect":
+            connections.disconnect(mailbox_id)
+        else:
+            raise ServiceError("请选择有效的邮箱操作。", 400)
+        return jsonify(connections=connections.public(), **result)
+
+    @app.post("/api/mail/automatic")
+    def run_automatic_mail():
+        keys = scheduler_keys()
+        if not cloud or not all(keys):
+            abort(404)
+        from qstash import Receiver
+        from qstash.errors import SignatureError
+
+        try:
+            Receiver(current_signing_key=keys[0], next_signing_key=keys[1]).verify(
+                signature=request.headers.get("Upstash-Signature", ""),
+                body=request.get_data(as_text=True), url=f"https://{request.host}{request.path}",
+            )
+        except (SignatureError, ValueError):
+            abort(401)
+
+        due = cloud.execute(["ZRANGEBYSCORE", MAIL_DUE_INDEX, "0", str(int(time.time())), "LIMIT", "0", "12"])
+
+        def sync_workspace(workspace):
+            with app.test_request_context():
+                g.mail_worker_workspace = workspace
+                g.storage_versions = {}
+                count = 0
+                for row in connections.read():
+                    if row["automatic"] and row["next_sync_at"] <= time.time():
+                        try:
+                            count += connections.sync(row["id"], receive_connected_mail, automatic=True) is not None
+                        except ServiceError:
+                            continue  # A mailbox failure is recorded in the owner's workspace.
+                return count
+
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            return jsonify(synced=sum(pool.map(sync_workspace, due)))
+
     @app.post("/api/mail/connect")
     def connect_personal_mail():
         data = topic_input()
@@ -1249,6 +1324,9 @@ def create_app(project_root=ROOT):
                 or not isinstance(code, str) or not 4 <= len(code.strip()) <= 160
                 or "\n" in code or "\r" in code):
             raise ServiceError("请核对邮箱类型、完整地址和客户端授权码。", 400)
+        remember = data.get("remember") is True and data.get("verify_only") is not True
+        if remember:
+            require_mail_account()
         if cloud:
             cloud.consume("imap:" + session["workspace"], 10)
             cloud.consume("site:imap", 80)
@@ -1257,8 +1335,11 @@ def create_app(project_root=ROOT):
         if validate_only:
             provider(address.strip(), code.strip(), check_only=True)
             return jsonify(connected=True)
-        notices = provider(address.strip(), code.strip(), known_ids=known_mail_ids(), date_range=selected_mail_range())
-        return jsonify(connected=True, added=add_mail(notices), matched=len(notices))
+        connection = {"provider": account, "address": address.strip(), "code": code.strip()}
+        result = receive_connected_mail(connection, selected_mail_range())
+        if remember:
+            connections.remember(**connection, added=result["added"])
+        return jsonify(connected=True, **result)
 
     return app
 
