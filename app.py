@@ -30,7 +30,7 @@ from lecture_services import (IMAP_HOST, LECTURE_INFO_VERSION, LECTURE_SUBJECT, 
 from lecture_sources import INDEX_URL, collect, find_papers, now, official_asset
 from mail_grouping import group_notices
 from mail_connections import MailConnections
-from mail_media import IMAGE_SIZE_LIMIT, download_public_images, validated_images
+from mail_media import IMAGE_SIZE_LIMIT, download_public_images, model_image_block, validated_images
 from research_features import ask_model, compare_conclusion, lecture_context, lookup_papers, rank_lectures
 from cloud_storage import MAIL_DUE_INDEX, cloud_path, create_storage, start_browser_workspace
 from topic_workspace import (
@@ -118,26 +118,26 @@ def related_lecture(subject, events):
     return None
 
 
+def mail_event(notice):
+    body = notice["notice_text"]
+    schedule = notice.get("schedule") or {}
+    info = notice.get("lecture_info") or {}
+    return {
+        "id": f"mail-{notice['id']}", "source_id": MAIL_SOURCE, "school": "我的邮箱", "department": "邮件通知",
+        "topic_title": notice["topic_title"], "display_title": notice["display_title"], "keywords": notice["keywords"],
+        "presentation_ready": notice["presentation_ready"], "host_school": info.get("school"),
+        "summary": info.get("summary"),
+        "title": notice["subject"], "notice_text": body, "time_text": info.get("time_text") or schedule.get("starts_at"),
+        "starts_at": schedule.get("starts_at"), "mail_notice_id": notice["id"], "mail_copy_ids": notice["copy_ids"],
+        "registration": info.get("registration"),
+        "location": info.get("location") or labeled_mail_field(body, r"地点|讲座地点|报告地点|venue|location|where"),
+        "speaker": info.get("speaker") or labeled_mail_field(body, r"主讲人|讲者|报告人|speaker"),
+    }
+
+
 def mail_events(notices, public):
-    events = []
-    for notice in notices:
-        subject, body = notice["subject"], notice["notice_text"]
-        if not LECTURE_SUBJECT.search(subject) or related_lecture(subject, public):
-            continue
-        schedule = notice.get("schedule") or {}
-        info = notice.get("lecture_info") or {}
-        events.append({
-            "id": f"mail-{notice['id']}", "source_id": MAIL_SOURCE, "school": "我的邮箱", "department": "邮件通知",
-            "topic_title": notice["topic_title"], "display_title": notice["display_title"], "keywords": notice["keywords"],
-            "presentation_ready": notice["presentation_ready"], "host_school": info.get("school"),
-            "summary": info.get("summary"),
-            "title": subject, "notice_text": body, "time_text": info.get("time_text") or schedule.get("starts_at"),
-            "starts_at": schedule.get("starts_at"), "mail_notice_id": notice["id"], "mail_copy_ids": notice["copy_ids"],
-            "registration": info.get("registration"),
-            "location": info.get("location") or labeled_mail_field(body, r"地点|讲座地点|报告地点|venue|location|where"),
-            "speaker": info.get("speaker") or labeled_mail_field(body, r"主讲人|讲者|报告人|speaker"),
-        })
-    return events
+    return [mail_event(notice) for notice in notices
+            if LECTURE_SUBJECT.search(notice["subject"]) and not related_lecture(notice["subject"], public)]
 
 
 def selected_mail_range():
@@ -562,6 +562,24 @@ def create_app(project_root=ROOT):
             return send_file(io.BytesIO(base64.b64decode(stored)), mimetype=typ, max_age=0)
         return send_from_directory(folder, filename, max_age=0)
 
+    def preparation_mail_posters(notice):
+        posters = []
+        for image in notice.get("images", []):
+            path = image_dir / f"{image['id']}.{image['kind']}"
+            try:
+                source = io.BytesIO(base64.b64decode(read_json(path, ""))) if cloud else path
+                posters.append(model_image_block(source, size=(1600, 2200), quality=90))
+            except (OSError, ValueError):
+                continue
+            if len(posters) == 2:
+                return posters
+        for image in download_public_images(notice.get("image_urls", []))[:2 - len(posters)]:
+            try:
+                posters.append(model_image_block(io.BytesIO(image["data"]), size=(1600, 2200), quality=90))
+            except (OSError, ValueError):
+                continue
+        return posters
+
     @app.errorhandler(ServiceError)
     def service_failed(error):
         return jsonify(error=str(error)), error.status
@@ -976,11 +994,18 @@ def create_app(project_root=ROOT):
 
     @app.post("/api/prepare/<event_id>")
     def prepare(event_id):
-        event = next((row for row in catalog()[1] if row["id"] == event_id), None)
+        notice = None
+        if event_id.startswith("mail-"):
+            notice = find_notice(event_id.removeprefix("mail-"))
+            trashed = read_json(trash_path, {})
+            if not notice or any(f"mail-{copy_id}" in trashed for copy_id in notice["copy_ids"]):
+                raise ServiceError("找不到这条邮件讲座。", 404)
+            event = mail_event(notice)
+            event_id = event["id"]
+        else:
+            event = next((row for row in catalog()[1] if row["id"] == event_id), None)
         if not event:
             raise ServiceError("找不到这条讲座。", 404)
-        if event["source_id"] == MAIL_SOURCE:
-            raise ServiceError("邮件来源的公告保存在本机，可直接打开正文查看。", 400)
         request_data = request.get_json(silent=True)
         generate = isinstance(request_data, dict) and request_data.get("generate") is True
         endpoint, key, model, vision = model_config()
@@ -994,23 +1019,31 @@ def create_app(project_root=ROOT):
             "profile": selected_profile, "model": model, "endpoint": endpoint,
             "vision": vision, "generation": 1,
         }
+        mail_has_poster = bool(notice and (notice.get("images") or notice.get("image_urls") or notice.get("media_unavailable")))
+        if notice:
+            inputs["mail_media"] = [notice.get("images", []), notice.get("image_urls", []), notice.get("media_unavailable", False)]
         fingerprint = hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
         with generation_lock:
             cached = read_json(cards_path, {}).get(event_id)
-            if generate and cached and cached["fingerprint"] == fingerprint:
+            retry_posters = vision and mail_has_poster and cached and not cached["result"].get("poster_sent")
+            if generate and cached and cached["fingerprint"] == fingerprint and not retry_posters:
                 return jsonify({**cached["result"], "cached": True})
-            try:
-                papers = find_papers(event, terms_of(selected_profile))
-                lookup = "Crossref 提供 DOI 和出版记录。请根据题目和作者核对候选是否对应本场报告。"
-            except (requests.RequestException, KeyError, TypeError, ValueError):
-                papers, lookup = [], "Crossref 暂未返回结果，可以稍后重试资料检索。"
-            output = {"mode": "sources", "papers": papers, "lookup": lookup}
+            output = {"mode": "sources", "papers": []}
+            if notice is None:
+                try:
+                    output["papers"] = find_papers(event, terms_of(selected_profile))
+                    output["lookup"] = "Crossref 提供 DOI 和出版记录。请根据题目和作者核对候选是否对应本场报告。"
+                except (requests.RequestException, KeyError, TypeError, ValueError):
+                    output["lookup"] = "Crossref 暂未返回结果，可以稍后重试资料检索。"
             if generate:
+                mail_posters = preparation_mail_posters(notice) if vision and mail_has_poster else []
                 result = deepseek_response(
                     endpoint, key, model, event, selected_profile["direction"],
-                    papers, vision,
+                    output["papers"], vision, mail_posters=mail_posters,
                 )
                 output.update(result)
+                if mail_has_poster and not result["poster_sent"]:
+                    output["material_note"] = "海报暂不可用，准备卡根据邮件中可读的文字生成。"
                 output["generated_at"] = now()
                 with store_lock:
                     cards = read_json(cards_path, {})

@@ -1,5 +1,7 @@
 "use strict";
 
+let lectureDetailOpening = 0;
+
 const $ = (id) => document.getElementById(id);
 const state = { events: [], sources: [], topics: {}, services: null, activeEvent: null, discoveryPreview: true,
   library: { scope: "all", dragging: [], moving: false, lastRemoved: [] } };
@@ -732,7 +734,12 @@ function missingPosterFields(event) {
   return missing;
 }
 
+function isLectureDetailOpening(opening) {
+  return $("detail").open && lectureDetailOpening === opening;
+}
+
 async function loadPublicLecture(event, retry = false) {
+  const opening = lectureDetailOpening;
   const status = $("poster-status");
   const button = $("poster-retry");
   status.textContent = "正在整理讲题、基本信息和关键词…";
@@ -741,7 +748,7 @@ async function loadPublicLecture(event, retry = false) {
     const result = await call("/api/lectures/" + encodeURIComponent(event.id) + "/lecture-info", {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ retry }),
     });
-    if (state.activeEvent !== event) return;
+    if (!isLectureDetailOpening(opening) || state.activeEvent !== event) return;
     const updated = result.event;
     if (!updated) throw new Error("这条讲座已从列表移除。");
     lectureMetadata(updated);
@@ -758,7 +765,7 @@ async function loadPublicLecture(event, retry = false) {
     button.hidden = !unread && !missing.length;
     if (!result.cached) setSource(await call("/api/lectures"));
   } catch (error) {
-    if (state.activeEvent !== event) return;
+    if (!isLectureDetailOpening(opening) || state.activeEvent !== event) return;
     status.textContent = error.message;
     button.hidden = false;
   }
@@ -803,12 +810,13 @@ function renderMailImages(notice) {
 }
 
 async function loadMailLecture(event, retryMedia = false) {
+  const opening = lectureDetailOpening;
   $("detail-status").textContent = "正在整理讲座信息和邮件图片…";
   try {
     const result = await call(`/api/mail/${encodeURIComponent(event.mail_notice_id)}/lecture-info`, {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ retry_media: retryMedia }),
     });
-    if (state.activeEvent !== event) return;
+    if (!isLectureDetailOpening(opening)) return;
     if (event.mail_notice) Object.assign(event.mail_notice, result.notice);
     lectureMetadata(event, result.notice);
     $("notice-text").textContent = result.notice.notice_text || "该邮件没有可读的正文。";
@@ -816,16 +824,17 @@ async function loadMailLecture(event, retryMedia = false) {
     const entry = $("mail-list").querySelector('[data-notice-id="' + CSS.escape(result.notice.id) + '"]');
     if (entry) renderMailOverview(entry, result.notice);
     $("detail-status").textContent = result.analysis_error || (result.model_configured
-      ? "AI 根据邮件及可用海报整理，报名信息请以原文为准。" : "配置模型 API 后可自动整理讲座信息。");
+      ? "AI 根据邮件及可用海报整理，报名信息请以原文为准。" : "时间和地点请对照邮件原文。");
     if (result.analyzed || (result.notice.schedule?.starts_at && result.notice.schedule.starts_at !== event.starts_at)) {
       setSource(await call("/api/lectures"));
     }
   } catch (error) {
-    if (state.activeEvent === event) $("detail-status").textContent = error.message;
+    if (isLectureDetailOpening(opening)) $("detail-status").textContent = error.message;
   }
 }
 
 function openLecture(event, enrich = true) {
+  lectureDetailOpening++;
   state.activeEvent = event;
   $("detail-scroll").scrollTop = 0;
   lectureMetadata(event, event.mail_notice);
@@ -845,10 +854,13 @@ function openLecture(event, enrich = true) {
   $("detail-status").textContent = state.services?.model_configured
     ? event.info_basis || "" : "配置模型后可生成中文准备卡。现在可以查找相关论文。";
   $("detail-status").classList.remove("error");
+  $("preparation-status").textContent = event.mail_notice_id && !event.trashed_at
+    ? "生成准备卡时，DeepSeek 会读取这封邮件的正文和可用海报。" : "";
+  $("preparation-status").classList.remove("error");
   $("detail-results").replaceChildren();
   $("prepare").disabled = false;
   $("paper-lookup").disabled = false;
-  $("prepare").hidden = !event.source_url || !!event.trashed_at;
+  $("prepare").hidden = !(event.source_url || event.mail_notice_id) || !!event.trashed_at;
   $("paper-lookup").hidden = !event.source_url || !!event.trashed_at;
   const compareDetail = $("compare-detail");
   compareDetail.hidden = !state.events.some(current => current.id === event.id);
@@ -868,7 +880,7 @@ function openLecture(event, enrich = true) {
   $("poster-retry").hidden = true;
   $("poster-retry").textContent = hasPoster ? "重新识别海报" : "重新整理讲座";
   $("poster-status").textContent = posterNeedsReading && !visionEnabled ? "配置支持图片识别的模型后，可读取海报里的讲者、时间和地点。" : "";
-  if (!event.source_url) $("detail-status").textContent = "邮件内容保存在本机，时间和地点请对照通知正文。";
+  if (event.mail_notice_id) $("detail-status").textContent = "时间和地点请对照邮件原文。";
   if (!$("detail").open) $("detail").showModal();
   if (enrich && event.mail_notice_id && !event.trashed_at) loadMailLecture(event);
   if (enrich && ((webNeedsSummary && canSummarize) || (posterNeedsReading && visionEnabled))) loadPublicLecture(event);
@@ -905,6 +917,7 @@ function renderResults(result) {
     bulletList(resultsSection("准备步骤"), card.steps, true);
     bulletList(resultsSection("现场提问"), card.questions);
   }
+  if (!result.lookup) return;
   const list = resultsSection("Crossref 候选论文");
   list.append(element("p", result.lookup, "muted"));
   if (!result.papers.length) {
@@ -931,25 +944,30 @@ function renderResults(result) {
 
 async function prepare(generate) {
   const current = state.activeEvent;
+  const opening = lectureDetailOpening;
+  const noticeId = generate && current.mail_notice_id;
+  const eventId = noticeId ? `mail-${noticeId}` : current.id;
+  const status = $("preparation-status");
   $("paper-lookup").disabled = true;
   $("prepare").disabled = true;
-  $("detail-status").classList.remove("error");
-  $("detail-status").textContent = generate ? "正在查找论文并生成准备卡…" : "正在查询 Crossref…";
+  status.classList.remove("error");
+  status.textContent = noticeId ? "正在根据邮件正文和可用海报生成准备卡…"
+    : generate ? "正在查找论文并生成准备卡…" : "正在查询 Crossref…";
   try {
-    const result = await call(`/api/prepare/${encodeURIComponent(current.id)}`, {
+    const result = await call(`/api/prepare/${encodeURIComponent(eventId)}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ generate }),
     });
-    if (state.activeEvent !== current) return;
-    $("detail-status").textContent = "";
+    if (!isLectureDetailOpening(opening)) return;
+    status.textContent = result.material_note || "";
     renderResults(result);
   } catch (error) {
-    if (state.activeEvent !== current) return;
-    $("detail-status").classList.add("error");
-    $("detail-status").textContent = error.message;
+    if (!isLectureDetailOpening(opening)) return;
+    status.classList.add("error");
+    status.textContent = error.message;
   } finally {
-    if (state.activeEvent === current) {
+    if (isLectureDetailOpening(opening)) {
       $("paper-lookup").disabled = false;
       $("prepare").disabled = false;
     }
@@ -1189,7 +1207,7 @@ lectureDialog.addEventListener("click", (event) => {
 });
 lectureDialog.addEventListener("close", () => {
   pressedBackdrop = false;
-  state.activeEvent = null;
+  if (!lectureDialog.open) state.activeEvent = null;
 });
 
 Promise.all([call("/api/lectures"), call("/api/profile"), call("/api/status"), call("/api/discovery/options")])

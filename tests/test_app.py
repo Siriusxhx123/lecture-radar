@@ -19,12 +19,14 @@ ROOT = Path(__file__).resolve().parents[1]
 MAIL_SUBJECT = "学术讲座：Robust enhanced index tracking portfolio selection under distributional uncertainty"
 
 
-def eml(subject=MAIL_SUBJECT):
+def eml(subject=MAIL_SUBJECT, *, message_id="test-lecture", poster=None):
     sample = EmailMessage()
     sample["Subject"] = subject
     sample["From"] = "test@example.com"
-    sample["Message-ID"] = "<test-lecture@example.com>"
+    sample["Message-ID"] = f"<{message_id}@example.com>"
     sample.set_content("时间：2026-11-13 16:00\n地点：商学院558")
+    if poster:
+        sample.add_attachment(poster, maintype="image", subtype="png", filename="poster.png")
     return sample.as_bytes()
 
 
@@ -349,6 +351,7 @@ def test_saved_mailboxes_are_private_and_sync_from_the_signed_scheduler(tmp_path
     import time
 
     import jwt
+    from PIL import Image
 
     from cloud_storage import BrowserStorage, MAIL_DUE_INDEX
     from mail_connections import CONNECTIONS_FILE
@@ -387,8 +390,11 @@ def test_saved_mailboxes_are_private_and_sync_from_the_signed_scheduler(tmp_path
         return 1
 
     monkeypatch.setattr(BrowserStorage, "execute", fake_redis)
-    qq = Mock(return_value=[services.read_message(eml())])
-    campus = Mock(return_value=[])
+    image = io.BytesIO()
+    Image.new("RGB", (240, 360), "navy").save(image, format="PNG")
+    qq = Mock(return_value=[services.read_message(eml(poster=image.getvalue()))])
+    campus = Mock(return_value=[services.read_message(eml("学术讲座：平台市场与拍卖", message_id="campus-lecture",
+                                                         poster=image.getvalue()))])
     monkeypatch.setattr(site, "sync_qq", qq)
     monkeypatch.setattr(site, "sync_sustech", campus)
     application = site.create_app(tmp_path)
@@ -436,7 +442,27 @@ def test_saved_mailboxes_are_private_and_sync_from_the_signed_scheduler(tmp_path
     assert qq.call_count == 3 and campus.call_count == 1
     assert owner.post(edit, json={"operation": "disconnect"}, **options).status_code == 200
     assert "owned" not in due
-    assert len(owner.get("/api/mail", base_url=host).json) == 1
+    notices = owner.get("/api/mail", base_url=host).json
+    assert len(notices) == 2
+
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "test-only")
+    card = {**services.AI_TEXT_FIELDS, "steps": ["读公告"], "questions": ["有哪些可验证假设？"]}
+    model = Mock(return_value=(card, {}))
+    lookup = Mock()
+    monkeypatch.setattr(services, "request_model_json", model)
+    monkeypatch.setattr(site, "find_papers", lookup)
+    for notice in notices:
+        route = f"/api/prepare/mail-{notice['id']}"
+        assert other.post(route, json={"generate": True}, **options).status_code == 404
+        reply = owner.post(route, json={"generate": True}, **options)
+        assert reply.status_code == 200 and reply.json["poster_sent"]
+        assert reply.json["card"]["steps"] == ["读公告"]
+        content = model.call_args.args[-1]
+        assert "商学院558" in content[0]["text"]
+        assert content[1]["image_url"]["url"].startswith("data:image/jpeg;base64,")
+        assert owner.post(route, json={"generate": True}, **options).json["cached"]
+    lookup.assert_not_called()
+    assert model.call_count == 2
 
 
 def test_date_only_stays_date_only():
@@ -560,7 +586,20 @@ def test_model_result_cache(client, monkeypatch):
     assert model.call_count == 1
 
 
-def test_mail_import_deduplicates(client):
+def test_prepare_uses_mail_text_when_model_rejects_the_poster(monkeypatch):
+    fields = {**services.AI_TEXT_FIELDS, "steps": ["读公告"], "questions": ["什么假设？"]}
+    model = Mock(side_effect=[services.ServiceError("图片不可用", upstream_status=400), (fields, {})])
+    monkeypatch.setattr(services, "request_model_json", model)
+    poster = {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64,test"}}
+    result = services.deepseek_response("https://api.deepseek.com/chat/completions", "test-only", "deepseek-flash",
+                                       {"title": "信息设计", "notice_text": "欢迎阅读讲座预告"}, "经济学", [], True,
+                                       mail_posters=[poster])
+    assert model.call_args_list[0].args[-1][1] == poster
+    assert "欢迎阅读讲座预告" in model.call_args_list[1].args[-1]
+    assert not result["poster_sent"] and result["card"]["steps"] == ["读公告"]
+
+
+def test_mail_import_deduplicates(client, monkeypatch):
     for count in (1, 0):
         reply = client.post("/api/mail/import", data={"mail": (io.BytesIO(eml()), "sample.eml")})
         assert reply.json["added"] == count
@@ -568,6 +607,11 @@ def test_mail_import_deduplicates(client):
     assert len(rows) == 1
     assert rows[0]["related_lecture"] == "business-246"
     assert "商学院558" in rows[0]["notice_text"]
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "test-value")
+    model = Mock(return_value={"poster_sent": False, "card": {}})
+    monkeypatch.setattr(site, "deepseek_response", model)
+    assert client.post(f"/api/prepare/mail-{rows[0]['id']}", json={"generate": True}).status_code == 200
+    assert "商学院558" in model.call_args.args[3]["notice_text"]
 
 
 def test_campus_mail_sync_feeds_local_search(client, monkeypatch):
@@ -587,8 +631,15 @@ def test_campus_mail_sync_feeds_local_search(client, monkeypatch):
     assert result["mode"] == "filters"
     event = result["matches"][0]["event"]
     assert event["starts_at"] == "2026-11-13T16:00+08:00" and event["location"] == "商学院558"
-    assert client.post(f"/api/prepare/{event['id']}", json={"generate": True}).status_code == 400
     model.assert_not_called()
+    card = {**services.AI_TEXT_FIELDS, "steps": ["了解拍卖规则"], "questions": ["规则如何影响竞价？"]}
+    prepare_model = Mock(return_value=(card, {}))
+    monkeypatch.setattr(services, "request_model_json", prepare_model)
+    prepared = client.post(f"/api/prepare/{event['id']}", json={"generate": True})
+    assert prepared.status_code == 200
+    assert not prepared.json["poster_sent"] and prepared.json["papers"] == []
+    assert prepared.json["card"]["steps"] == ["了解拍卖规则"]
+    assert "商学院558" in prepare_model.call_args.args[-1]
 
 
 def test_qq_reads_only_matching_subjects(monkeypatch):
