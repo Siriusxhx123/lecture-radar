@@ -594,10 +594,12 @@ def create_app(project_root=ROOT):
             for href in event.get("poster_urls") or []:
                 url = academic_poster(event, href) or official_asset(href, "/userfiles/")
                 if url:
-                    pools[source_id].append({"title": event.get("topic_title") or event["title"],
+                    pools[source_id].append({"id": event["id"], "title": event.get("topic_title") or event["title"],
                                              "school": SOURCES[source_id][0], "url": url})
                     break
         business, sigs = pools.values()
+        featured = {"business-246", "business-239"}  # Portfolio research and generative AI seminars.
+        business.sort(key=lambda poster: poster["id"] not in featured)
         return ([*business[:1], *sigs[:1], *business[1:2], *sigs[1:2], *business[2:6]])[:4]
 
     @app.route("/account", methods=["GET", "POST"])
