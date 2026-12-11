@@ -1,7 +1,7 @@
 "use strict";
 
 const comparisonLimit = 3;
-const comparisonKey = "lecture-radar.compare";
+const comparisonKey = ["lecture-radar.compare", document.body.dataset.workspace].filter(Boolean).join(".");
 const comparison = { ids: [], terms: [], lastBrowse: "discovery", dragging: "" };
 
 function currentPreference() {

@@ -17,8 +17,9 @@ from tempfile import NamedTemporaryFile
 
 import requests
 from dotenv import load_dotenv
-from flask import Flask, abort, jsonify, render_template, request, send_file, send_from_directory, session
+from flask import Flask, abort, jsonify, redirect, render_template, request, send_file, send_from_directory, session, url_for
 
+import account_access
 from academic_web_sources import WECHAT, academic_poster, collect_academic, notice_time
 from lecture_discovery import MAX_CANDIDATES, MAX_RESULTS, SEARCH_DAYS, SOURCES, TOPICS, load_catalog, select_candidates
 from lecture_fields import clean_topic, lecture_keywords, notice_topic, registration_text
@@ -177,6 +178,10 @@ def create_app(project_root=ROOT):
     push_image_dir = runtime / "push_images"
     trash_path = runtime / "lecture_trash.json"
     topics_path = runtime / "research_topics.json"
+    account_files = [path.name for path in (
+        profile_path, mail_path, cards_path, schedule_path, info_path,
+        web_info_path, push_text_path, trash_path, topics_path,
+    )]
     crawl_lock, store_lock, generation_lock = threading.Lock(), threading.Lock(), threading.Lock()
     mail_lock = threading.Lock()
     topic_generation_lock = threading.Lock()
@@ -519,9 +524,14 @@ def create_app(project_root=ROOT):
     def keep_preview_local():
         if not cloud and urlsplit(request.host_url).hostname not in {"localhost", "127.0.0.1", "::1"}:
             abort(403, "此开发版仅从本机地址访问。")
+        if request.endpoint == "static":
+            return
         if cloud:
+            account_access.verify_session(cloud)
             start_browser_workspace()
         if request.method in {"POST", "PUT", "DELETE", "PATCH"}:
+            if request.endpoint in {"account_page", "account_logout"}:
+                return  # Account forms use a session-bound CSRF token.
             origin = request.headers.get("Origin")
             expected = f"https://{request.host}" if cloud and app.config["SESSION_COOKIE_SECURE"] else request.host_url.rstrip("/")
             if (cloud or origin) and origin != expected:
@@ -561,7 +571,7 @@ def create_app(project_root=ROOT):
 
     @app.after_request
     def private_cache(response):
-        if request.path.startswith("/api/") or cloud:
+        if request.path.startswith("/api/") or cloud and request.endpoint != "static":
             response.headers["Cache-Control"] = "no-store"
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
@@ -569,7 +579,60 @@ def create_app(project_root=ROOT):
 
     @app.get("/")
     def index():
-        return render_template("index.html")
+        workspace_key = hashlib.sha256(session["workspace"].encode()).hexdigest()[:20] if cloud else ""
+        return render_template("index.html", hosted=bool(cloud), workspace_key=workspace_key,
+                               account=session.get("account"),
+                               account_csrf=account_access.csrf_token() if session.get("account") else "")
+
+    def login_posters():
+        _, events = load_catalog(lambda name: read_json(project_root / "data" / name, {}))
+        pools = {source_id: [] for source_id in (BUSINESS_SOURCE, "tsinghua-sigs")}
+        for event in events:
+            source_id = event["source_id"]
+            if source_id not in pools or "答辩" in event["title"]:
+                continue
+            for href in event.get("poster_urls") or []:
+                url = academic_poster(event, href) or official_asset(href, "/userfiles/")
+                if url:
+                    pools[source_id].append({"title": event.get("topic_title") or event["title"],
+                                             "school": SOURCES[source_id][0], "url": url})
+                    break
+        business, sigs = pools.values()
+        return ([*business[:1], *sigs[:1], *business[1:2], *sigs[1:2], *business[2:6]])[:4]
+
+    @app.route("/account", methods=["GET", "POST"])
+    def account_page():
+        if not cloud:
+            return redirect(url_for("index"), code=303)
+        if session.get("account"):
+            return redirect(url_for("index"), code=303)
+        registering = request.args.get("mode") == "register"
+        entered_name, error, status_code = "", "", 200
+        if request.method == "POST":
+            entered_name = request.form.get("username", "")[:32]
+            try:
+                account_access.check_csrf()
+                if not cloud.configured:
+                    raise ServiceError("账号服务暂时不可用，请稍后重试。", 503)
+                username, password = account_access.account_fields(registering)
+                account_access.limit_auth(cloud, registering)
+                if registering:
+                    account_access.register(cloud, username, password, account_files)
+                else:
+                    account_access.authenticate(cloud, username, password)
+                return redirect(url_for("index"), code=303)
+            except ServiceError as failure:
+                error, status_code = str(failure), failure.status
+        return render_template("account.html", registering=registering, entered_name=entered_name,
+                               error=error, configured=cloud.configured, posters=login_posters(),
+                               csrf=account_access.csrf_token()), status_code
+
+    @app.post("/account/logout")
+    def account_logout():
+        if cloud:
+            account_access.check_csrf()
+            account_access.sign_out(cloud)
+        return redirect(url_for("account_page"), code=303)
 
     @app.get("/api/status")
     def status():
@@ -1134,7 +1197,7 @@ def create_app(project_root=ROOT):
     @app.post("/api/mail/sync")
     def sync_mail():
         if cloud:
-            raise ServiceError("请在连接设置填写你自己的 QQ 邮箱和客户端授权码。", 409)
+            raise ServiceError("请在邮件通知填写你自己的 QQ 邮箱和客户端授权码。", 409)
         address = os.getenv("LECTURE_QQ_ADDRESS", "").strip()
         code = os.getenv("LECTURE_QQ_IMAP_CODE", "").strip()
         if not address or not code:
@@ -1148,7 +1211,7 @@ def create_app(project_root=ROOT):
     @app.post("/api/mail/sustech/sync")
     def sync_campus_mail():
         if cloud:
-            raise ServiceError("请在连接设置填写你自己的南科大邮箱和客户端授权码。", 409)
+            raise ServiceError("请在邮件通知填写你自己的南科大邮箱和客户端授权码。", 409)
         return jsonify(sync_campus(selected_mail_range()))
 
     @app.post("/api/mail/connect")

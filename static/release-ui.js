@@ -253,7 +253,7 @@ const guideSteps = [
   ["#discovery-question", "先输入你想听的方向，按回车获取 AI 推荐。也可以按高校和学科筛选。"],
   ["#compare-dock", "把讲座加入对比后，从左下角打开托盘。AI 可以帮你比较取舍。"],
   ['[data-view="topics"]', "把感兴趣的讲座和论文收进课题，用导图和待办跟踪学习。"],
-  ['[data-view="connections"]', "到连接设置验证自己的邮箱，也可查看 IMAP 开启教程。"],
+  ['[data-view="mail"]', "在邮件通知里连接个人邮箱，也可以查看 IMAP 开启教程。"],
 ];
 let guideStep = 0;
 let guideReturn;
@@ -322,8 +322,11 @@ function bindReleaseUI() {
     data.verify_only = event.submitter.value === "verify";
     topicAction(event.submitter, "personal-mail-status", async () => {
       const result = await topicPost("/api/mail/connect", data);
-      topicMessage("personal-mail-status", data.verify_only ? "连接验证成功。" : `同步成功，新增 ${result.added} 条。可到邮件通知查看。`);
-      if (!data.verify_only) setSource(await call("/api/lectures"));
+      topicMessage("personal-mail-status", data.verify_only ? "连接验证成功。" : `同步成功，新增 ${result.added} 条。`);
+      if (!data.verify_only) {
+        setSource(await call("/api/lectures"));
+        await renderMail();
+      }
     }).finally(() => form.elements.code.value = "");
   });
   $("guide-reopen").addEventListener("click", showGuide);

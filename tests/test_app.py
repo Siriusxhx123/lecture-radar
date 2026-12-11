@@ -1,4 +1,5 @@
 import io
+import hashlib
 import json
 from email.message import EmailMessage
 from pathlib import Path
@@ -206,6 +207,99 @@ def test_hosted_session_state_isolated(tmp_path, monkeypatch):
     assert first.get("/api/topics", base_url=host).json["topics"][0]["name"] == "隔离课题"
     assert not second.get("/api/topics", base_url=host).json["topics"]
     assert all("隔离课题" not in value for value in records.values())
+
+
+def test_account_migrates_guest_and_syncs_across_browsers(tmp_path, monkeypatch):
+    from account_access import REGISTER
+    from cloud_storage import BrowserStorage
+
+    monkeypatch.setenv("RADAR_HOSTED", "1")
+    monkeypatch.setenv("RADAR_SESSION_SECRET", "sandbox" * 9)
+    monkeypatch.setenv("UPSTASH_REDIS_REST_URL", "https://example.invalid")
+    monkeypatch.setenv("UPSTASH_REDIS_REST_TOKEN", "fake")
+    records = {}
+    expirations = {}
+
+    def fake_redis(_, command):
+        operation, *arguments = command
+        if operation == "GET":
+            return records.get(arguments[0])
+        if operation == "SET":
+            key, value, _, seconds = arguments
+            records[key] = value
+            expirations[key] = int(seconds)
+            return "OK"
+        if operation == "DEL":
+            return int(records.pop(arguments[0], None) is not None)
+        script, count, *items = arguments
+        keys, values = items[:int(count)], items[int(count):]
+        if script == REGISTER:
+            account_key, session_key, *indexes = keys[:4]
+            encrypted, workspace, seconds, *versions = values
+            if account_key in records:
+                return 0
+            if [hashlib.sha1(records.get(key, "").encode()).hexdigest() for key in indexes] != versions:
+                return -1
+            records[account_key], records[session_key] = encrypted, workspace
+            expirations[session_key] = int(seconds)
+            for before, after in zip(keys[4::2], keys[5::2]):
+                if before in records:
+                    records[after] = records.pop(before)
+                    expirations.pop(before, None)
+            return 1
+        key, = keys
+        if "INCR" in script:
+            records[key] = records.get(key, 0) + 1
+            return records[key]
+        before, value, seconds = values
+        if records.get(key, "") != before:
+            return 0
+        records[key] = value
+        if int(seconds):
+            expirations[key] = int(seconds)
+        else:
+            expirations.pop(key, None)
+        return 1
+
+    monkeypatch.setattr(BrowserStorage, "execute", fake_redis)
+    application = site.create_app(tmp_path)
+    host = "https://radar.example"
+    first, second, visitor = (application.test_client() for _ in range(3))
+    password = "correct-test-password"
+
+    def submit_form(client, path, data):
+        form = BeautifulSoup(client.get(path, base_url=host).text, "html.parser")
+        token = form.select_one('input[name="csrf_token"]')["value"]
+        return client.post(path, base_url=host, data={**data, "csrf_token": token})
+
+    assert first.post("/api/topics", base_url=host, headers={"Origin": host},
+                      json={"name": "访客课题"}).status_code == 201
+    invalid = first.post("/account?mode=register", base_url=host,
+                         data={"username": "researcher", "password": password, "confirm_password": password})
+    assert invalid.status_code == 403
+    assert submit_form(first, "/account?mode=register", {
+        "username": "Researcher", "password": password, "confirm_password": password,
+    }).status_code == 303
+    assert submit_form(visitor, "/account?mode=register", {
+        "username": "researcher", "password": password, "confirm_password": password,
+    }).status_code == 409
+    assert submit_form(second, "/account", {"username": "researcher", "password": "wrong"}).status_code == 401
+    assert submit_form(second, "/account", {"username": "RESEARCHER", "password": password}).status_code == 303
+    assert second.get("/api/topics", base_url=host).json["topics"][0]["name"] == "访客课题"
+    assert first.post("/api/topics", base_url=host, headers={"Origin": host},
+                      json={"name": "新建课题"}).status_code == 201
+    assert len(second.get("/api/topics", base_url=host).json["topics"]) == 2
+    assert not visitor.get("/api/topics", base_url=host).json["topics"]
+
+    old_session = first.get_cookie("session", domain="radar.example").value
+    form = BeautifulSoup(first.get("/", base_url=host).text, "html.parser")
+    token = form.select_one('input[name="csrf_token"]')["value"]
+    assert first.post("/account/logout", base_url=host, data={"csrf_token": token}).status_code == 303
+    first.set_cookie("session", old_session, domain="radar.example")
+    assert not first.get("/api/topics", base_url=host).json["topics"]
+    assert len(second.get("/api/topics", base_url=host).json["topics"]) == 2
+    assert password not in records["radar:account:researcher"]
+    assert all(not key.endswith(":research_topics.json") for key in expirations)
 
 
 def test_date_only_stays_date_only():

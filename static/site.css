@@ -81,7 +81,7 @@ h1 { margin: 0; font-size: clamp(2rem, 4vw, 3.15rem); letter-spacing: -.055em; l
 .library-row { border-top: 1px solid #e4ede8; }
 .library-row:hover, .library-row.is-selected { background: #f1f8f4; }
 .library-row.is-dragging { opacity: .55; }
-.library-row-title { margin: 0; font-size: 1rem; line-height: 1.4; overflow-wrap: anywhere; }
+.library-row-title { margin: 0; font-size: 1.125rem; line-height: 1.4; overflow-wrap: anywhere; }
 .library-row .lecture-meta { margin-top: .25rem; font-size: .82rem; }
 .library-row .keyword-list { margin-top: .4rem; }
 .library-row .keyword-list li { font-size: .74rem; padding: .06rem .35rem; }
@@ -205,7 +205,7 @@ dialog h2 { margin: .25rem 0 .8rem; font-size: 1.52rem; line-height: 1.35; overf
   .sidebar { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
   .library-columns, .library-grip { display: none; }
   .library-row { grid-template-columns: 1.2rem minmax(0, 1fr) auto; gap: .25rem .55rem; padding: .7rem .8rem; align-items: start; }
-  .library-row-title { font-size: .95rem; }
+  .library-row-title { font-size: 1.035rem; }
   .library-item-overview, .library-event-date, .library-source-label { grid-column: 2; }
   .library-row input { grid-column: 1; grid-row: 1; margin-top: .2rem; }
   .library-open { grid-column: 3; grid-row: 1; }

@@ -151,12 +151,27 @@ body:has(#topics:not([hidden])) .workspace { padding-bottom: 7rem; }
 .paper-candidate p { margin: .15rem 0; }
 .personal-mail-fields { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .8rem; }
 .personal-mail-fields input, .personal-mail-fields select { display: block; margin-top: .25rem; }
+.personal-mail-panel { margin-bottom: .75rem; }
+.personal-mail-panel form { margin-top: .4rem; }
+.mail-local-sync { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .9rem; }
 .mail-setup { margin-top: 1rem; padding-top: .85rem; border-top: 1px solid var(--border); }
 .mail-setup p { margin-bottom: 0; }
 .mail-setup li + li { margin-top: .35rem; }
 body.hosted #refresh, body.hosted #library-refresh, body.hosted #mail-refresh-info,
-body.hosted #mail-sync, body.hosted #campus-mail-sync { display: none; }
-body.hosted #connections > .integration:not(:has(#personal-mail)):not(:has(#model-status)) { display: none; }
+body.hosted .mail-local-sync, body.hosted #campus-mail-status { display: none; }
+.masthead-tools { display: flex; align-items: center; gap: .85rem; margin-left: auto; }
+.masthead-tools .campus-mark { margin-left: 0; }
+.account-entry, .account-menu summary { flex: none; white-space: nowrap; font-size: .83rem; }
+.account-entry { text-decoration: none; }
+.account-menu { position: relative; }
+.account-menu summary { cursor: pointer; font-weight: 650; max-width: 9rem; overflow: hidden; text-overflow: ellipsis; }
+.account-menu form { position: absolute; z-index: 10; inset: calc(100% + .7rem) 0 auto auto; width: max-content; padding: .4rem; border: 1px solid var(--border); border-radius: .45rem; background: var(--surface); }
+@media (max-width: 450px) {
+  .masthead-tools { gap: .4rem; }
+  .masthead-tools:has(.account-entry, .account-menu) .campus-mark { width: 2.45rem; }
+  .account-entry { padding-inline: .5rem; }
+  .account-menu summary { max-width: 6rem; }
+}
 .guide-reopen { display: block; margin: 0 2rem 1rem auto; }
 #guide { position: fixed; inset: 0; z-index: 25; background: #21282050; }
 #guide-ring { position: fixed; border: 3px dashed #fff5cf; border-radius: 44% 48% 41% 43% / 16% 22% 20% 15%; pointer-events: none; }

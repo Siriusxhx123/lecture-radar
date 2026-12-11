@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>{{ '创建账号' if registering else '登录' }} · Lecture Radar</title>
+  <link rel="icon" href="{{ url_for('static', filename='lecture-radar.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='account.css') }}">
+  <script src="{{ url_for('static', filename='account.js') }}" defer></script>
+</head>
+<body class="account-page">
+  <header class="account-header">
+    <a class="account-brand" href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='lecture-radar.png') }}" width="36" height="36" alt=""><span>Lecture Radar <small>讲座雷达</small></span></a>
+    <a href="{{ url_for('index') }}" class="account-browse">浏览讲座 →</a>
+  </header>
+  <main class="account-layout">
+    <section class="account-art" aria-label="近期学术讲座海报">
+      <div class="poster-field" aria-hidden="true">
+        {% for poster in posters %}
+        <div class="floating-poster poster-{{ loop.index }}">
+          <div class="poster-fallback"><small>{{ poster.school }}</small><strong>{{ poster.title }}</strong></div>
+          <img src="{{ poster.url }}" alt="" decoding="async">
+        </div>
+        {% endfor %}
+      </div>
+      <div class="account-art-copy">
+        <p>LECTURE RADAR</p>
+        <h2>让讲座成为<br>研究的起点。</h2>
+      </div>
+    </section>
+    <section class="account-content" aria-labelledby="account-title">
+      <div class="account-inner">
+        <nav class="account-tabs" aria-label="账号操作">
+          <a href="{{ url_for('account_page') }}" {% if not registering %}aria-current="page"{% endif %}>登录</a>
+          <a href="{{ url_for('account_page', mode='register') }}" {% if registering %}aria-current="page"{% endif %}>注册</a>
+        </nav>
+        <h1 id="account-title">{{ '创建你的账号' if registering else '欢迎回来' }}</h1>
+        <p class="account-intro">{{ '把课题、研究方向和已同步的讲座保存在同一个账号里。' if registering else '在手机或电脑上接着整理你的课题和讲座。' }}</p>
+        {% if error %}<p class="account-error" role="alert">{{ error }}</p>{% endif %}
+        <form class="account-form" method="post" action="{{ url_for('account_page', mode='register') if registering else url_for('account_page') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf }}">
+          <label for="account-name">用户名</label>
+          <input id="account-name" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="32" required value="{{ entered_name }}" placeholder="{{ '3–32 个英文字母、数字或 . _ -' if registering else '输入用户名' }}">
+          <label for="account-password">密码</label>
+          <div class="account-password">
+            <input id="account-password" name="password" type="password" autocomplete="{{ 'new-password' if registering else 'current-password' }}" minlength="{{ 10 if registering else 1 }}" maxlength="128" required placeholder="{{ '至少 10 个字符' if registering else '输入密码' }}">
+            <button type="button" id="account-show-password" class="text-button" aria-controls="account-password" aria-pressed="false">显示</button>
+          </div>
+          {% if registering %}
+          <label for="account-confirm">确认密码</label>
+          <input id="account-confirm" name="confirm_password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required placeholder="再输入一次密码">
+          {% endif %}
+          <button class="button primary account-submit" type="submit" {% if not configured %}disabled{% endif %}>{{ '创建账号' if registering else '登录' }}</button>
+        </form>
+        {% if not configured %}<p class="account-error" role="status">账号服务暂时无法使用。你仍可浏览公开讲座。</p>{% endif %}
+        {% if registering %}<p class="account-hint">注册时会带入当前浏览器里的访客资料。</p>{% endif %}
+      </div>
+    </section>
+  </main>
+</body>
+</html>

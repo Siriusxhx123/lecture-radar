@@ -13,7 +13,7 @@
   <script src="{{ url_for('static', filename='release-ui.js') }}" defer></script>
   <script src="{{ url_for('static', filename='app.js') }}" defer></script>
 </head>
-<body>
+<body{% if hosted %} class="hosted" data-workspace="{{ workspace_key }}"{% endif %}>
   <header class="masthead">
     <div class="masthead-inner">
       <div class="brand"><img class="brand-mark" src="{{ url_for('static', filename='lecture-radar.png') }}" alt="" width="40" height="40"><span>Lecture Radar <small>/ 讲座雷达</small></span></div>
@@ -23,10 +23,24 @@
         <button type="button" data-view="lectures" class="nav-item" aria-pressed="false">讲座库</button>
         <button type="button" data-view="mail" class="nav-item" aria-pressed="false">邮件通知</button>
         <button type="button" data-view="trash" class="nav-item" aria-pressed="false">回收站</button>
-        <button type="button" data-view="connections" class="nav-item" aria-pressed="false">连接设置</button>
         <button type="button" id="open-profile" class="nav-item mobile-profile">研究方向</button>
       </nav>
-      <span class="campus-mark"><img src="{{ url_for('static', filename='sustech-logo.png') }}" alt="南方科技大学 SUSTech"></span>
+      <div class="masthead-tools">
+        <span class="campus-mark"><img src="{{ url_for('static', filename='sustech-logo.png') }}" alt="南方科技大学 SUSTech"></span>
+        {% if hosted %}
+          {% if account %}
+          <details class="account-menu">
+            <summary aria-label="账号菜单">{{ account }}</summary>
+            <form method="post" action="{{ url_for('account_logout') }}">
+              <input type="hidden" name="csrf_token" value="{{ account_csrf }}">
+              <button type="submit" class="button secondary">退出登录</button>
+            </form>
+          </details>
+          {% else %}
+          <a class="account-entry button secondary" href="{{ url_for('account_page') }}">登录 / 注册</a>
+          {% endif %}
+        {% endif %}
+      </div>
     </div>
   </header>
 
@@ -261,22 +275,42 @@
           <h1>邮件通知</h1>
           <p id="campus-mail-status" class="muted" role="status">正在读取南科大邮箱配置。</p>
         </div>
-        <details class="mail-settings"><summary>同步与导入邮件</summary>
-        <section class="panel mail-controls" aria-labelledby="mail-range-label">
-          <h2 id="mail-range-label">同步收信范围</h2>
-          <div class="discovery-grid mail-dates">
-            <label>开始日期 <input type="date" id="mail-start"></label>
-            <label>结束日期 <input type="date" id="mail-end"></label>
+        <details class="panel mail-settings personal-mail-panel">
+          <summary>连接个人邮箱</summary>
+          <form id="personal-mail">
+            <div class="personal-mail-fields">
+              <label>邮箱类型<select name="provider"><option value="qq">QQ 邮箱</option><option value="sustech">南科大邮箱</option></select></label>
+              <label>完整邮箱地址<input name="address" type="email" required autocomplete="email"></label>
+              <label>IMAP 客户端授权码<input name="code" type="password" required maxlength="160" autocomplete="off"></label>
+            </div>
+            <div class="discovery-grid mail-dates">
+              <label>开始日期 <input type="date" id="mail-start" name="start_date"></label>
+              <label>结束日期 <input type="date" id="mail-end" name="end_date"></label>
+            </div>
+            <p class="muted">按收信日期只读同步，留空则同步最近 14 天。授权码仅供当次使用。</p>
+            <div class="topic-actions"><button class="button secondary" type="submit" value="verify">验证连接</button><button class="button primary" type="submit" value="sync">验证并同步</button></div>
+            <p id="personal-mail-status" role="status" hidden></p>
+          </form>
+          <details class="mail-setup"><summary>如何取得 IMAP 客户端授权码</summary>
+            <ol>
+              <li><strong>QQ 邮箱</strong>。从网页端【设置】进入【账号】或【账号与安全】，开启 IMAP/SMTP 服务并复制客户端授权码。</li>
+              <li><strong>南科大邮箱</strong>。在网页端【设置 → 收发信设置】开启 IMAP/SMTP，按校邮提示生成客户端专用密码。</li>
+              <li>选择邮箱类型，填入完整邮箱地址和授权码，点击【验证并同步】。导入的讲座会出现在下方。</li>
+            </ol>
+            <p>如需终止授权，可在对应邮箱设置中撤销授权码。</p>
+            <p><a href="https://hiflow.tencent.com/document/applications/qq-mail/" target="_blank" rel="noopener noreferrer">腾讯 QQ 邮箱说明</a> · <a href="https://sustech.online/service/email/" target="_blank" rel="noopener noreferrer">南科大学生邮箱说明</a></p>
+          </details>
+          <div class="mail-local-sync">
+            <button type="button" class="button secondary" id="mail-sync">同步已配置的 QQ 邮箱</button>
+            <button type="button" class="button secondary" id="campus-mail-sync">同步南科大邮箱</button>
           </div>
-          <p class="muted">按收信日期筛选，包含开始和结束当天。留空则同步最近 14 天。</p>
-          <button type="button" class="button secondary" id="mail-sync">同步 QQ 邮箱</button>
-          <button type="button" class="button secondary" id="campus-mail-sync">同步南科大邮箱</button>
-        </section>
-        <form id="mail-form" class="panel mail-controls">
-          <label for="mail-file">导入 .eml</label>
-          <input type="file" id="mail-file" accept=".eml,message/rfc822" required>
-          <button type="submit" class="button primary">导入邮件</button>
-        </form>
+        </details>
+        <details class="mail-settings"><summary>导入 .eml 邮件</summary>
+          <form id="mail-form" class="panel mail-controls">
+            <label for="mail-file">选择 .eml 文件</label>
+            <input type="file" id="mail-file" accept=".eml,message/rfc822" required>
+            <button type="submit" class="button primary">导入邮件</button>
+          </form>
         </details>
         <div class="mail-list-tools">
           <label for="mail-sort">排序</label>
@@ -285,27 +319,6 @@
         </div>
         <p class="muted">同步会整理新邮件的讲座信息。「刷新讲座信息」可补齐已收录邮件。</p>
         <div id="mail-list" class="lecture-list"></div>
-      </section>
-      <section id="connections" class="view" hidden>
-        <div class="view-heading"><h1>连接设置</h1></div>
-        <section class="panel integration">
-          <h2>模型 API</h2>
-          <p id="model-status" role="status"></p>
-          <p class="muted">将 <code>.env.example</code> 复制为 <code>.env</code>，在本机填写 <code>DEEPSEEK_API_KEY</code> 后重启。生成准备卡时才会调用模型。</p>
-          <a href="https://platform.deepseek.com/" rel="noreferrer" target="_blank">DeepSeek 开放平台</a>
-        </section>
-        <section class="panel integration">
-          <h2>南科大邮箱</h2>
-          <p id="campus-connection-status" role="status"></p>
-          <p class="muted">在校邮设置中勾选 IMAP/SMTP 并保存。程序使用 <code>imap.exmail.qq.com:993</code> 通过 TLS 只读收取讲座通知。</p>
-          <p class="muted">在本机 <code>.env</code> 填写 <code>LECTURE_SUSTECH_ADDRESS</code> 和 <code>LECTURE_SUSTECH_IMAP_CODE</code>。可运行 <code>python app.py check-campus-mail</code> 单独验证登录。</p>
-        </section>
-        <section class="panel integration">
-          <h2>QQ 邮箱</h2>
-          <p id="qq-status" role="status"></p>
-          <p class="muted">开启 IMAP 后，在本机填写 QQ 邮箱地址与客户端授权码。同步采用只读连接，保存匹配通知的基本信息与正文。</p>
-          <a href="https://hiflow.tencent.com/document/applications/qq-mail/" rel="noreferrer" target="_blank">腾讯 IMAP 授权说明</a>
-        </section>
       </section>
     </div>
   </main>
@@ -415,25 +428,3 @@
   </div></div>
 </body>
 </html>
-        <section class="panel integration">
-          <h2>连接个人邮箱</h2>
-          <form id="personal-mail">
-            <div class="personal-mail-fields">
-              <label>邮箱类型<select name="provider"><option value="qq">QQ 邮箱</option><option value="sustech">南科大邮箱</option></select></label>
-              <label>完整邮箱地址<input name="address" type="email" required autocomplete="email"></label>
-              <label>IMAP 客户端授权码<input name="code" type="password" required maxlength="160" autocomplete="off"></label>
-            </div>
-            <p class="muted">只读同步最近 14 天的讲座通知。每次同步输入授权码，系统即时使用并清空输入框。</p>
-            <div class="topic-actions"><button class="button secondary" type="submit" value="verify">验证连接</button><button class="button primary" type="submit" value="sync">验证并同步</button></div>
-            <p id="personal-mail-status" role="status" hidden></p>
-          </form>
-          <details class="mail-setup"><summary>如何取得 IMAP 客户端授权码</summary>
-            <ol>
-              <li><strong>QQ 邮箱</strong>。从网页端【设置】进入【账号】或【账号与安全】，找到 IMAP/SMTP 服务，按提示开启、完成验证并复制客户端授权码。</li>
-              <li><strong>南科大邮箱</strong>。在学校邮箱网页端打开【设置 → 收发信设置】，开启 IMAP/SMTP；按学校邮箱界面提示生成客户端专用密码。入口名称可能随学校配置变化。</li>
-              <li>回到此处选邮箱类型，填完整地址和授权码，再点【验证并同步】。成功后到【邮件通知】查看。学校禁用客户端时，请向校方邮箱服务确认。</li>
-            </ol>
-            <p>可在邮箱设置中撤销授权码。公开站资料与当前浏览器工作区绑定。</p>
-            <p><a href="https://hiflow.tencent.com/document/applications/qq-mail/" target="_blank" rel="noopener noreferrer">腾讯 QQ 邮箱授权说明</a> · <a href="https://sustech.online/service/email/" target="_blank" rel="noopener noreferrer">南科大学生邮箱说明</a></p>
-          </details>
-        </section>

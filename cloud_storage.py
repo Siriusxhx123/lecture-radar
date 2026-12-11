@@ -1,4 +1,4 @@
-"""Isolated browser workspaces backed by encrypted Redis values on Vercel."""
+"""Isolated visitor and account workspaces backed by encrypted Redis values."""
 
 import base64
 import hashlib
@@ -39,6 +39,15 @@ class BrowserStorage:
     def key(self, path):
         return f"radar:{session['workspace']}:{path}"
 
+    def encode(self, content):
+        return self.crypto.encrypt(json.dumps(content, ensure_ascii=False).encode()).decode()
+
+    def decode(self, value):
+        try:
+            return json.loads(self.crypto.decrypt(value.encode()))
+        except (InvalidToken, ValueError, TypeError) as error:
+            raise ServiceError("工作区数据无法解密，请联系部署者。", 503) from error
+
     def read(self, path, default):
         if not self.url or not self.token or not self.crypto:
             return default
@@ -46,31 +55,29 @@ class BrowserStorage:
         g.storage_versions[path] = raw
         if raw is None:
             return default
-        try:
-            return json.loads(self.crypto.decrypt(raw.encode()))
-        except (InvalidToken, ValueError, TypeError) as error:
-            raise ServiceError("工作区数据无法解密，请联系部署者。", 503) from error
+        return self.decode(raw)
 
     def write(self, path, content):
         if not self.crypto:
             raise ServiceError("在线工作区尚未配置存储。请联系部署者。", 503)
-        value = self.crypto.encrypt(json.dumps(content, ensure_ascii=False).encode()).decode()
+        value = self.encode(content)
         expected = g.storage_versions.get(path) or ""
         command = ["EVAL",
             "if (redis.call('GET',KEYS[1]) or '') ~= ARGV[1] then return 0 end "
-            "redis.call('SET',KEYS[1],ARGV[2],'EX',ARGV[3]); return 1",
-            "1", self.key(path), expected, value, str(90 * 86400)]
+            "redis.call('SET',KEYS[1],ARGV[2]); "
+            "if ARGV[3] ~= '0' then redis.call('EXPIRE',KEYS[1],ARGV[3]) end; return 1",
+            "1", self.key(path), expected, value, "0" if session.get("account") else str(90 * 86400)]
         if self.execute(command) != 1:
             raise ServiceError("工作区刚被另一个页面更新，请刷新后重试。", 409)
         g.storage_versions[path] = value
 
-    def consume(self, scope, maximum):
+    def consume(self, scope, maximum, seconds=86400, message="今日体验额度已用完，请明天再试。"):
         key = f"radar:quota:{scope}"
         result = self.execute(["EVAL",
             "local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],ARGV[1]) end; return n",
-            "1", key, "86400"])
+            "1", key, str(seconds)])
         if result > maximum:
-            raise ServiceError("今日体验额度已用完，请明天再试。", 429)
+            raise ServiceError(message, 429)
 
 
 def create_storage(app: Flask, runtime):

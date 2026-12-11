@@ -151,10 +151,6 @@ function renderProfile(profile, updateFields = true) {
 function renderServices(services) {
   state.services = services;
   document.body.classList.toggle("hosted", services.hosted === true);
-  $("model-status").textContent = services.model_configured
-    ? `${services.model} · 本地凭证已填写`
-    : `${services.model} · 等待 API Key`;
-  $("qq-status").textContent = services.qq_configured ? "本地凭证已填写" : "等待邮箱地址与 IMAP 授权码";
   const campus = services.sustech_sync;
   const campusStatus = !services.sustech_configured
     ? "在本机 .env 配置南科大邮箱地址和客户端专用密码后，程序运行期间会每 15 分钟查收。"
@@ -162,7 +158,6 @@ function renderServices(services) {
       ? `南科大邮箱上次同步 ${campus.last_sync.slice(0, 16).replace("T", " ")} · 新增 ${campus.added} 封`
       : "南科大邮箱已配置，等待首次同步。");
   $("campus-mail-status").textContent = campusStatus;
-  $("campus-connection-status").textContent = campusStatus;
   $("discover-ai").disabled = !services.model_configured;
   $("discover-model").textContent = services.model_configured
     ? `AI 推荐由 ${services.model} 完成` : "配置 API Key 后可用 AI 推荐";
@@ -973,7 +968,6 @@ async function switchView(view) {
         renderServices(await call("/api/status"));
         await renderMail();
       }
-      if (view === "connections") renderServices(await call("/api/status"));
       if (view === "trash") await renderTrash();
       if (view === "topics") await showTopicWorkspace();
     } catch (error) {
