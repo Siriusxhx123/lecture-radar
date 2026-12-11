@@ -87,7 +87,7 @@ function compareSchedule(events) {
 function compareHead(event) {
   const heading = element("th");
   heading.scope = "col";
-  const title = element("button", displayedTitle(event), "compare-title");
+  const title = renderLectureTitle(element("button", null, "compare-title"), displayedTitle(event));
   title.type = "button";
   title.addEventListener("click", () => openLecture(event));
   const remove = element("button", "移出", "text-button compare-remove");

@@ -167,6 +167,12 @@ function displayedTitle(event) {
   return event.topic_title || event.display_title || event.title;
 }
 
+function renderLectureTitle(node, title) {
+  node.replaceChildren(...(title || "").split(/(\d+)/).map((part, index) =>
+    index % 2 ? element("span", part, "title-number") : document.createTextNode(part)));
+  return node;
+}
+
 function renderKeywords(container, keywords) {
   container.replaceChildren();
   if (!keywords?.length) return;
@@ -182,7 +188,7 @@ function lectureSearchText(event) {
 }
 
 function renderLectureOverview(overview, event) {
-  overview.querySelector(".lecture-title").textContent = displayedTitle(event);
+  renderLectureTitle(overview.querySelector(".lecture-title"), displayedTitle(event));
   const metadata = overview.querySelector(".lecture-meta");
   metadata.replaceChildren();
   const iso = event.starts_at;
@@ -289,7 +295,7 @@ function libraryRow(event, checked, source, wechat) {
   checkbox.checked = checked;
   checkbox.setAttribute("aria-label", `选择 ${displayedTitle(event)}`);
   const overview = element("div", null, "library-item-overview");
-  overview.append(element(wechat ? "h3" : "h2", displayedTitle(event), "library-row-title"));
+  overview.append(renderLectureTitle(element(wechat ? "h3" : "h2", null, "library-row-title"), displayedTitle(event)));
   const meta = element("div", null, "lecture-meta");
   for (const value of [event.speaker, event.location]) if (value) meta.append(element("span", value));
   const tags = element("div");
@@ -575,7 +581,7 @@ function renderRecommendations(result) {
 
 function renderMailOverview(card, notice) {
   const title = notice.display_title || notice.subject;
-  card.querySelector(".mail-title").textContent = title;
+  renderLectureTitle(card.querySelector(".mail-title"), title);
   card.querySelector(".mail-open").setAttribute("aria-label", `查看讲座详情 ${title}`);
   const overview = card.querySelector(".lecture-meta");
   overview.replaceChildren();
@@ -626,7 +632,7 @@ function lectureMetadata(event, notice) {
   const info = notice?.lecture_info || {};
   const title = notice?.display_title || displayedTitle(event);
   const original = notice?.subject || event.title;
-  $("detail-title").textContent = title;
+  renderLectureTitle($("detail-title"), title);
   $("detail-original-title").hidden = !original || title === original;
   $("detail-original-title").textContent = original && title !== original ? `原公告标题 · ${original}` : "";
   renderKeywords($("detail-keywords"), notice?.keywords || event.keywords);
